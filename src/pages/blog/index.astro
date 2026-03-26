@@ -10,6 +10,26 @@ const posts = await getSitePosts(siteConfig.contentFolder);
 const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+// Obter parâmetro de filtro da URL
+const urlParams = Astro.url.searchParams;
+const currentFilter = urlParams.get("filter") || "";
+
+// Filtrar posts baseado no parâmetro
+const filteredPosts = currentFilter
+  ? posts.filter((post) => post.data.tags.includes(currentFilter))
+  : posts;
+
+// Posts relacionados (mesma categoria do primeiro post)
+const relatedPosts = sortedPosts[0]
+  ? posts
+      .filter(
+        (post) =>
+          post.id !== sortedPosts[0].id &&
+          post.data.tags.some((tag) => sortedPosts[0].data.tags.includes(tag)),
+      )
+      .slice(0, 3)
+  : [];
 ---
 
 <BaseLayout title={`Blog | ${siteConfig.name}`}>
@@ -64,102 +84,222 @@ const sortedPosts = posts.sort(
           )
         }
 
-        <!-- Recent Articles -->
-        <h2 class="heading-2 text-center mb-12">Artigos Recentes</h2>
-        <div class="grid-3">
-          {
-            sortedPosts.slice(1).map((post) => (
-              <a
-                href={`/blog/${post.id.replace("finops/", "")}`}
-                class="card block hover:border-cyan-500/40 transition-all"
-              >
-                <div class="flex items-center gap-3 mb-4">
-                  <span class="badge-primary">{post.data.cloudProvider}</span>
-                  <span class="badge-secondary">
-                    {post.data.pubDate.toLocaleDateString()}
-                  </span>
-                </div>
-                <h3 class="heading-3">{post.data.title}</h3>
-                <p class="text-small">{post.data.description}</p>
-                <div class="flex gap-2 flex-wrap mt-4">
-                  {post.data.tags.map((tag) => (
-                    <span class="badge-outline">{tag}</span>
+        <!-- All Posts -->
+        <section class="section">
+          <div class="container">
+            <h2 class="heading-2 text-center mb-12">
+              {
+                currentFilter
+                  ? `Posts sobre "${currentFilter}"`
+                  : "Todos os Posts"
+              }
+            </h2>
+            <div class="grid-2">
+              {
+                filteredPosts.map((post) => (
+                  <a
+                    href={`/blog/${post.id.replace("finops/", "")}`}
+                    class="card hover:border-cyan-500/40 transition-all"
+                  >
+                    <div class="flex items-center gap-3 mb-4">
+                      <span class="badge-primary">
+                        {post.data.cloudProvider}
+                      </span>
+                      <span class="badge-secondary">
+                        {post.data.pubDate.toLocaleDateString()}
+                      </span>
+                    </div>
+                    <h3 class="heading-3 mb-4">{post.data.title}</h3>
+                    <p class="text-body mb-4">{post.data.description}</p>
+                    <div class="flex gap-2 flex-wrap mt-4">
+                      {post.data.tags.map((tag) => (
+                        <span class="badge-outline">{tag}</span>
+                      ))}
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Posts -->
+        {
+          relatedPosts.length > 0 && (
+            <section class="section">
+              <div class="container">
+                <h2 class="heading-2 text-center mb-12">Posts Relacionados</h2>
+                <div class="grid-3">
+                  {relatedPosts.map((post) => (
+                    <a
+                      href={`/blog/${post.id.replace("finops/", "")}`}
+                      class="card hover:border-cyan-500/40 transition-all"
+                    >
+                      <div class="flex items-center gap-3 mb-4">
+                        <span class="badge-primary">
+                          {post.data.cloudProvider}
+                        </span>
+                        <span class="badge-secondary">
+                          {post.data.pubDate.toLocaleDateString()}
+                        </span>
+                      </div>
+                      <h3 class="heading-4 mb-4">{post.data.title}</h3>
+                      <p class="text-small mb-4">{post.data.description}</p>
+                    </a>
                   ))}
                 </div>
+              </div>
+            </section>
+          )
+        }
+
+        <!-- Categories -->
+        <section class="section">
+          <div class="container">
+            <h2 class="heading-2 text-center mb-12">Categorias</h2>
+            <div class="grid-4">
+              <a
+                href="?filter=Cost Optimization"
+                class="card text-center hover:border-cyan-500/40"
+              >
+                <div class="text-3xl font-bold text-cyan-500 mb-2">
+                  {
+                    posts.filter((p) =>
+                      p.data.tags.includes("Cost Optimization"),
+                    ).length
+                  }
+                </div>
+                <div class="text-small">Otimização</div>
               </a>
-            ))
+
+              <a
+                href="?filter=AWS"
+                class="card text-center hover:border-cyan-500/40"
+              >
+                <div class="text-3xl font-bold text-emerald-500 mb-2">
+                  {posts.filter((p) => p.data.tags.includes("AWS")).length}
+                </div>
+                <div class="text-small">AWS</div>
+              </a>
+
+              <a
+                href="?filter=EC2"
+                class="card text-center hover:border-cyan-500/40"
+              >
+                <div class="text-3xl font-bold text-cyan-500 mb-2">
+                  {posts.filter((p) => p.data.tags.includes("EC2")).length}
+                </div>
+                <div class="text-small">EC2</div>
+              </a>
+
+              <a
+                href="?filter="
+                class="card text-center hover:border-cyan-500/40"
+              >
+                <div class="text-3xl font-bold text-emerald-500 mb-2">
+                  {posts.length}
+                </div>
+                <div class="text-small">Todos</div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Newsletter CTA -->
+        <section
+          class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
+        >
+          <h2 class="text-2xl font-bold mb-4">
+            Receba {siteConfig.leadMagnet}
+          </h2>
+          <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+            Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito
+            + dicas exclusivas de {
+              siteConfig.contentFolder === "finops"
+                ? "FinOps"
+                : siteConfig.contentFolder === "devsec"
+                  ? "segurança"
+                  : "IA"
+            }.
+          </p>
+          <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="seu@email.com"
+              class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
+            />
+            <button
+              type="submit"
+              class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
+            >
+              Baixar Agora
+            </button>
+          </form>
+        </section>
+      </header>
+      <a
+        href="?filter=Cost Optimization"
+        class="card text-center hover:border-cyan-500/40"
+      >
+        <div class="text-3xl font-bold text-cyan-500 mb-2">
+          {
+            posts.filter((p) => p.data.tags.includes("Cost Optimization"))
+              .length
           }
         </div>
-      </header>
+        <div class="text-small">Otimização</div>
+      </a>
 
-      <!-- Categories -->
-      <section class="section">
-        <div class="container">
-          <h2 class="heading-2 text-center mb-12">Categorias</h2>
-          <div class="grid-4">
-            <a href="#" class="card text-center hover:border-cyan-500/40">
-              <div class="text-3xl font-bold text-cyan-500 mb-2">
-                {
-                  posts.filter((p) => p.data.tags.includes("Cost Optimization"))
-                    .length
-                }
-              </div>
-              <div class="text-small">Otimização</div>
-            </a>
-
-            <a href="#" class="card text-center hover:border-cyan-500/40">
-              <div class="text-3xl font-bold text-emerald-500 mb-2">
-                {posts.filter((p) => p.data.tags.includes("AWS")).length}
-              </div>
-              <div class="text-small">AWS</div>
-            </a>
-
-            <a href="#" class="card text-center hover:border-cyan-500/40">
-              <div class="text-3xl font-bold text-cyan-500 mb-2">
-                {posts.filter((p) => p.data.tags.includes("EC2")).length}
-              </div>
-              <div class="text-small">EC2</div>
-            </a>
-
-            <a href="#" class="card text-center hover:border-cyan-500/40">
-              <div class="text-3xl font-bold text-emerald-500 mb-2">
-                {posts.length}
-              </div>
-              <div class="text-small">Total</div>
-            </a>
-          </div>
+      <a href="?filter=AWS" class="card text-center hover:border-cyan-500/40">
+        <div class="text-3xl font-bold text-emerald-500 mb-2">
+          {posts.filter((p) => p.data.tags.includes("AWS")).length}
         </div>
-      </section>
+        <div class="text-small">AWS</div>
+      </a>
 
-      <!-- Newsletter CTA -->
-      <section
-        class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
-      >
-        <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
-        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-          Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito
-          + dicas exclusivas de {
-            siteConfig.contentFolder === "finops"
-              ? "FinOps"
-              : siteConfig.contentFolder === "devsec"
-                ? "segurança"
-                : "IA"
-          }.
-        </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="seu@email.com"
-            class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
-          />
-          <button
-            type="submit"
-            class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
-          >
-            Baixar Agora
-          </button>
-        </form>
-      </section>
+      <a href="?filter=EC2" class="card text-center hover:border-cyan-500/40">
+        <div class="text-3xl font-bold text-cyan-500 mb-2">
+          {posts.filter((p) => p.data.tags.includes("EC2")).length}
+        </div>
+        <div class="text-small">EC2</div>
+      </a>
+
+      <a href="?filter=" class="card text-center hover:border-cyan-500/40">
+        <div class="text-3xl font-bold text-emerald-500 mb-2">
+          {posts.length}
+        </div>
+        <div class="text-small">Todos</div>
+      </a>
     </div>
   </div>
 </BaseLayout>
+
+<!-- Newsletter CTA -->
+<section
+  class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
+>
+  <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
+  <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+    Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito + dicas
+    exclusivas de {
+      siteConfig.contentFolder === "finops"
+        ? "FinOps"
+        : siteConfig.contentFolder === "devsec"
+          ? "segurança"
+          : "IA"
+    }.
+  </p>
+  <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+    <input
+      type="email"
+      placeholder="seu@email.com"
+      class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
+    />
+    <button
+      type="submit"
+      class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
+    >
+      Baixar Agora
+    </button>
+  </form>
+</section>

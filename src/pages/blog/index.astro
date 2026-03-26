@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/global.css';
+---
+
+<BaseLayout title="Blog FinOps - Artigos Técnicos" description="Artigos detalhados sobre otimização de custos de nuvem, AWS, Azure, GCP e estratégias de FinOps.">
+	<div class="min-h-screen py-16 px-6">
+		<div class="max-w-6xl mx-auto">
+			<header class="text-center mb-16">
+				<h1 class="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-brand-cyan to-brand-emerald bg-clip-text text-transparent">
+					Blog FinOps
+				</h1>
+				<p class="text-xl text-gray-300 max-w-3xl mx-auto">
+					Guias técnicos e estudos de caso para dominar a otimização de custos de nuvem
+				</p>
+			</header>
+
+			<!-- Artigos em Destaque -->
+			<section class="mb-16">
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+					<!-- Artigo 1 -->
+					<article class="bg-brand-surface border border-brand-cyan/20 rounded-xl p-6 hover:border-brand-cyan/40 transition-colors">
+						<div class="flex items-center gap-2 mb-4">
+							<span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">AWS</span>
+							<span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">40% OFF</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">
+							<a href="/blog/como-economizar-lambda" class="text-white hover:text-brand-cyan transition-colors">
+								Como reduzir custos de AWS Lambda em 40%
+							</a>
+						</h3>
+						<p class="text-gray-400 mb-4">
+							Guia completo sobre Provisioned Concurrency e estratégias de otimização serverless
+						</p>
+						<div class="flex items-center justify-between text-sm text-gray-500">
+							<time>26 Mar 2026</time>
+							<span>8 min leitura</span>
+						</div>
+					</article>
+
+					<!-- Artigo 2 -->
+					<article class="bg-brand-surface border border-brand-cyan/20 rounded-xl p-6 hover:border-brand-cyan/40 transition-colors">
+						<div class="flex items-center gap-2 mb-4">
+							<span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">Kubernetes</span>
+							<span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">EKS</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">
+							<a href="#" class="text-white hover:text-brand-cyan transition-colors">
+								Karpenter: Otimização de Custos em Clusters EKS
+							</a>
+						</h3>
+						<p class="text-gray-400 mb-4">
+							Como reduzir custos de instâncias EC2 com provisionamento inteligente
+						</p>
+						<div class="flex items-center justify-between text-sm text-gray-500">
+							<time>25 Mar 2026</time>
+							<span>12 min leitura</span>
+						</div>
+					</article>
+
+					<!-- Artigo 3 -->
+					<article class="bg-brand-surface border border-brand-cyan/20 rounded-xl p-6 hover:border-brand-cyan/40 transition-colors">
+						<div class="flex items-center gap-2 mb-4">
+							<span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">RDS</span>
+							<span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">30% OFF</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">
+							<a href="#" class="text-white hover:text-brand-cyan transition-colors">
+								Economia em RDS: Graviton vs Intel
+							</a>
+						</h3>
+						<p class="text-gray-400 mb-4">
+							Análise comparativa de performance e custo entre processadores AWS
+						</p>
+						<div class="flex items-center justify-between text-sm text-gray-500">
+							<time>24 Mar 2026</time>
+							<span>10 min leitura</span>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<!-- Categorias -->
+			<section class="mb-16">
+				<h2 class="text-2xl font-bold mb-8">Explore por Categoria</h2>
+				<div class="grid md:grid-cols-4 gap-4">
+					<a href="#" class="bg-brand-surface border border-gray-700 rounded-lg p-4 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-brand-cyan mb-2">AWS Lambda</h3>
+						<p class="text-sm text-gray-400">5 artigos</p>
+					</a>
+					<a href="#" class="bg-brand-surface border border-gray-700 rounded-lg p-4 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-brand-cyan mb-2">Kubernetes</h3>
+						<p class="text-sm text-gray-400">8 artigos</p>
+					</a>
+					<a href="#" class="bg-brand-surface border border-gray-700 rounded-lg p-4 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-brand-cyan mb-2">Bancos de Dados</h3>
+						<p class="text-sm text-gray-400">6 artigos</p>
+					</a>
+					<a href="#" class="bg-brand-surface border border-gray-700 rounded-lg p-4 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-brand-cyan mb-2">Networking</h3>
+						<p class="text-sm text-gray-400">4 artigos</p>
+					</a>
+				</div>
+			</section>
+
+			<!-- Newsletter CTA -->
+			<section class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-xl p-8 text-center">
+				<h2 class="text-2xl font-bold mb-4">Receba Guias Exclusivos</h2>
+				<p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+					Cadastre-se para receber scripts de auditoria, templates de Terraform e estratégias avançadas de FinOps
+				</p>
+				<form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+					<input 
+						type="email" 
+						placeholder="seu@email.com"
+						class="flex-1 bg-brand-dark border border-gray-700 rounded px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none"
+					/>
+					<button type="submit" class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-bold py-3 px-6 rounded transition-colors">
+						Cadastrar
+					</button>
+				</form>
+			</section>
+		</div>
+	</div>
+</BaseLayout>

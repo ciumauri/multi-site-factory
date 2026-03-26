@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.tsx';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+	// Temporariamente retornando um post estático
+	// Depois vamos integrar com Content Collections
+	return [
+		{
+			params: { slug: 'como-economizar-lambda' },
+			props: {
+				title: 'Como reduzir custos de AWS Lambda em 40% usando Provisioned Concurrency',
+				description: 'Um guia técnico para arquitetos que precisam escalar sem quebrar o banco.',
+				pubDate: new Date('2026-03-26'),
+				cloudProvider: 'AWS',
+				savingsPotential: '40%',
+				tags: ['Serverless', 'Lambda', 'Cost Optimization'],
+				content: `
+## O Problema do Cold Start e o Custo Oculto
+
+Muitos devs ignoram que o tempo de execução impacta diretamente no faturamento. 
+Aqui está o script rápido para auditar suas funções:
+
+\`\`\`bash
+aws lambda list-functions --query 'Functions[?MemorySize > \`128\`]'
+\`\`\`
+
+### Análise de Custos
+
+O custo do Lambda é calculado por:
+- **Invocações**: $0.20 por 1M de requisições
+- **Duração**: $0.0000166667 por GB-segundo
+
+Com Provisioned Concurrency, você elimina cold starts mas paga por capacidade reservada.
+
+### Estratégia de Otimização
+
+1. **Right-sizing**: Ajuste o memory allocation
+2. **Arm64**: Use arquitetura Graviton para 20% de economia
+3. **Layers**: Reduza o tamanho do deployment package
+
+## Calculadora de ROI
+
+Use nossa calculadora para estimar sua economia:
+
+\`\`\`javascript
+// Exemplo de cálculo
+const currentCost = (invocations * duration * memory) * 0.0000166667;
+const optimizedCost = currentCost * 0.6; // 40% economia
+const savings = currentCost - optimizedCost;
+\`\`\`
+
+## Próximos Passos
+
+Implemente essas otimizações e monitore os resultados por 30 dias.
+				`
+			}
+		}
+	];
+}
+
+const { title, description, pubDate, cloudProvider, savingsPotential, tags, content } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<article class="min-h-screen py-16 px-6">
+		<div class="max-w-4xl mx-auto">
+			<!-- Header do Post -->
+			<header class="mb-12">
+				<div class="flex items-center gap-3 mb-6">
+					<span class="bg-brand-cyan/20 text-brand-cyan text-sm font-bold px-3 py-1 rounded">
+						{cloudProvider}
+					</span>
+					{savingsPotential && (
+						<span class="bg-brand-emerald/20 text-brand-emerald text-sm font-bold px-3 py-1 rounded">
+							{savingsPotential} OFF
+						</span>
+					)}
+				</div>
+				
+				<h1 class="text-4xl md:text-5xl font-bold mb-6 text-white">
+					{title}
+				</h1>
+				
+				<p class="text-xl text-gray-300 mb-8">
+					{description}
+				</p>
+				
+				<div class="flex items-center gap-6 text-gray-400 text-sm">
+					<time datetime={pubDate.toISOString()}>
+						{pubDate.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
+					</time>
+					<span>•</span>
+					<span>8 min de leitura</span>
+					<span>•</span>
+					<div class="flex gap-2">
+						{tags.map((tag: string) => (
+							<span class="bg-brand-surface px-2 py-1 rounded text-xs">
+								{tag}
+							</span>
+						))}
+					</div>
+				</div>
+			</header>
+
+			<!-- Conteúdo do Post -->
+			<div class="prose prose-invert max-w-none">
+				<div set:html={content} />
+			</div>
+
+			<!-- Calculadora Integrada -->
+			<section class="my-16">
+				<h2 class="text-2xl font-bold mb-8 text-center">Calcule Sua Economia</h2>
+				<Calculator client:load />
+			</section>
+
+			<!-- CTA do Post -->
+			<section class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-xl p-8 my-16">
+				<h2 class="text-2xl font-bold mb-4 text-center">Quer Implementar Isso?</h2>
+				<p class="text-gray-300 mb-6 text-center">
+					Baixe nosso script completo de auditoria Lambda e comece a economizar hoje mesmo.
+				</p>
+				<form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+					<input 
+						type="email" 
+						placeholder="seu@email.com"
+						class="flex-1 bg-brand-dark border border-gray-700 rounded px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none"
+					/>
+					<button type="submit" class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-bold py-3 px-6 rounded transition-colors">
+						Baixar Script
+					</button>
+				</form>
+			</section>
+
+			<!-- Posts Relacionados -->
+			<section class="mt-16">
+				<h2 class="text-2xl font-bold mb-8">Artigos Relacionados</h2>
+				<div class="grid md:grid-cols-2 gap-6">
+					<a href="/blog/karpenter-otimizacao" class="bg-brand-surface border border-gray-700 rounded-lg p-6 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-white mb-2">Karpenter: Otimização de Custos em EKS</h3>
+						<p class="text-gray-400 text-sm">Como reduzir custos de instâncias EC2 com provisionamento inteligente</p>
+					</a>
+					<a href="/blog/rds-graviton" class="bg-brand-surface border border-gray-700 rounded-lg p-6 hover:border-brand-cyan transition-colors">
+						<h3 class="font-bold text-white mb-2">Economia em RDS: Graviton vs Intel</h3>
+						<p class="text-gray-400 text-sm">Análise comparativa de performance e custo entre processadores AWS</p>
+					</a>
+				</div>
+			</section>
+		</div>
+	</article>
+</BaseLayout>

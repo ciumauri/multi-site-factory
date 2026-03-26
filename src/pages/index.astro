@@ -1,17 +1,87 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.tsx';
+import '../styles/global.css';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="FinOps Pro - Otimização de Custos de Nuvem" description="Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas.">
+	<div class="min-h-screen">
+		<!-- Hero Section -->
+		<section class="py-20 px-6">
+			<div class="max-w-6xl mx-auto text-center">
+				<h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-brand-cyan to-brand-emerald bg-clip-text text-transparent">
+					FinOps Pro
+				</h1>
+				<p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+					Reduza custos de nuvem em até 60% com estratégias técnicas que funcionam
+				</p>
+				<div class="flex flex-col md:flex-row gap-4 justify-center">
+					<a href="/blog" class="bg-brand-cyan hover:bg-cyan-500 text-brand-dark font-bold py-3 px-8 rounded-lg transition-colors">
+						Ver Artigos
+					</a>
+					<a href="#calculator" class="border border-brand-cyan text-brand-cyan hover:bg-brand-cyan hover:text-brand-dark font-bold py-3 px-8 rounded-lg transition-colors">
+						Calcular Economia
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features Section -->
+		<section class="py-16 px-6 bg-brand-surface/50">
+			<div class="max-w-6xl mx-auto">
+				<h2 class="text-3xl font-bold text-center mb-12">Como Funciona</h2>
+				<div class="grid md:grid-cols-3 gap-8">
+					<div class="text-center">
+						<div class="w-16 h-16 bg-brand-cyan/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl font-bold text-brand-cyan">1</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">Análise Técnica</h3>
+						<p class="text-gray-400">Identificamos gargalos de custos com scripts de auditoria automatizados</p>
+					</div>
+					<div class="text-center">
+						<div class="w-16 h-16 bg-brand-emerald/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl font-bold text-brand-emerald">2</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">Otimização</h3>
+						<p class="text-gray-400">Implementamos estratégias de right-sizing, arm64 e serverless</p>
+					</div>
+					<div class="text-center">
+						<div class="w-16 h-16 bg-brand-cyan/20 rounded-full flex items-center justify-center mx-auto mb-4">
+							<span class="text-2xl font-bold text-brand-cyan">3</span>
+						</div>
+						<h3 class="text-xl font-bold mb-3">Monitoramento</h3>
+						<p class="text-gray-400">Acompanhamos os resultados com dashboards em tempo real</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Calculator Section -->
+		<section id="calculator" class="py-16 px-6">
+			<div class="max-w-4xl mx-auto">
+				<h2 class="text-3xl font-bold text-center mb-12">Calculadora de ROI</h2>
+				<Calculator client:load />
+			</div>
+		</section>
+
+		<!-- CTA Section -->
+		<section class="py-16 px-6 bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10">
+			<div class="max-w-4xl mx-auto text-center">
+				<h2 class="text-3xl font-bold mb-6">Pronto para Economizar?</h2>
+				<p class="text-xl text-gray-300 mb-8">
+					Baixe nosso script de auditoria gratuita e comece a identificar oportunidades de economia hoje mesmo.
+				</p>
+				<form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+					<input 
+						type="email" 
+						placeholder="seu@email.com"
+						class="flex-1 bg-brand-dark border border-gray-700 rounded px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none"
+					/>
+					<button type="submit" class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-bold py-3 px-6 rounded transition-colors">
+						Baixar Script
+					</button>
+				</form>
+			</div>
+		</section>
+	</div>
+</BaseLayout>

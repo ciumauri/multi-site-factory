@@ -1,0 +1,59 @@
+---
+const { title, description, image = '/og-image.png' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<title>{title} | FinOps Pro</title>
+		<meta name="description" content={description} />
+		
+		<!-- OpenGraph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta property="og:site_name" content="FinOps Pro" />
+		
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+		
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Article",
+			"headline": {title},
+			"description": {description},
+			"image": {image},
+			"author": {
+				"@type": "Person",
+				"name": "FinOps Pro"
+			},
+			"publisher": {
+				"@type": "Organization",
+				"name": "FinOps Pro",
+				"logo": {
+					"@type": "ImageObject",
+					"url": "/logo.png"
+				}
+			}
+		}
+		</script>
+		
+		<style is:global>
+			@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+		</style>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

@@ -91,86 +91,75 @@ const sortedPosts = posts.sort(
           }
         </div>
       </header>
-      }
+
+      <!-- Categories -->
+      <section class="section">
+        <div class="container">
+          <h2 class="heading-2 text-center mb-12">Categorias</h2>
+          <div class="grid-4">
+            <a href="#" class="card text-center hover:border-cyan-500/40">
+              <div class="text-3xl font-bold text-cyan-500 mb-2">
+                {
+                  posts.filter((p) => p.data.tags.includes("Cost Optimization"))
+                    .length
+                }
+              </div>
+              <div class="text-small">Otimização</div>
+            </a>
+
+            <a href="#" class="card text-center hover:border-cyan-500/40">
+              <div class="text-3xl font-bold text-emerald-500 mb-2">
+                {posts.filter((p) => p.data.tags.includes("AWS")).length}
+              </div>
+              <div class="text-small">AWS</div>
+            </a>
+
+            <a href="#" class="card text-center hover:border-cyan-500/40">
+              <div class="text-3xl font-bold text-cyan-500 mb-2">
+                {posts.filter((p) => p.data.tags.includes("EC2")).length}
+              </div>
+              <div class="text-small">EC2</div>
+            </a>
+
+            <a href="#" class="card text-center hover:border-cyan-500/40">
+              <div class="text-3xl font-bold text-emerald-500 mb-2">
+                {posts.length}
+              </div>
+              <div class="text-small">Total</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter CTA -->
+      <section
+        class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
+      >
+        <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
+        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+          Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito
+          + dicas exclusivas de {
+            siteConfig.contentFolder === "finops"
+              ? "FinOps"
+              : siteConfig.contentFolder === "devsec"
+                ? "segurança"
+                : "IA"
+          }.
+        </p>
+        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+          <input
+            type="email"
+            placeholder="seu@email.com"
+            class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
+          />
+          <button
+            type="submit"
+            class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
+          >
+            Baixar Agora
+          </button>
+        </form>
+      </section>
     </div>
   </div>
-
-  <!-- Categories -->
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold mb-8">Categorias</h2>
-    <div class="grid md:grid-cols-4 gap-6">
-      <a
-        href="#"
-        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-      >
-        <div class="text-3xl font-bold text-cyan-500 mb-2">
-          {
-            posts.filter((p) => p.data.tags.includes("Cost Optimization"))
-              .length
-          }
-        </div>
-        <div class="text-gray-300">Otimização</div>
-      </a>
-
-      <a
-        href="#"
-        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-      >
-        <div class="text-3xl font-bold text-emerald-500 mb-2">
-          {posts.filter((p) => p.data.tags.includes("AWS")).length}
-        </div>
-        <div class="text-gray-300">AWS</div>
-      </a>
-
-      <a
-        href="#"
-        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-      >
-        <div class="text-3xl font-bold text-cyan-500 mb-2">
-          {posts.filter((p) => p.data.tags.includes("EC2")).length}
-        </div>
-        <div class="text-gray-300">EC2</div>
-      </a>
-
-      <a
-        href="#"
-        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-      >
-        <div class="text-3xl font-bold text-emerald-500 mb-2">
-          {posts.length}
-        </div>
-        <div class="text-gray-300">Total</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Newsletter CTA -->
-  <section
-    class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
-  >
-    <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
-    <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-      Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito +
-      dicas exclusivas de {
-        siteConfig.contentFolder === "finops"
-          ? "FinOps"
-          : siteConfig.contentFolder === "devsec"
-            ? "segurança"
-            : "IA"
-      }.
-    </p>
-    <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-      <input
-        type="email"
-        placeholder="seu@email.com"
-        class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
-      />
-      <button
-        type="submit"
-        class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
-      >
-        Baixar Agora
-      </button>
-    </form>
-  </section>
 </BaseLayout>

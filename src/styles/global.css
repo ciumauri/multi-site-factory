@@ -1,33 +1,9 @@
 @import "tailwindcss";
 
-/* Custom FinOps theme com cores dinâmicas */
-@theme {
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-dark: var(--brand-dark);
-  --color-brand-surface: var(--brand-surface);
-}
-
 @layer base {
   body {
-    @apply bg-brand-dark text-gray-200 font-sans;
-  }
-}
-
-@layer components {
-  .finops-card {
-    @apply bg-brand-surface border border-brand-primary/20 rounded-xl p-6 hover:border-brand-primary/40 transition-colors;
-  }
-  
-  .finops-button-primary {
-    @apply bg-brand-primary hover:bg-brand-primary/90 text-brand-dark font-bold py-3 px-6 rounded transition-colors;
-  }
-  
-  .finops-button-secondary {
-    @apply border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-brand-dark font-bold py-3 px-6 rounded transition-colors;
-  }
-  
-  .finops-gradient-text {
-    @apply bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent;
+    background-color: rgb(17 24 39);
+    color: rgb(229 231 235);
+    font-family: 'Inter', system-ui, sans-serif;
   }
 }

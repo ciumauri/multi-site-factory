@@ -1,15 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/global.css";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("blog");
-  console.log("Blog entries found:", blogEntries.length);
-  console.log(
-    "Entries:",
-    blogEntries.map((e) => ({ id: e.id, slug: e.id })),
-  );
 
   return blogEntries.map((entry) => ({
     params: { slug: entry.id },
@@ -18,6 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const { Content } = await render(entry);
 ---
 
 <BaseLayout title={entry.data.title}>
@@ -53,7 +49,7 @@ const { entry } = Astro.props;
 
       <!-- Article Content -->
       <article class="prose prose-invert max-w-none mb-16">
-        <div set:html={entry.body} />
+        <Content />
       </article>
 
       <!-- Related Articles -->

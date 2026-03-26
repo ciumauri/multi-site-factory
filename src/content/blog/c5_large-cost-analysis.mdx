@@ -8,6 +8,8 @@ heroImage: "/images/aws-c5_large.png"
 savingsPotential: " até 70%"
 ---
 
+import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
+
 ## Análise Técnica da Instância c5.large
 
 Se você está buscando otimizar sua infraestrutura, a **c5.large** é uma opção que custa aproximadamente **$0.0978 por hora** na região de us-east-1. 
@@ -41,10 +43,18 @@ Com 2 vCPUs e 4GB de RAM, você pode rodar:
 - **Horário Comercial (8h/dia):** $17.20
 - **Uso Intermitente (4h/dia):** $8.60
 
-#### Economia Potencial
-- **Reserved Instances (1 ano):** $21.11/mês (30% de economia)
-- **Spot Instances:** $21.11/mês (70% de economia)
-- **Savings Plans:** $28.15/mês (40% de economia)
+#### Comparando modelos de compra (ilustrativo)
+
+Com base no **On-Demand 24/7** deste artigo (**$70.38/mês**), cenários educativos de desconto médio:
+
+| Modelo | Custo mensal aprox. (USD) | Economia vs On-Demand |
+|--------|--------------------------:|----------------------:|
+| On-Demand 24/7 | $70.38 | — |
+| ~30% abaixo (ex.: RI 1a / SP) | $49.27 | ~$21.11 |
+| ~40% abaixo (ex.: SP compute) | $42.23 | ~$28.15 |
+| ~70% abaixo (ex.: Spot) | $21.11 | ~$49.27 |
+
+*Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer.*
 
 ### Quando Escolher c5.large
 
@@ -58,11 +68,11 @@ Com 2 vCPUs e 4GB de RAM, você pode rodar:
 - Requer mais de 8GB RAM
 - Workload é esporádica (considere Spot/Lambda)
 
-### Calculadora de ROI
+### Calculadora de custo EC2
 
-Use nossa calculadora abaixo para estimar sua economia:
+Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
-<Calculator client:load />
+<Ec2CostCalculator client:load hourlyUsd={0.0978} instanceType="c5.large" />
 
 ### Próximos Passos
 
@@ -88,7 +98,7 @@ Baixe nosso script gratuito de auditoria FinOps e descubra onde você está perd
   <h3 class="text-xl font-bold mb-4">Script de Auditoria AWS</h3>
   <p class="text-gray-300 mb-4">Receba um script completo para identificar recursos não utilizados</p>
   <div class="flex gap-4">
-    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary">
+    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary" />
     <button type="submit" class="finops-button-primary">Baixar Script</button>
   </div>
 </form>

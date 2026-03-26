@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Calculator from '../../components/Calculator.tsx';
+import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
+import CloudSavingsCalculator from '../../components/CloudSavingsCalculator.tsx';
 import '../../styles/global.css';
 
 // Ler os dados gerados pelo script
@@ -8,6 +9,7 @@ const pricesData = await import('../../data/aws-prices.json');
 const allInstances = pricesData.default.instances;
 const categories = pricesData.default.categories;
 const bestValue = pricesData.default.bestValue;
+const ec2Demo = bestValue.memory;
 ---
 
 <BaseLayout 
@@ -203,8 +205,32 @@ const bestValue = pricesData.default.bestValue;
 
       <!-- Calculator Integration -->
       <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8 text-center">Calcule Seus Custos</h2>
-        <Calculator client:load />
+        <h2 class="text-2xl font-bold mb-4 text-center">
+          Estimativa de custo EC2
+        </h2>
+        <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+          Exemplo com{" "}
+          <span class="text-white font-semibold">{ec2Demo.instanceType}</span>{" "}
+          em <span class="text-brand-cyan font-mono">{ec2Demo.region}</span> —
+          abra uma instância no comparador para ver o preço exato do tipo que
+          você usa.
+        </p>
+        <Ec2CostCalculator
+          client:load
+          hourlyUsd={ec2Demo.pricePerHour}
+          instanceType={ec2Demo.instanceType}
+        />
+        <h3 class="text-xl font-bold mt-14 mb-4 text-center text-gray-200">
+          Serverless (Lambda)
+        </h3>
+        <p class="text-center text-gray-400 mb-6 text-sm max-w-xl mx-auto">
+          Estimativa por invocações, memória e duração — mesma lógica da página{" "}
+          <a href="/calculadora" class="text-brand-cyan hover:underline">
+            Calculadora
+          </a>
+          .
+        </p>
+        <CloudSavingsCalculator client:load />
       </section>
 
       <!-- Best Value Recommendations -->

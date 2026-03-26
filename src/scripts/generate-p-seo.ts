@@ -1,94 +1,198 @@
+/**
+ * Gera posts MDX de SEO (uma instância = um artigo) a partir de aws-prices.json.
+ * Saída: src/content/blog/{tipo}-cost-analysis.mdx (coleção `blog` em content.config.ts)
+ *
+ * Uso:
+ *   npx tsx src/scripts/generate-p-seo.ts           → gera até 5 tipos (us-east-1)
+ *   npx tsx src/scripts/generate-p-seo.ts --all     → todos os tipos únicos na região
+ *   npx tsx src/scripts/generate-p-seo.ts --limit=20 [--dry-run]
+ */
 import fs from 'fs/promises';
 import path from 'path';
 
-interface InstanceData {
+const BLOG_DIR = path.join(process.cwd(), 'src/content/blog');
+const REGION = 'us-east-1';
+
+interface AwsPriceRow {
   instanceType: string;
   vCPU: number;
   memory: number;
   pricePerHour: number;
+  region: string;
   category: string;
 }
 
-function createContent(instance: InstanceData): string {
-  const monthlyCost = (instance.pricePerHour * 24 * 30).toFixed(2);
-  const businessCost = (instance.pricePerHour * 8 * 22).toFixed(2);
-  const spotCost = (parseFloat(monthlyCost) * 0.3).toFixed(2);
+interface AwsPricesFile {
+  instances: AwsPriceRow[];
+}
 
-  const content = `---
-title: "${instance.instanceType} - Guia Completo"
-description: "Instância AWS com ${instance.vCPU} vCPUs e ${instance.memory}GB RAM"
-pubDate: 2026-03-26
+function slugFromInstanceType(instanceType: string): string {
+  return `${instanceType.replace(/\./g, '_')}-cost-analysis`;
+}
+
+function escapeYamlString(s: string): string {
+  return JSON.stringify(s);
+}
+
+function pickInstancesForRegion(rows: AwsPriceRow[], region: string): AwsPriceRow[] {
+  const byType = new Map<string, AwsPriceRow>();
+  for (const row of rows) {
+    if (row.region !== region) continue;
+    if (!byType.has(row.instanceType)) byType.set(row.instanceType, row);
+  }
+  return [...byType.values()].sort((a, b) => a.instanceType.localeCompare(b.instanceType));
+}
+
+function createMdx(instance: AwsPriceRow, pubDate: string): string {
+  const hourly = instance.pricePerHour.toFixed(4);
+  const monthly247 = (instance.pricePerHour * 24 * 30).toFixed(2);
+  const biz = (instance.pricePerHour * 8 * 22).toFixed(2);
+  const spotEst = (instance.pricePerHour * 24 * 30 * 0.3).toFixed(2);
+  const slug = instance.instanceType.replace(/\./g, '_');
+  const base = instance.pricePerHour * 24 * 30;
+  const usd = (n: number) => n.toFixed(2);
+
+  const title = `Vale a pena usar ${instance.instanceType} em 2026? Análise de Custo e Performance`;
+  const description = `Descubra se a instância ${instance.instanceType} da AWS com ${instance.vCPU} vCPUs e ${instance.memory}GB RAM é a melhor escolha para o seu orçamento de FinOps.`;
+
+  return `---
+title: ${escapeYamlString(title)}
+description: ${escapeYamlString(description)}
+pubDate: ${pubDate}
 cloudProvider: "AWS"
-tags: ["AWS", "EC2", "${instance.instanceType}"]
+tags: ["AWS Prices", "EC2", "Cost Optimization", "${instance.instanceType}"]
+heroImage: "/images/aws-${slug}.png"
+savingsPotential: " até 70%"
 ---
 
-# ${instance.instanceType}: Guia Prático
+import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
 
-A instância ${instance.instanceType} oferece ${instance.vCPU} vCPUs e ${instance.memory}GB de RAM.
+## Análise Técnica da Instância ${instance.instanceType}
 
-## Especificações
+Se você está buscando otimizar sua infraestrutura, a **${instance.instanceType}** é uma opção que custa aproximadamente **$${hourly} por hora** na região de ${REGION}.
 
-- vCPUs: ${instance.vCPU}
-- Memória: ${instance.memory} GB
-- Custo: $${instance.pricePerHour.toFixed(4)}/hora
+### Especificações Principais
 
-## Custos
+- **vCPUs:** ${instance.vCPU}
+- **Memória RAM:** ${instance.memory} GB
+- **Categoria:** ${instance.category}
 
-- Mensal (24/7): $${monthlyCost}
-- Horário comercial: $${businessCost}
-- Spot: $${spotCost}
+### Comparativo rápido (FinOps)
 
-## Quando Usar
+- **Mensal (24/7):** aprox. $${monthly247}
+- **Horário comercial (8h × 22 dias):** aprox. $${biz}
+- **Estimativa Spot (~70% vs On-Demand):** ordem de $${spotEst}/mês (varia por AZ e capacidade)
 
-Ideal para aplicações web que precisam de bom equilíbrio entre CPU e memória.
+> **Dica:** Reserved Instances, Savings Plans e Spot reduzem custo de formas diferentes; ajuste horas de uso na calculadora para aproximar seu cenário.
 
-## Calculadora
+### Calculadora de custo EC2
 
-<div class="card-featured text-center">
-  <h3 class="heading-3">Calcule Sua Economia</h3>
-  <p class="text-body mb-4">Descubra quanto pode economizar</p>
-  <a href="/calculadora" class="btn-primary">Usar Calculadora</a>
-</div>
+Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
-## Script Gratuito
+<Ec2CostCalculator client:load hourlyUsd={${instance.pricePerHour}} instanceType="${instance.instanceType}" />
 
-<div class="card-featured">
-  <h3 class="heading-3">Auditoria AWS</h3>
-  <p class="text-body mb-4">Receba nosso script gratuito</p>
-  <form class="flex gap-4">
-    <input type="email" placeholder="seu@email.com" class="form-input">
-    <button type="submit" class="btn-primary">Baixar</button>
-  </form>
-</div>
+### Comparando modelos de compra (ilustrativo)
+
+Com base no **On-Demand 24/7** (720 h/mês) a **$${monthly247}/mês**, cenários educativos:
+
+| Modelo | Custo mensal aprox. (USD) | Economia vs On-Demand |
+|--------|--------------------------:|----------------------:|
+| On-Demand 24/7 | $${usd(base)} | — |
+| ~30% abaixo (ex.: RI 1a / SP) | $${usd(base * 0.7)} | ~$${usd(base * 0.3)} |
+| ~40% abaixo (ex.: SP compute) | $${usd(base * 0.6)} | ~$${usd(base * 0.4)} |
+| ~70% abaixo (ex.: Spot) | $${usd(base * 0.3)} | ~$${usd(base * 0.7)} |
+
+*Spot varia por AZ. Confirme no Cost Explorer.*
+
+### Próximos passos
+
+1. Medir CPU, memória e disco em produção ou homologação
+2. Comparar famílias próximas (mesma categoria) no [Comparar](/comparar)
+3. Testar Spot ou Savings Plan onde fizer sentido
+
+---
+
+## Quer otimizar custos AWS?
+
+<form class="mt-8 p-6 bg-brand-surface rounded-xl">
+  <h3 class="text-xl font-bold mb-4">Script de Auditoria AWS</h3>
+  <p class="text-gray-300 mb-4">Receba um script completo para identificar recursos não utilizados</p>
+  <div class="flex gap-4">
+    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary" />
+    <button type="submit" class="finops-button-primary">Baixar Script</button>
+  </div>
+</form>
 `;
-
-  return content;
 }
 
-async function generateFiles() {
-  try {
-    console.log('Gerando arquivos...');
-    
-    const data = await import('../data/aws-prices.json');
-    const instances: InstanceData[] = data.default.instances;
-    
-    const dir = path.join(process.cwd(), 'src/content/finops');
-    await fs.mkdir(dir, { recursive: true });
-    
-    for (let i = 0; i < 3; i++) {
-      const instance = instances[i];
-      const content = createContent(instance);
-      const filename = `aws-${instance.instanceType.replace('.', '_').toLowerCase()}.md`;
-      const filepath = path.join(dir, filename);
-      
-      await fs.writeFile(filepath, content);
-      console.log(`Criado: ${filename}`);
+const DEFAULT_LIMIT = 5;
+
+function parseArgs(argv: string[]): {
+  limit: number | null;
+  dryRun: boolean;
+  all: boolean;
+} {
+  let limit: number | null = DEFAULT_LIMIT;
+  let dryRun = false;
+  let all = false;
+  for (const a of argv) {
+    if (a === '--dry-run') dryRun = true;
+    if (a === '--all') {
+      all = true;
+      limit = null;
     }
-    
-    console.log('Pronto!');
-  } catch (error) {
-    console.error('Erro:', error);
+    const m = a.match(/^--limit=(\d+)$/);
+    if (m) {
+      limit = Math.max(1, parseInt(m[1], 10));
+      all = false;
+    }
   }
+  return { limit, dryRun, all };
 }
 
-generateFiles();
+async function main() {
+  const { limit, dryRun, all } = parseArgs(process.argv.slice(2));
+  const mod = (await import('../data/aws-prices.json')) as { default: AwsPricesFile };
+  const rows = mod.default.instances;
+  let picks = pickInstancesForRegion(rows, REGION);
+  if (limit != null) picks = picks.slice(0, limit);
+
+  if (all) {
+    console.log(`Modo --all: ${picks.length} tipo(s) em ${REGION}`);
+  }
+
+  if (picks.length === 0) {
+    console.error(`Nenhuma instância em ${REGION} encontrada em aws-prices.json`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const pubDate = new Date().toISOString().slice(0, 10);
+
+  if (!dryRun) {
+    await fs.mkdir(BLOG_DIR, { recursive: true });
+  }
+
+  for (const inst of picks) {
+    const id = slugFromInstanceType(inst.instanceType);
+    const filename = `${id}.mdx`;
+    const filepath = path.join(BLOG_DIR, filename);
+    const body = createMdx(inst, pubDate);
+
+    if (dryRun) {
+      console.log(`[dry-run] ${filename} (${inst.instanceType})`);
+    } else {
+      await fs.writeFile(filepath, body, 'utf8');
+      console.log(`Escrito: ${filename}`);
+    }
+  }
+
+  console.log(
+    dryRun ? `Simulação: ${picks.length} arquivo(s).` : `Concluído: ${picks.length} post(s) em ${BLOG_DIR}`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

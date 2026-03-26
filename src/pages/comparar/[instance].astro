@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Calculator from '../../components/Calculator.tsx';
+import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
 import '../../styles/global.css';
 
 function getRegionName(region: string): string {
@@ -34,6 +34,10 @@ const avgPrice = instances.reduce((sum: number, i: any) => sum + i.pricePerHour,
 const cheapestRegion = instances.reduce((min: any, i: any) => i.pricePerHour < min.pricePerHour ? i : min);
 const mostExpensiveRegion = instances.reduce((max: any, i: any) => i.pricePerHour > max.pricePerHour ? i : max);
 const bestValue = instances.reduce((best: any, i: any) => i.valueScore > best.valueScore ? i : best);
+const usEastInstance = instances.find((i: any) => i.region === 'us-east-1');
+const hourlyForCalculator = usEastInstance
+  ? usEastInstance.pricePerHour
+  : instances[0].pricePerHour;
 ---
 
 <BaseLayout 
@@ -192,8 +196,19 @@ const bestValue = instances.reduce((best: any, i: any) => i.valueScore > best.va
 
       <!-- Calculator Integration -->
       <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8 text-center">Calcule Seus Custos</h2>
-        <Calculator client:load />
+        <h2 class="text-2xl font-bold mb-4 text-center">
+          Estimativa de custo EC2
+        </h2>
+        <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+          Base <span class="text-brand-cyan font-mono">us-east-1</span> On-Demand
+          deste tipo. Ajuste as horas ligadas no mês para ver RI, Savings Plans e
+          Spot ilustrativos.
+        </p>
+        <Ec2CostCalculator
+          client:load
+          hourlyUsd={hourlyForCalculator}
+          instanceType={instanceType}
+        />
       </section>
 
       <!-- Recommendations -->

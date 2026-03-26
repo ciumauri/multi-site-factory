@@ -73,7 +73,7 @@ export default function FinOpsCalculator() {
   };
 
   return (
-    <div className="my-8 p-6 bg-gray-800 border border-cyan-500/20 rounded-xl shadow-2xl">
+    <div className="not-prose my-8 rounded-xl border border-cyan-500/20 bg-gray-800 p-6 shadow-2xl [color-scheme:dark]">
       <div className="flex items-center gap-3 mb-6">
         <CalcIcon className="text-cyan-500" size={24} />
         <h3 className="text-xl font-bold text-white m-0">
@@ -130,10 +130,10 @@ export default function FinOpsCalculator() {
           <p className="text-gray-400 font-mono text-sm uppercase tracking-wider">
             Economia Estimada
           </p>
-          <div className="flex items-center gap-2 mt-2">
-            <TrendingDown className="text-emerald-500" size={32} />
-            <span className="text-4xl font-bold text-emerald-500">
-              ${savings.toFixed(2)}
+          <div className="mt-2 flex items-center gap-2">
+            <TrendingDown className="text-emerald-400" size={32} aria-hidden />
+            <span className="text-4xl font-bold tabular-nums text-emerald-400">
+              {Number.isFinite(savings) ? `$${savings.toFixed(2)}` : "—"}
             </span>
           </div>
           <p className="text-xs text-gray-500 mt-4 text-center italic">

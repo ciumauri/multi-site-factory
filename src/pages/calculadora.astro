@@ -1,203 +1,63 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Ec2CostCalculator from "../components/Ec2CostCalculator.tsx";
+import CloudSavingsCalculator from "../components/CloudSavingsCalculator.tsx";
+
+const pricesData = await import("../data/aws-prices.json");
+const ec2Demo = pricesData.default.bestValue.memory;
 ---
 
 <BaseLayout title="Calculadora FinOps">
   <div class="section">
     <div class="container-sm">
       <!-- Header -->
-      <div class="text-center mb-12">
+      <div class="mb-12 text-center">
         <h1 class="heading-1">Calculadora de Economia Cloud</h1>
-        <p class="text-body max-w-3xl mx-auto">
-          Descubra quanto você pode economizar na AWS com nossas estratégias de
-          FinOps
+        <p class="text-body mx-auto max-w-3xl">
+          Estimativas para <strong>EC2</strong> (horas no mês, RI / Spot
+          ilustrativos) e para <strong>Lambda</strong> (invocações e duração).
         </p>
       </div>
 
-      <!-- Calculator Card -->
-      <div class="card-featured mb-12">
-        <div class="mb-8">
-          <h2 class="heading-2">Configure seu ambiente atual</h2>
-          <p class="text-small">
-            Preencha os dados abaixo para calcular sua economia potencial
-          </p>
-        </div>
+      <h2 class="heading-2 mb-4 text-center">Custo EC2 (exemplo guiado)</h2>
+      <p class="text-small mb-8 max-w-2xl mx-auto text-center">
+        Valores On-Demand de referência em{" "}
+        <span class="text-brand-cyan font-mono">{ec2Demo.region}</span> para{" "}
+        <span class="text-white font-semibold">{ec2Demo.instanceType}</span>.
+        Nos artigos do blog, o mesmo componente usa o preço do tipo tratado no
+        texto.
+      </p>
+      <Ec2CostCalculator
+        client:load
+        hourlyUsd={ec2Demo.pricePerHour}
+        instanceType={ec2Demo.instanceType}
+      />
 
-        <div class="grid-3 mb-8">
-          <div class="space-y-2">
-            <label class="form-label"> 📊 Invocações Mensais </label>
-            <input
-              type="number"
-              id="invocations"
-              value="1000000"
-              class="form-input"
-              placeholder="Ex: 1000000"
-            />
-            <p class="text-caption">Número de execuções por mês</p>
-          </div>
-
-          <div class="space-y-2">
-            <label class="form-label"> 💾 Memória (MB) </label>
-            <input
-              type="number"
-              id="memory"
-              value="1024"
-              class="form-input"
-              placeholder="Ex: 1024"
-            />
-            <p class="text-caption">Memória RAM por execução</p>
-          </div>
-
-          <div class="space-y-2">
-            <label class="form-label"> ⏱️ Tempo (ms) </label>
-            <input
-              type="number"
-              id="time"
-              value="500"
-              class="form-input"
-              placeholder="Ex: 500"
-            />
-            <p class="text-caption">Duração média por execução</p>
-          </div>
-        </div>
-
-        <!-- Result -->
-        <div
-          class="bg-linear-to-r from-emerald-600/20 to-cyan-600/20 border border-emerald-500/30 rounded-xl p-8 mb-8 text-center"
-        >
-          <p class="form-label mb-2">💰 Sua Economia Estimada</p>
-          <p id="savings" class="text-5xl font-bold text-emerald-400 mb-2">
-            $50.00
-          </p>
-          <p class="text-body">por mês</p>
-          <div
-            class="inline-flex items-center gap-2 bg-emerald-500/20 px-3 py-1 rounded-full mt-4"
-          >
-            <span id="percentage" class="text-emerald-400 font-semibold"
-              >40% de redução</span
-            >
-          </div>
-        </div>
-
-        <!-- CTA -->
-        <div class="text-center">
-          <button class="btn-primary"> 📥 Baixar Relatório Completo </button>
-          <p class="text-caption mt-3">
-            Receba análise detalhada e recomendações personalizadas
-          </p>
-        </div>
-      </div>
+      <h2 class="heading-2 mb-4 mt-16 text-center">Lambda / serverless</h2>
+      <p class="text-small mb-8 max-w-2xl mx-auto text-center">
+        Ajuste invocações, memória e tempo de execução para ver o impacto das
+        otimizações FinOps (right-size, Graviton, etc.).
+      </p>
+      <CloudSavingsCalculator client:load />
 
       <!-- Benefits -->
       <div class="grid-3">
         <div class="card text-center">
-          <div class="text-3xl mb-3">🚀</div>
+          <div class="mb-3 text-3xl">🚀</div>
           <h3 class="heading-3 mb-2">Resultados Rápidos</h3>
           <p class="text-small">Economia em até 30 dias</p>
         </div>
         <div class="card text-center">
-          <div class="text-3xl mb-3">📈</div>
+          <div class="mb-3 text-3xl">📈</div>
           <h3 class="heading-3 mb-2">ROI Comprovado</h3>
           <p class="text-small">Até 40% de economia</p>
         </div>
         <div class="card text-center">
-          <div class="text-3xl mb-3">🎯</div>
+          <div class="mb-3 text-3xl">🎯</div>
           <h3 class="heading-3 mb-2">Especialistas</h3>
           <p class="text-small">Análise profissional</p>
         </div>
       </div>
     </div>
   </div>
-
-  <script>
-    // Calculadora funcional com dados reais
-    function calculateSavings() {
-      const invocationsInput = document.getElementById(
-        "invocations",
-      ) as HTMLInputElement;
-      const memoryInput = document.getElementById("memory") as HTMLInputElement;
-      const timeInput = document.getElementById("time") as HTMLInputElement;
-      const savingsElement = document.getElementById("savings");
-      const percentageElement = document.getElementById("percentage");
-
-      if (
-        !invocationsInput ||
-        !memoryInput ||
-        !timeInput ||
-        !savingsElement ||
-        !percentageElement
-      ) {
-        return;
-      }
-
-      // Pega valores reais dos inputs
-      const invocations = parseFloat(invocationsInput.value) || 0;
-      const memory = parseFloat(memoryInput.value) || 0;
-      const time = parseFloat(timeInput.value) || 0;
-
-      // Cálculo AWS Lambda REAL baseado nos inputs do usuário
-      const invocationCost = (invocations / 1000000) * 0.2; // $0.20 por 1M de invocações
-      const computeCost =
-        invocations * (time / 1000) * (memory / 1024) * 0.0000166667; // $0.0000166667 por GB-segundo
-      const currentMonthlyCost = invocationCost + computeCost;
-
-      // Estratégias de otimização calculadas DINAMICAMENTE
-      // Right-sizing: economiza baseado no quão over-provisioned está a memória
-      const optimalMemory = Math.max(128, Math.min(3008, memory * 0.7)); // 70% do valor atual
-      const rightSizingSavings =
-        ((memory - optimalMemory) / memory) * computeCost * 0.8; // 80% do ganho
-
-      // Graviton: 20% de economia real no compute cost
-      const gravitonSavings = computeCost * 0.2;
-
-      // Provisioned Concurrency: economiza baseado no tempo de execução
-      const concurrencySavings = time > 1000 ? computeCost * 0.1 : 0; // 10% se > 1s
-
-      // Layers: economiza baseado no número de invocações
-      const layersSavings = invocations > 1000000 ? invocationCost * 0.05 : 0; // 5% se > 1M
-
-      const totalSavings =
-        rightSizingSavings +
-        gravitonSavings +
-        concurrencySavings +
-        layersSavings;
-      const savingsPercentage = (totalSavings / currentMonthlyCost) * 100;
-
-      // Mostra resultados reais baseados nos inputs
-      savingsElement.textContent = `$${totalSavings.toFixed(2)}`;
-      percentageElement.textContent = `${savingsPercentage.toFixed(1)}% de redução`;
-
-      // Debug no console para verificar cálculos
-      console.log("Cálculo Detalhado:", {
-        invocations,
-        memory,
-        time,
-        invocationCost: invocationCost.toFixed(2),
-        computeCost: computeCost.toFixed(2),
-        currentMonthlyCost: currentMonthlyCost.toFixed(2),
-        rightSizingSavings: rightSizingSavings.toFixed(2),
-        gravitonSavings: gravitonSavings.toFixed(2),
-        concurrencySavings: concurrencySavings.toFixed(2),
-        layersSavings: layersSavings.toFixed(2),
-        totalSavings: totalSavings.toFixed(2),
-        savingsPercentage: savingsPercentage.toFixed(1),
-      });
-    }
-
-    // Adicionar listeners para atualização em tempo real
-    const invocationsElement = document.getElementById(
-      "invocations",
-    ) as HTMLInputElement;
-    const memoryElement = document.getElementById("memory") as HTMLInputElement;
-    const timeElement = document.getElementById("time") as HTMLInputElement;
-
-    if (invocationsElement)
-      invocationsElement.addEventListener("input", calculateSavings);
-    if (memoryElement)
-      memoryElement.addEventListener("input", calculateSavings);
-    if (timeElement) timeElement.addEventListener("input", calculateSavings);
-
-    // Calcular no load
-    calculateSavings();
-  </script>
 </BaseLayout>

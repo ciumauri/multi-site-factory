@@ -1,12 +1,26 @@
 import React, { useMemo, useState } from "react";
 import { Calculator, Server } from "lucide-react";
+import type { Ec2OnDemandOption } from "../lib/ec2-prices";
 
 type Props = {
   /** Preço On-Demand por hora (USD), ex.: 0.1449 */
   hourlyUsd: number;
-  /** Ex.: r5.large — exibido no título */
+  /** Ex.: r5.large — título quando não há seletor */
   instanceType: string;
+  /** Várias instâncias (us-east-1): exibe seletor e ignora título fixo */
+  instanceOptions?: Ec2OnDemandOption[];
+  /** Região citada no texto de referência (default us-east-1) */
+  priceRegionLabel?: string;
 };
+
+function initialPickerIndex(
+  options: Ec2OnDemandOption[] | undefined,
+  preferredType: string,
+): number {
+  if (!options?.length) return 0;
+  const i = options.findIndex((o) => o.instanceType === preferredType);
+  return i >= 0 ? i : 0;
+}
 
 const HOUR_PRESETS: { label: string; hours: number }[] = [
   { label: "Comercial (~176 h)", hours: 176 },
@@ -14,11 +28,29 @@ const HOUR_PRESETS: { label: string; hours: number }[] = [
   { label: "24/7 (~720 h)", hours: 720 },
 ];
 
-export default function Ec2CostCalculator({ hourlyUsd, instanceType }: Props) {
+export default function Ec2CostCalculator({
+  hourlyUsd,
+  instanceType,
+  instanceOptions,
+  priceRegionLabel = "us-east-1",
+}: Props) {
+  const showPicker = Boolean(instanceOptions && instanceOptions.length > 1);
+  const [pickIdx, setPickIdx] = useState(() =>
+    initialPickerIndex(instanceOptions, instanceType),
+  );
   const [hours, setHours] = useState(720);
 
+  const active = showPicker
+    ? instanceOptions![pickIdx]
+    : { hourlyUsd, instanceType };
+
+  const refSuffix =
+    showPicker
+      ? `(On-Demand em ${priceRegionLabel})`
+      : `(base do artigo, ${priceRegionLabel})`;
+
   const row = useMemo(() => {
-    const od = hourlyUsd * hours;
+    const od = active.hourlyUsd * hours;
     const after30 = od * 0.7;
     const after40 = od * 0.6;
     const after70 = od * 0.3;
@@ -31,26 +63,49 @@ export default function Ec2CostCalculator({ hourlyUsd, instanceType }: Props) {
       save40: od - after40,
       save70: od - after70,
     };
-  }, [hourlyUsd, hours]);
+  }, [active.hourlyUsd, hours]);
 
   return (
     <div
-      className="not-prose my-10 rounded-xl border border-cyan-500/30 bg-slate-900 p-6 text-left shadow-xl [color-scheme:dark]"
+      className="not-prose card-featured my-10 text-left scheme-dark"
       data-component="ec2-cost-calculator"
     >
+      {showPicker ? (
+        <div className="mb-6">
+          <label
+            className="mb-2 block text-xs font-medium uppercase tracking-wide text-slate-500"
+            htmlFor="ec2-instance-picker"
+          >
+            Tipo de instância ({priceRegionLabel})
+          </label>
+          <select
+            id="ec2-instance-picker"
+            className="form-input max-w-full font-mono text-base sm:max-w-md"
+            value={pickIdx}
+            onChange={(e) => setPickIdx(Number(e.target.value))}
+          >
+            {instanceOptions!.map((o, i) => (
+              <option key={o.instanceType} value={i}>
+                {o.instanceType} — ${o.hourlyUsd.toFixed(4)}/h
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <Calculator className="shrink-0 text-cyan-400" size={26} aria-hidden />
         <div>
           <h3 className="m-0 text-lg font-bold text-white">
-            Estimativa de custo EC2 — {instanceType}
+            Estimativa de custo EC2 — {active.instanceType}
           </h3>
           <p className="mt-1 mb-0 flex flex-wrap items-center gap-2 text-sm text-slate-400">
             <Server size={14} className="text-slate-500" aria-hidden />
             On-Demand de referência:{" "}
             <span className="font-mono text-cyan-300">
-              ${hourlyUsd.toFixed(4)}/h
+              ${active.hourlyUsd.toFixed(4)}/h
             </span>{" "}
-            (base do artigo, us-east-1)
+            {refSuffix}
           </p>
         </div>
       </div>
@@ -98,14 +153,14 @@ export default function Ec2CostCalculator({ hourlyUsd, instanceType }: Props) {
           </p>
           <p className="mt-1 mb-0 text-xs text-slate-500">Referência mensal</p>
         </div>
-        <div className="rounded-lg border border-emerald-500/40 bg-emerald-950/40 p-4">
-          <p className="mb-1 text-xs uppercase tracking-wide text-emerald-400/90">
+        <div className="rounded-lg border border-slate-700 bg-slate-950/80 p-4">
+          <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             Maior economia (ex. Spot ~70%)
           </p>
-          <p className="m-0 text-2xl font-bold text-emerald-400">
+          <p className="m-0 text-2xl font-bold text-white">
             ${row.after70.toFixed(2)}
           </p>
-          <p className="mt-1 mb-0 text-xs text-emerald-200/80">
+          <p className="mt-1 mb-0 text-xs text-slate-500">
             −${row.save70.toFixed(2)} vs On-Demand
           </p>
         </div>
@@ -113,7 +168,7 @@ export default function Ec2CostCalculator({ hourlyUsd, instanceType }: Props) {
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             ~30% abaixo (RI / SP típico)
           </p>
-          <p className="m-0 text-xl font-semibold text-slate-100">
+          <p className="m-0 text-2xl font-bold text-white">
             ${row.after30.toFixed(2)}
           </p>
           <p className="mt-1 mb-0 text-xs text-slate-500">
@@ -124,7 +179,7 @@ export default function Ec2CostCalculator({ hourlyUsd, instanceType }: Props) {
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             ~40% abaixo (ex. SP compute)
           </p>
-          <p className="m-0 text-xl font-semibold text-slate-100">
+          <p className="m-0 text-2xl font-bold text-white">
             ${row.after40.toFixed(2)}
           </p>
           <p className="mt-1 mb-0 text-xs text-slate-500">

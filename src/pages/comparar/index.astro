@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
-import CloudSavingsCalculator from '../../components/CloudSavingsCalculator.tsx';
+import { listUsEastOnDemandOptions } from '../../lib/ec2-prices';
 import '../../styles/global.css';
 
 // Ler os dados gerados pelo script
@@ -10,6 +10,7 @@ const allInstances = pricesData.default.instances;
 const categories = pricesData.default.categories;
 const bestValue = pricesData.default.bestValue;
 const ec2Demo = bestValue.memory;
+const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
 ---
 
 <BaseLayout 
@@ -209,28 +210,25 @@ const ec2Demo = bestValue.memory;
           Estimativa de custo EC2
         </h2>
         <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
-          Exemplo com{" "}
-          <span class="text-white font-semibold">{ec2Demo.instanceType}</span>{" "}
-          em <span class="text-brand-cyan font-mono">{ec2Demo.region}</span> —
-          abra uma instância no comparador para ver o preço exato do tipo que
-          você usa.
+          Preços On-Demand em{" "}
+          <span class="text-brand-cyan font-mono">us-east-1</span>. Escolha o
+          tipo abaixo ou abra a página da instância para comparar todas as
+          regiões.
         </p>
         <Ec2CostCalculator
           client:load
           hourlyUsd={ec2Demo.pricePerHour}
           instanceType={ec2Demo.instanceType}
+          instanceOptions={ec2InstanceOptions}
+          priceRegionLabel="us-east-1"
         />
-        <h3 class="text-xl font-bold mt-14 mb-4 text-center text-gray-200">
-          Serverless (Lambda)
-        </h3>
-        <p class="text-center text-gray-400 mb-6 text-sm max-w-xl mx-auto">
-          Estimativa por invocações, memória e duração — mesma lógica da página{" "}
+        <p class="text-center text-gray-500 text-sm mt-8 max-w-lg mx-auto">
+          Para Lambda e serverless, use a aba correspondente na{" "}
           <a href="/calculadora" class="text-brand-cyan hover:underline">
-            Calculadora
+            Calculadora FinOps
           </a>
           .
         </p>
-        <CloudSavingsCalculator client:load />
       </section>
 
       <!-- Best Value Recommendations -->

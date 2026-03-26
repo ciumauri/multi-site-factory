@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Ec2CostCalculator from "../components/Ec2CostCalculator.tsx";
-import CloudSavingsCalculator from "../components/CloudSavingsCalculator.tsx";
+import FinopsCalculatorTabs from "../components/FinopsCalculatorTabs.tsx";
+import { listUsEastOnDemandOptions } from "../lib/ec2-prices";
 
 const pricesData = await import("../data/aws-prices.json");
+const ec2InstanceOptions = listUsEastOnDemandOptions(pricesData.default.instances);
 const ec2Demo = pricesData.default.bestValue.memory;
 ---
 
@@ -13,35 +14,25 @@ const ec2Demo = pricesData.default.bestValue.memory;
       <!-- Header -->
       <div class="mb-12 text-center">
         <h1 class="heading-1">Calculadora de Economia Cloud</h1>
-        <p class="text-body mx-auto max-w-3xl">
-          Estimativas para <strong>EC2</strong> (horas no mês, RI / Spot
-          ilustrativos) e para <strong>Lambda</strong> (invocações e duração).
+        <p class="text-body mx-auto max-w-3xl mb-2">
+          Escolha <strong>uma</strong> calculadora conforme o tipo de recurso:
+          máquina virtual (EC2) ou execuções serverless (Lambda).
+        </p>
+        <p class="text-caption mx-auto max-w-2xl text-gray-500">
+          Nos artigos sobre tipos de instância usamos só a de EC2, com o preço do
+          próprio artigo.
         </p>
       </div>
 
-      <h2 class="heading-2 mb-4 text-center">Custo EC2 (exemplo guiado)</h2>
-      <p class="text-small mb-8 max-w-2xl mx-auto text-center">
-        Valores On-Demand de referência em{" "}
-        <span class="text-brand-cyan font-mono">{ec2Demo.region}</span> para{" "}
-        <span class="text-white font-semibold">{ec2Demo.instanceType}</span>.
-        Nos artigos do blog, o mesmo componente usa o preço do tipo tratado no
-        texto.
-      </p>
-      <Ec2CostCalculator
+      <FinopsCalculatorTabs
         client:load
-        hourlyUsd={ec2Demo.pricePerHour}
-        instanceType={ec2Demo.instanceType}
+        ec2InstanceOptions={ec2InstanceOptions}
+        defaultEc2InstanceType={ec2Demo.instanceType}
+        ec2Region="us-east-1"
       />
 
-      <h2 class="heading-2 mb-4 mt-16 text-center">Lambda / serverless</h2>
-      <p class="text-small mb-8 max-w-2xl mx-auto text-center">
-        Ajuste invocações, memória e tempo de execução para ver o impacto das
-        otimizações FinOps (right-size, Graviton, etc.).
-      </p>
-      <CloudSavingsCalculator client:load />
-
       <!-- Benefits -->
-      <div class="grid-3">
+      <div class="grid-3 mt-8">
         <div class="card text-center">
           <div class="mb-3 text-3xl">🚀</div>
           <h3 class="heading-3 mb-2">Resultados Rápidos</h3>

@@ -1,5 +1,6 @@
 ---
 const { title, description, image = '/og-image.png' } = Astro.props;
+const { siteConfig } = Astro.locals;
 ---
 
 <!DOCTYPE html>
@@ -10,7 +11,7 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		
-		<title>{title} | FinOps Pro</title>
+		<title>{title} | {siteConfig.name}</title>
 		<meta name="description" content={description} />
 		
 		<!-- OpenGraph -->
@@ -18,7 +19,7 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={image} />
-		<meta property="og:site_name" content="FinOps Pro" />
+		<meta property="og:site_name" content={siteConfig.name} />
 		
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image" />
@@ -36,11 +37,11 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 			"image": {image},
 			"author": {
 				"@type": "Person",
-				"name": "FinOps Pro"
+				"name": {siteConfig.name}
 			},
 			"publisher": {
 				"@type": "Organization",
-				"name": "FinOps Pro",
+				"name": {siteConfig.name},
 				"logo": {
 					"@type": "ImageObject",
 					"url": "/logo.png"
@@ -49,7 +50,12 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 		}
 		</script>
 		
-		<style is:global>
+		<style is:global define:vars={{ 
+			'brand-primary': siteConfig.theme.primary, 
+			'brand-secondary': siteConfig.theme.secondary,
+			'brand-dark': siteConfig.theme.dark,
+			'brand-surface': siteConfig.theme.surface
+		}}>
 			@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 		</style>
 	</head>

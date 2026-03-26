@@ -1,0 +1,94 @@
+---
+title: "Vale a pena usar c5.large em 2026? Análise de Custo e Performance"
+description: "Descubra se a instância c5.large da AWS com 2 vCPUs e 4GB RAM é a melhor escolha para o seu orçamento de FinOps."
+pubDate: 2026-03-26
+cloudProvider: "AWS"
+tags: ["AWS Prices", "EC2", "Cost Optimization", "c5.large"]
+heroImage: "/images/aws-c5_large.png"
+savingsPotential: " até 70%"
+---
+
+## Análise Técnica da Instância c5.large
+
+Se você está buscando otimizar sua infraestrutura, a **c5.large** é uma opção que custa aproximadamente **$0.0978 por hora** na região de us-east-1. 
+
+### Especificações Principais:
+* **vCPUs:** 2
+* **Memória RAM:** 4 GB
+* **Arquitetura:** 64-bit
+* **Categoria:** compute
+
+### Comparativo de Eficiência (FinOps Score)
+Para calcular se a c5.large é eficiente, dividimos o custo pelo poder de processamento. 
+Com um custo de **$0.0978/hora**, esta instância entrega um excelente equilíbrio para workloads de Microserviços.
+
+> **Dica de Especialista:** Se você mudar para instâncias **Spot**, pode economizar até 70% sobre o valor de $0.0978.
+
+### Cenários de Uso Ideais
+
+#### Para Microserviços
+A c5.large brilha em ambientes que exigem alta disponibilidade e baixa latência. 
+Com 2 vCPUs e 4GB de RAM, você pode rodar:
+
+- **Microserviços:** Até 20 containers simultâneos
+- **Bancos de Dados:** PostgreSQL com até 100 conexões
+- **Processamento Batch:** Jobs que consomem até 4GB de memória
+
+### Análise de Custo-Benefício
+
+#### Custo Mensal Estimado
+- **Uso Contínuo (24/7):** $70.38
+- **Horário Comercial (8h/dia):** $17.20
+- **Uso Intermitente (4h/dia):** $8.60
+
+#### Economia Potencial
+- **Reserved Instances (1 ano):** $21.11/mês (30% de economia)
+- **Spot Instances:** $21.11/mês (70% de economia)
+- **Savings Plans:** $28.15/mês (40% de economia)
+
+### Quando Escolher c5.large
+
+✅ **Ideal para:**
+- Microserviços de médio porte
+- Aplicações que precisam de memória consistente
+- Orçamento mensal de até $200-500/mês
+
+❌ **Evitar se:**
+- Precisa de mais de 4 vCPUs
+- Requer mais de 8GB RAM
+- Workload é esporádica (considere Spot/Lambda)
+
+### Calculadora de ROI
+
+Use nossa calculadora abaixo para estimar sua economia:
+
+<Calculator client:load />
+
+### Próximos Passos
+
+1. **Teste em ambiente de dev:** Use a c5.large por 1 semana
+2. **Monitore métricas:** CPU, memória e custo real
+3. **Compare alternativas:** Teste instâncias similares
+4. **Otimize:** Considere Reserved ou Spot se aplicável
+
+### Conclusão
+
+A c5.large é uma excelente escolha para Microserviços que precisam de 2 vCPUs e 4GB RAM. 
+Com um custo de $0.0978/hora, oferece um bom equilíbrio entre performance e custo.
+
+**Recomendação Final:** Use c5.large para aplicações críticas e considere Reserved Instances para maximizar economia.
+
+---
+
+## 🚀 Quer Otimizar Seus Custos AWS?
+
+Baixe nosso script gratuito de auditoria FinOps e descubra onde você está perdendo dinheiro:
+
+<form class="mt-8 p-6 bg-brand-surface rounded-xl">
+  <h3 class="text-xl font-bold mb-4">Script de Auditoria AWS</h3>
+  <p class="text-gray-300 mb-4">Receba um script completo para identificar recursos não utilizados</p>
+  <div class="flex gap-4">
+    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary">
+    <button type="submit" class="finops-button-primary">Baixar Script</button>
+  </div>
+</form>

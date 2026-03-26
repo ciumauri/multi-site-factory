@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-/* Custom FinOps theme */
+/* Custom FinOps theme com cores dinâmicas */
 @theme {
-  --color-brand-dark: #0B0E14;
-  --color-brand-surface: #161B22;
-  --color-brand-cyan: #06B6D4;
-  --color-brand-emerald: #10B981;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-surface: var(--brand-surface);
 }
 
 @layer base {
@@ -16,18 +16,18 @@
 
 @layer components {
   .finops-card {
-    @apply bg-brand-surface border border-brand-cyan/20 rounded-xl p-6 hover:border-brand-cyan/40 transition-colors;
+    @apply bg-brand-surface border border-brand-primary/20 rounded-xl p-6 hover:border-brand-primary/40 transition-colors;
   }
   
   .finops-button-primary {
-    @apply bg-brand-cyan hover:bg-cyan-500 text-brand-dark font-bold py-3 px-6 rounded transition-colors;
+    @apply bg-brand-primary hover:bg-brand-primary/90 text-brand-dark font-bold py-3 px-6 rounded transition-colors;
   }
   
   .finops-button-secondary {
-    @apply border border-brand-cyan text-brand-cyan hover:bg-brand-cyan hover:text-brand-dark font-bold py-3 px-6 rounded transition-colors;
+    @apply border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-brand-dark font-bold py-3 px-6 rounded transition-colors;
   }
   
   .finops-gradient-text {
-    @apply bg-gradient-to-r from-brand-cyan to-brand-emerald bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-primary to-brand-secondary bg-clip-text text-transparent;
   }
 }

@@ -1,0 +1,239 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Calculadora FinOps">
+  <div class="min-h-screen bg-gray-900 py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1
+          class="text-5xl font-bold mb-4 bg-linear-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent"
+        >
+          Calculadora de Economia Cloud
+        </h1>
+        <p class="text-xl text-gray-300">
+          Descubra quanto você pode economizar na AWS com nossas estratégias de
+          FinOps
+        </p>
+      </div>
+
+      <!-- Calculator Card -->
+      <div
+        class="bg-gray-800 border border-gray-700 rounded-2xl p-8 shadow-2xl"
+      >
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white mb-2">
+            Configure seu ambiente atual
+          </h2>
+          <p class="text-gray-400">
+            Preencha os dados abaixo para calcular sua economia potencial
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="space-y-2">
+            <label
+              class="block text-sm font-semibold text-cyan-400 uppercase tracking-wider"
+            >
+              📊 Invocações Mensais
+            </label>
+            <input
+              type="number"
+              id="invocations"
+              value="1000000"
+              class="w-full p-4 rounded-lg bg-gray-900 border border-gray-600 text-white text-lg focus:border-cyan-500 focus:outline-none transition-colors"
+              placeholder="Ex: 1000000"
+            />
+            <p class="text-xs text-gray-500">Número de execuções por mês</p>
+          </div>
+
+          <div class="space-y-2">
+            <label
+              class="block text-sm font-semibold text-cyan-400 uppercase tracking-wider"
+            >
+              💾 Memória (MB)
+            </label>
+            <input
+              type="number"
+              id="memory"
+              value="1024"
+              class="w-full p-4 rounded-lg bg-gray-900 border border-gray-600 text-white text-lg focus:border-cyan-500 focus:outline-none transition-colors"
+              placeholder="Ex: 1024"
+            />
+            <p class="text-xs text-gray-500">Memória RAM por execução</p>
+          </div>
+
+          <div class="space-y-2">
+            <label
+              class="block text-sm font-semibold text-cyan-400 uppercase tracking-wider"
+            >
+              ⏱️ Tempo (ms)
+            </label>
+            <input
+              type="number"
+              id="time"
+              value="500"
+              class="w-full p-4 rounded-lg bg-gray-900 border border-gray-600 text-white text-lg focus:border-cyan-500 focus:outline-none transition-colors"
+              placeholder="Ex: 500"
+            />
+            <p class="text-xs text-gray-500">Duração média por execução</p>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div
+          class="bg-linear-to-r from-emerald-600/20 to-cyan-600/20 border border-emerald-500/30 rounded-xl p-8 mb-8"
+        >
+          <div class="text-center">
+            <p
+              class="text-emerald-400 font-semibold text-sm uppercase tracking-wider mb-2"
+            >
+              💰 Sua Economia Estimada
+            </p>
+            <p id="savings" class="text-5xl font-bold text-emerald-400 mb-2">
+              $50.00
+            </p>
+            <p class="text-gray-300 text-lg">por mês</p>
+            <div
+              class="mt-4 inline-flex items-center gap-2 bg-emerald-500/20 px-3 py-1 rounded-full"
+            >
+              <span id="percentage" class="text-emerald-400 font-semibold"
+                >40% de redução</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center">
+          <button
+            class="bg-linear-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-gray-900 font-bold py-4 px-8 rounded-xl text-lg transition-all transform hover:scale-105 shadow-lg"
+          >
+            📥 Baixar Relatório Completo
+          </button>
+          <p class="text-gray-400 text-sm mt-3">
+            Receba análise detalhada e recomendações personalizadas
+          </p>
+        </div>
+      </div>
+
+      <!-- Benefits -->
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <div
+          class="bg-gray-800 border border-gray-700 rounded-xl p-6 text-center"
+        >
+          <div class="text-3xl mb-3">🚀</div>
+          <h3 class="text-white font-semibold mb-2">Resultados Rápidos</h3>
+          <p class="text-gray-400 text-sm">Economia em até 30 dias</p>
+        </div>
+        <div
+          class="bg-gray-800 border border-gray-700 rounded-xl p-6 text-center"
+        >
+          <div class="text-3xl mb-3">📈</div>
+          <h3 class="text-white font-semibold mb-2">ROI Comprovado</h3>
+          <p class="text-gray-400 text-sm">Até 40% de economia</p>
+        </div>
+        <div
+          class="bg-gray-800 border border-gray-700 rounded-xl p-6 text-center"
+        >
+          <div class="text-3xl mb-3">🎯</div>
+          <h3 class="text-white font-semibold mb-2">Especialistas</h3>
+          <p class="text-gray-400 text-sm">Análise profissional</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Calculadora funcional com dados reais
+    function calculateSavings() {
+      const invocationsInput = document.getElementById(
+        "invocations",
+      ) as HTMLInputElement;
+      const memoryInput = document.getElementById("memory") as HTMLInputElement;
+      const timeInput = document.getElementById("time") as HTMLInputElement;
+      const savingsElement = document.getElementById("savings");
+      const percentageElement = document.getElementById("percentage");
+
+      if (
+        !invocationsInput ||
+        !memoryInput ||
+        !timeInput ||
+        !savingsElement ||
+        !percentageElement
+      ) {
+        return;
+      }
+
+      // Pega valores reais dos inputs
+      const invocations = parseFloat(invocationsInput.value) || 0;
+      const memory = parseFloat(memoryInput.value) || 0;
+      const time = parseFloat(timeInput.value) || 0;
+
+      // Cálculo AWS Lambda REAL baseado nos inputs do usuário
+      const invocationCost = (invocations / 1000000) * 0.2; // $0.20 por 1M de invocações
+      const computeCost =
+        invocations * (time / 1000) * (memory / 1024) * 0.0000166667; // $0.0000166667 por GB-segundo
+      const currentMonthlyCost = invocationCost + computeCost;
+
+      // Estratégias de otimização calculadas DINAMICAMENTE
+      // Right-sizing: economiza baseado no quão over-provisioned está a memória
+      const optimalMemory = Math.max(128, Math.min(3008, memory * 0.7)); // 70% do valor atual
+      const rightSizingSavings =
+        ((memory - optimalMemory) / memory) * computeCost * 0.8; // 80% do ganho
+
+      // Graviton: 20% de economia real no compute cost
+      const gravitonSavings = computeCost * 0.2;
+
+      // Provisioned Concurrency: economiza baseado no tempo de execução
+      const concurrencySavings = time > 1000 ? computeCost * 0.1 : 0; // 10% se > 1s
+
+      // Layers: economiza baseado no número de invocações
+      const layersSavings = invocations > 1000000 ? invocationCost * 0.05 : 0; // 5% se > 1M
+
+      const totalSavings =
+        rightSizingSavings +
+        gravitonSavings +
+        concurrencySavings +
+        layersSavings;
+      const savingsPercentage = (totalSavings / currentMonthlyCost) * 100;
+
+      // Mostra resultados reais baseados nos inputs
+      savingsElement.textContent = `$${totalSavings.toFixed(2)}`;
+      percentageElement.textContent = `${savingsPercentage.toFixed(1)}% de redução`;
+
+      // Debug no console para verificar cálculos
+      console.log("Cálculo Detalhado:", {
+        invocations,
+        memory,
+        time,
+        invocationCost: invocationCost.toFixed(2),
+        computeCost: computeCost.toFixed(2),
+        currentMonthlyCost: currentMonthlyCost.toFixed(2),
+        rightSizingSavings: rightSizingSavings.toFixed(2),
+        gravitonSavings: gravitonSavings.toFixed(2),
+        concurrencySavings: concurrencySavings.toFixed(2),
+        layersSavings: layersSavings.toFixed(2),
+        totalSavings: totalSavings.toFixed(2),
+        savingsPercentage: savingsPercentage.toFixed(1),
+      });
+    }
+
+    // Adicionar listeners para atualização em tempo real
+    const invocationsElement = document.getElementById(
+      "invocations",
+    ) as HTMLInputElement;
+    const memoryElement = document.getElementById("memory") as HTMLInputElement;
+    const timeElement = document.getElementById("time") as HTMLInputElement;
+
+    if (invocationsElement)
+      invocationsElement.addEventListener("input", calculateSavings);
+    if (memoryElement)
+      memoryElement.addEventListener("input", calculateSavings);
+    if (timeElement) timeElement.addEventListener("input", calculateSavings);
+
+    // Calcular no load
+    calculateSavings();
+  </script>
+</BaseLayout>

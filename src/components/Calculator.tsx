@@ -2,22 +2,30 @@ import React, { useState, useEffect } from "react";
 import { Calculator as CalcIcon, TrendingDown, DollarSign } from "lucide-react";
 
 export default function FinOpsCalculator() {
-  const [computeTime, setComputeTime] = useState(500); // ms
-  const [invocations, setInvocations] = useState(1000000); // 1M
-  const [memory, setMemory] = useState(1024); // MB
-  const [savings, setSavings] = useState(0);
+  const [computeTime, setComputeTime] = useState(1000); // ms
+  const [invocations, setInvocations] = useState(10000000); // 10M
+  const [memory, setMemory] = useState(2048); // MB
+  const [savings, setSavings] = useState(150.75); // Valor inicial para teste
   const [email, setEmail] = useState("");
   const [showEmailForm, setShowEmailForm] = useState(false);
 
   // Lógica simplificada de cálculo de economia
   useEffect(() => {
-    const baseCost =
-      (invocations / 1000000) *
-      (computeTime / 1000) *
-      (memory / 1024) *
-      0.0000166667;
-    const optimizedCost = baseCost * 0.6; // Simulação de 40% de economia
-    setSavings(baseCost - optimizedCost);
+    // Cálculo mais simples e visível
+    const invocationCost = (invocations / 1000000) * 0.2; // $0.20 por 1M
+    const computeCost =
+      invocations * (computeTime / 1000) * (memory / 1024) * 0.0000166667;
+    const totalCost = invocationCost + computeCost;
+    const savings = totalCost * 0.4 * 30; // 40% de economia mensal
+
+    console.log("Cálculo:", {
+      invocationCost,
+      computeCost,
+      totalCost,
+      savings,
+    });
+
+    setSavings(savings);
   }, [computeTime, invocations, memory]);
 
   const handleDownloadReport = () => {

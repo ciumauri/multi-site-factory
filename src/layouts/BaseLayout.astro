@@ -1,5 +1,6 @@
 ---
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 const { title, description, image = '/og-image.png' } = Astro.props;
 const { siteConfig } = Astro.locals;
 ---
@@ -63,5 +64,6 @@ const { siteConfig } = Astro.locals;
 	<body>
 		<Header />
 		<slot />
+		<Footer />
 	</body>
 </html>

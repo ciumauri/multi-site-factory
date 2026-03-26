@@ -1,10 +1,7 @@
 import { getCollection } from "astro:content";
 
 export async function getSitePosts(siteFolder: string) {
-  return await getCollection("blog", ({ id }) => {
-    // Temporariamente retorna todos os posts para debug
-    return true; // id.startsWith(`${siteFolder}/`);
-  });
+  return await getCollection("blog");
 }
 
 export async function getSitePost(siteFolder: string, slug: string) {

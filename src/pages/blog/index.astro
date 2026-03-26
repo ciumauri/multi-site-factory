@@ -7,14 +7,6 @@ import "../../styles/global.css";
 const { siteConfig } = Astro.locals;
 const posts = await getSitePosts(siteConfig.contentFolder);
 
-// Debug
-console.log("Site config:", siteConfig);
-console.log("Posts encontrados:", posts.length);
-console.log(
-  "Posts:",
-  posts.map((p) => p.id),
-);
-
 // Ordenar por data
 const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

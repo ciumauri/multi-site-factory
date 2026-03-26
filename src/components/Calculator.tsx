@@ -65,9 +65,9 @@ export default function FinOpsCalculator() {
   };
 
   return (
-    <div className="my-8 p-6 bg-brand-surface border border-brand-cyan/20 rounded-xl shadow-2xl">
+    <div className="my-8 p-6 bg-gray-800 border border-cyan-500/20 rounded-xl shadow-2xl">
       <div className="flex items-center gap-3 mb-6">
-        <CalcIcon className="text-brand-cyan" size={24} />
+        <CalcIcon className="text-cyan-500" size={24} />
         <h3 className="text-xl font-bold text-white m-0">
           Calculadora de ROI FinOps
         </h3>
@@ -83,7 +83,7 @@ export default function FinOpsCalculator() {
               type="number"
               value={invocations}
               onChange={(e) => setInvocations(Number(e.target.value))}
-              className="w-full bg-brand-dark border border-gray-700 rounded px-3 py-2 text-brand-cyan focus:border-brand-cyan outline-none"
+              className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-cyan-500 focus:border-cyan-500 outline-none"
             />
           </div>
           <div>
@@ -97,7 +97,7 @@ export default function FinOpsCalculator() {
               step="100"
               value={computeTime}
               onChange={(e) => setComputeTime(Number(e.target.value))}
-              className="w-full accent-brand-cyan"
+              className="w-full accent-cyan-500"
             />
             <span className="text-xs text-gray-500">{computeTime}ms</span>
           </div>
@@ -112,19 +112,19 @@ export default function FinOpsCalculator() {
               step="128"
               value={memory}
               onChange={(e) => setMemory(Number(e.target.value))}
-              className="w-full accent-brand-cyan"
+              className="w-full accent-cyan-500"
             />
             <span className="text-xs text-gray-500">{memory}MB</span>
           </div>
         </div>
 
-        <div className="bg-brand-dark/50 p-6 rounded-lg border border-brand-emerald/10 flex flex-col justify-center items-center">
+        <div className="bg-gray-900/50 p-6 rounded-lg border border-emerald-500/10 flex flex-col justify-center items-center">
           <p className="text-gray-400 font-mono text-sm uppercase tracking-wider">
             Economia Estimada
           </p>
           <div className="flex items-center gap-2 mt-2">
-            <TrendingDown className="text-brand-emerald" size={32} />
-            <span className="text-4xl font-bold text-brand-emerald">
+            <TrendingDown className="text-emerald-500" size={32} />
+            <span className="text-4xl font-bold text-emerald-500">
               ${savings.toFixed(2)}
             </span>
           </div>
@@ -137,7 +137,7 @@ export default function FinOpsCalculator() {
       {!showEmailForm ? (
         <button
           onClick={handleDownloadReport}
-          className="w-full mt-6 bg-brand-cyan hover:bg-cyan-500 text-brand-dark font-bold py-3 rounded transition-colors flex items-center justify-center gap-2"
+          className="w-full mt-6 bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 rounded transition-colors flex items-center justify-center gap-2"
         >
           <DollarSign size={18} />
           Baixar Relatório Completo de Otimização (PDF)
@@ -154,12 +154,12 @@ export default function FinOpsCalculator() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="seu@email.com"
               required
-              className="w-full bg-brand-dark border border-gray-700 rounded px-3 py-2 text-brand-cyan focus:border-brand-cyan outline-none"
+              className="w-full bg-gray-900 border border-gray-700 rounded px-3 py-2 text-cyan-500 focus:border-cyan-500 outline-none"
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-bold py-3 rounded transition-colors"
+            className="w-full bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 rounded transition-colors"
           >
             Enviar Relatório por E-mail
           </button>

@@ -44,10 +44,9 @@ export default function Ec2CostCalculator({
     ? instanceOptions![pickIdx]
     : { hourlyUsd, instanceType };
 
-  const refSuffix =
-    showPicker
-      ? `(On-Demand em ${priceRegionLabel})`
-      : `(base do artigo, ${priceRegionLabel})`;
+  const refSuffix = showPicker
+    ? `(On-Demand em ${priceRegionLabel})`
+    : `(base do artigo, ${priceRegionLabel})`;
 
   const row = useMemo(() => {
     const od = active.hourlyUsd * hours;
@@ -144,7 +143,7 @@ export default function Ec2CostCalculator({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-slate-700 bg-slate-950/80 p-4">
+        <div className="card">
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             On-Demand
           </p>
@@ -153,7 +152,7 @@ export default function Ec2CostCalculator({
           </p>
           <p className="mt-1 mb-0 text-xs text-slate-500">Referência mensal</p>
         </div>
-        <div className="rounded-lg border border-slate-700 bg-slate-950/80 p-4">
+        <div className="card">
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             Maior economia (ex. Spot ~70%)
           </p>
@@ -164,7 +163,7 @@ export default function Ec2CostCalculator({
             −${row.save70.toFixed(2)} vs On-Demand
           </p>
         </div>
-        <div className="rounded-lg border border-slate-700 bg-slate-950/80 p-4">
+        <div className="card">
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             ~30% abaixo (RI / SP típico)
           </p>
@@ -175,7 +174,7 @@ export default function Ec2CostCalculator({
             Economia ~${row.save30.toFixed(2)}
           </p>
         </div>
-        <div className="rounded-lg border border-slate-700 bg-slate-950/80 p-4">
+        <div className="card">
           <p className="mb-1 text-xs uppercase tracking-wide text-slate-500">
             ~40% abaixo (ex. SP compute)
           </p>

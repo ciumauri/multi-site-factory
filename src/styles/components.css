@@ -267,16 +267,22 @@
   width: 100%;
   padding: 1rem;
   border-radius: 0.5rem;
-  background-color: rgb(17 24 39);
-  border: 1px solid rgb(75 85 99);
-  color: white;
+  background-color: rgb(31 41 55);
+  border: 1px solid rgb(55 65 81);
+  color: rgb(243 244 246);
   font-size: 1.125rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .form-input:focus {
   outline: none;
   border-color: rgb(6 182 212);
+  background-color: rgb(31 41 55);
+  box-shadow: 0 0 0 3px rgb(6 182 212 / 0.1);
+}
+
+.form-input::placeholder {
+  color: rgb(156 163 175);
 }
 
 .form-label {

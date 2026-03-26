@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Calculator from "../../components/Calculator.tsx";
 import "../../styles/global.css";
 
 export async function getStaticPaths() {
@@ -22,61 +21,45 @@ const { entry } = Astro.props;
 ---
 
 <BaseLayout title={entry.data.title}>
-  <div class="min-h-screen py-16 px-6">
-    <div class="max-w-4xl mx-auto">
+  <div class="section">
+    <div class="container-sm">
       <!-- Article Header -->
       <header class="mb-12">
         <div class="flex items-center gap-3 mb-6">
-          <span
-            class="bg-cyan-500/20 text-cyan-400 text-sm font-bold px-3 py-1 rounded"
-          >
+          <span class="badge-primary">
             {entry.data.cloudProvider || "AWS"}
           </span>
-          <span
-            class="bg-emerald-500/20 text-emerald-400 text-sm font-bold px-3 py-1 rounded"
-          >
+          <span class="badge-secondary">
             {entry.data.pubDate.toLocaleDateString()}
           </span>
         </div>
 
-        <h1
-          class="text-4xl md:text-5xl font-bold mb-6 bg-linear-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent"
-        >
+        <h1 class="heading-1">
           {entry.data.title}
         </h1>
 
-        <p class="text-xl text-gray-300 mb-8">
+        <p class="text-body mb-8">
           {entry.data.description}
         </p>
 
         <div class="flex gap-2 flex-wrap mb-8">
           {
             entry.data.tags.map((tag) => (
-              <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-                {tag}
-              </span>
+              <span class="badge-outline">{tag}</span>
             ))
           }
         </div>
       </header>
 
       <!-- Article Content -->
-      <article class="prose prose-invert max-w-none">
+      <article class="prose prose-invert max-w-none mb-16">
         <div set:html={entry.body} />
       </article>
 
-      <!-- Calculator Section -->
-      <section class="mt-16">
-        <h2 class="text-3xl font-bold text-center mb-12">Calculadora de ROI</h2>
-        <Calculator client:load />
-      </section>
-
       <!-- Related Articles -->
-      <section class="mt-16">
-        <h2 class="text-3xl font-bold text-center mb-12">
-          Artigos Relacionados
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section class="mb-16">
+        <h2 class="heading-2 text-center mb-12">Artigos Relacionados</h2>
+        <div class="grid-2">
           <!-- Related articles will be added here -->
         </div>
       </section>

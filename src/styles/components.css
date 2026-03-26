@@ -1,0 +1,291 @@
+/* Sistema de Design Unificado - FinOps Blog */
+
+/* Títulos - Padrão Consistente */
+.heading-1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, rgb(6 182 212), rgb(16 185 129));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (min-width: 768px) {
+  .heading-1 {
+    font-size: 3rem;
+  }
+}
+
+.heading-2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .heading-2 {
+    font-size: 1.875rem;
+  }
+}
+
+.heading-3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .heading-3 {
+    font-size: 1.5rem;
+  }
+}
+
+.heading-4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .heading-4 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Cards - Padrão Consistente */
+.card {
+  background-color: rgb(31 41 55);
+  border: 1px solid rgb(55 65 81);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: rgb(6 182 212 / 0.4);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.card-featured {
+  background-color: rgb(31 41 55);
+  border: 1px solid rgb(55 65 81);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* Botões - Padrão Consistente */
+.btn-primary {
+  background: linear-gradient(to right, rgb(6 182 212), rgb(16 185 129));
+  color: rgb(17 24 39);
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  transform: scale(1);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, rgb(8 198 220), rgb(5 150 105));
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background-color: rgb(55 65 81);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgb(75 85 99);
+}
+
+.btn-outline {
+  border: 1px solid rgb(6 182 212);
+  color: rgb(6 182 212);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: rgb(6 182 212);
+  color: rgb(17 24 39);
+}
+
+/* Textos - Padrão Consistente */
+.text-body {
+  color: rgb(209 213 225);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.text-small {
+  color: rgb(156 163 175);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.text-caption {
+  color: rgb(107 114 128);
+  font-size: 0.875rem;
+}
+
+/* Badges - Padrão Consistente */
+.badge-primary {
+  background-color: rgb(6 182 212 / 0.2);
+  color: rgb(6 182 212);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.badge-secondary {
+  background-color: rgb(16 185 129 / 0.2);
+  color: rgb(16 185 129);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.badge-outline {
+  background-color: rgb(55 65 81);
+  border: 1px solid rgb(6 182 212 / 0.2);
+  color: rgb(6 182 212);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Seções - Padrão Consistente */
+.section {
+  padding: 4rem 1.5rem;
+}
+
+.section-sm {
+  padding: 3rem 1.5rem;
+}
+
+.section-lg {
+  padding: 5rem 1.5rem;
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.container-sm {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.container-lg {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+/* Grids - Padrão Consistente */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Formulários - Padrão Consistente */
+.form-input {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: rgb(17 24 39);
+  border: 1px solid rgb(75 85 99);
+  color: white;
+  font-size: 1.125rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgb(6 182 212);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(6 182 212);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+/* Mobile Responsivo */
+@media (max-width: 768px) {
+  .card-featured {
+    padding: 1.5rem;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}

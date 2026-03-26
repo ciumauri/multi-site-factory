@@ -1,119 +1,166 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Calculator from '../components/Calculator.tsx';
-import '../styles/global.css';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/global.css";
 ---
 
-<BaseLayout title="FinOps Pro - Otimização de Custos de Nuvem" description="Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas.">
-	<div class="min-h-screen">
-		<!-- Hero Section -->
-		<section class="py-20 px-6">
-			<div class="max-w-6xl mx-auto text-center">
-				<h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent">
-					FinOps Pro
-				</h1>
-				<p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-					Reduza custos de nuvem em até 60% com estratégias técnicas que funcionam
-				</p>
-				<div class="flex flex-col md:flex-row gap-4 justify-center">
-					<a href="/blog" class="bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 px-8 rounded-lg transition-colors">
-						Ver Artigos
-					</a>
-					<a href="#calculator" class="border border-cyan-500 text-cyan-500 hover:bg-cyan-500 hover:text-gray-900 font-bold py-3 px-8 rounded-lg transition-colors">
-						Calcular Economia
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- Featured Post -->
-        <div class="bg-gray-800 border border-gray-700 rounded-xl p-8 mb-12">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="bg-cyan-500/20 text-cyan-400 text-sm font-bold px-3 py-1 rounded">
-              AWS
-            </span>
-            <span class="bg-emerald-500/20 text-emerald-400 text-sm font-bold px-3 py-1 rounded">
-              EC2
-            </span>
-          </div>
-          <h2 class="text-3xl font-bold mb-4 text-white">
-            Como Economizar até 70% em Instâncias Lambda
-          </h2>
-          <p class="text-gray-300 mb-6 text-lg">
-            Descubra estratégias práticas para reduzir custos em funções serverless sem comprometer performance. Guia completo com exemplos reais.
-          </p>
-          <div class="flex gap-2 flex-wrap mb-6">
-            <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-              Lambda
-            </span>
-            <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-              Cost Optimization
-            </span>
-            <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-              Serverless
-            </span>
-          </div>
-          <button class="bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors">
-            Ler Artigo Completo
-          </button>
+<BaseLayout
+  title="FinOps Pro - Otimização de Custos de Nuvem"
+  description="Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas."
+>
+  <div class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="section-lg">
+      <div class="container text-center">
+        <h1 class="heading-1">FinOps Pro</h1>
+        <p class="text-body max-w-3xl mx-auto">
+          Reduza custos de nuvem em até 60% com estratégias técnicas que
+          funcionam
+        </p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
+          <a href="/blog" class="btn-primary"> Ver Artigos </a>
+          <a href="/calculadora" class="btn-outline"> Calcular Economia </a>
         </div>
+      </div>
+    </section>
 
-		<!-- Features Section -->
-		<section class="py-16 px-6 bg-gray-800/50">
-			<div class="max-w-6xl mx-auto">
-				<h2 class="text-3xl font-bold text-center mb-12">Como Funciona</h2>
-				<div class="grid md:grid-cols-3 gap-8">
-					<div class="text-center">
-						<div class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-cyan-500">1</span>
-						</div>
-						<h3 class="text-xl font-bold mb-3">Análise Técnica</h3>
-						<p class="text-gray-400">Identificamos gargalos de custos com scripts de auditoria automatizados</p>
-					</div>
-					<div class="text-center">
-						<div class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-emerald-500">2</span>
-						</div>
-						<h3 class="text-xl font-bold mb-3">Otimização</h3>
-						<p class="text-gray-400">Implementamos estratégias de right-sizing, arm64 e serverless</p>
-					</div>
-					<div class="text-center">
-						<div class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-cyan-500">3</span>
-						</div>
-						<h3 class="text-xl font-bold mb-3">Monitoramento</h3>
-						<p class="text-gray-400">Acompanhamos os resultados com dashboards em tempo real</p>
-					</div>
-				</div>
-			</div>
-		</section>
+    <!-- Featured Post -->
+    <div class="section container-sm">
+      <div class="card-featured">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="badge-primary">AWS</span>
+          <span class="badge-secondary">EC2</span>
+        </div>
+        <h2 class="heading-2">Como Economizar até 70% em Instâncias Lambda</h2>
+        <p class="text-body mb-6">
+          Descubra estratégias práticas para reduzir custos em funções
+          serverless sem comprometer performance. Guia completo com exemplos
+          reais.
+        </p>
+        <div class="flex gap-2 flex-wrap mb-6">
+          <span class="badge-outline">Lambda</span>
+          <span class="badge-outline">Cost Optimization</span>
+          <span class="badge-outline">Serverless</span>
+        </div>
+        <button class="btn-primary"> Ler Artigo Completo </button>
+      </div>
+    </div>
 
-		<!-- Calculator Section -->
-		<section id="calculator" class="py-16 px-6">
-			<div class="max-w-4xl mx-auto">
-				<h2 class="text-3xl font-bold text-center mb-12">Calculadora de ROI</h2>
-				<Calculator client:load />
-			</div>
-		</section>
+    <!-- Features Section -->
+    <section class="section bg-gray-800/50">
+      <div class="container">
+        <h2 class="heading-2 text-center mb-12">Como Funciona</h2>
+        <div class="grid-3">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-cyan-500">1</span>
+            </div>
+            <h3 class="heading-3 mb-3">Análise Técnica</h3>
+            <p class="text-small">
+              Identificamos gargalos de custos com scripts de auditoria
+              automatizados
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-emerald-500">2</span>
+            </div>
+            <h3 class="heading-3 mb-3">Otimização</h3>
+            <p class="text-small">
+              Implementamos estratégias de right-sizing, arm64 e serverless
+            </p>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-cyan-500">3</span>
+            </div>
+            <h3 class="heading-3 mb-3">Monitoramento</h3>
+            <p class="text-small">
+              Acompanhamos os resultados com dashboards em tempo real
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-		<!-- CTA Section -->
-		<section class="py-16 px-6 bg-gradient-to-r from-cyan-500/10 to-emerald-500/10">
-			<div class="max-w-4xl mx-auto text-center">
-				<h2 class="text-3xl font-bold mb-6">Pronto para Economizar?</h2>
-				<p class="text-xl text-gray-300 mb-8">
-					Baixe nosso script de auditoria gratuita e comece a identificar oportunidades de economia hoje mesmo.
-				</p>
-				<form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-					<input 
-						type="email" 
-						placeholder="seu@email.com"
-						class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
-					/>
-					<button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors">
-						Baixar Script
-					</button>
-				</form>
-			</div>
-		</section>
-	</div>
+    <!-- Calculator Section -->
+    <section id="calculator" class="section">
+      <div class="container-sm">
+        <h2 class="heading-2 text-center mb-12">
+          Calculadora de Economia Cloud
+        </h2>
+        <div class="card-featured">
+          <div class="text-center mb-8">
+            <h3 class="heading-3 mb-4">Descubra Seu Potencial de Economia</h3>
+            <p class="text-body mb-6">
+              Nossa calculadora profissional analisa seu ambiente AWS e mostra
+              exatamente quanto você pode economizar com estratégias de FinOps
+              comprovadas.
+            </p>
+          </div>
+
+          <div class="grid-3 mb-8">
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl font-bold text-cyan-500">📊</span>
+              </div>
+              <h4 class="heading-4 mb-2">Análise Real</h4>
+              <p class="text-small">
+                Cálculos baseados nos preços oficiais da AWS
+              </p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl font-bold text-emerald-500">💰</span>
+              </div>
+              <h4 class="heading-4 mb-2">Economia Imediata</h4>
+              <p class="text-small">Veja quanto pode economizar em segundos</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <span class="text-2xl font-bold text-cyan-500">📈</span>
+              </div>
+              <h4 class="heading-4 mb-2">ROI Comprovado</h4>
+              <p class="text-small">Até 40% de redução de custos garantida</p>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <a href="/calculadora" class="btn-primary">
+              🚀 Usar Calculadora Agora
+            </a>
+            <p class="text-caption mt-3">Análise gratuita e sem compromisso</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section
+      class="section bg-gradient-to-r from-cyan-500/10 to-emerald-500/10"
+    >
+      <div class="container-sm text-center">
+        <h2 class="heading-2 mb-6">Pronto para Economizar?</h2>
+        <p class="text-body mb-8">
+          Baixe nosso script de auditoria gratuita e comece a identificar
+          oportunidades de economia hoje mesmo.
+        </p>
+        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+          <input type="email" placeholder="seu@email.com" class="form-input" />
+          <button type="submit" class="btn-primary"> Baixar Script </button>
+        </form>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

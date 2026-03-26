@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Calculator from "../../components/Calculator.tsx";
 import { getSitePosts } from "../../lib/content";
 import "../../styles/global.css";
 
@@ -14,16 +13,12 @@ const sortedPosts = posts.sort(
 ---
 
 <BaseLayout title={`Blog | ${siteConfig.name}`}>
-  <div class="min-h-screen py-16 px-6">
-    <div class="max-w-6xl mx-auto">
+  <div class="section">
+    <div class="container">
       <!-- Header -->
       <header class="text-center mb-16">
-        <h1
-          class="text-4xl md:text-5xl font-bold mb-6 bg-linear-to-r from-cyan-500 to-emerald-500 bg-clip-text text-transparent"
-        >
-          Blog {siteConfig.name}
-        </h1>
-        <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+        <h1 class="heading-1">Blog {siteConfig.name}</h1>
+        <p class="text-body max-w-3xl mx-auto">
           Artigos especializados em {
             siteConfig.contentFolder === "finops"
               ? "FinOps e otimização de custos cloud"
@@ -36,16 +31,16 @@ const sortedPosts = posts.sort(
         <!-- Featured Post -->
         {
           sortedPosts[0] && (
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-8 mb-12">
+            <div class="card-featured mb-12">
               <div class="flex items-center gap-3 mb-4">
-                <span class="bg-cyan-500/20 text-cyan-400 text-sm font-bold px-3 py-1 rounded">
+                <span class="badge-primary">
                   {sortedPosts[0].data.cloudProvider}
                 </span>
-                <span class="bg-emerald-500/20 text-emerald-400 text-sm font-bold px-3 py-1 rounded">
+                <span class="badge-secondary">
                   {sortedPosts[0].data.pubDate.toLocaleDateString()}
                 </span>
               </div>
-              <h2 class="text-3xl font-bold mb-4 text-white">
+              <h2 class="heading-2">
                 <a
                   href={`/blog/${sortedPosts[0].id.replace("finops/", "")}`}
                   class="hover:text-cyan-500 transition-colors"
@@ -53,160 +48,129 @@ const sortedPosts = posts.sort(
                   {sortedPosts[0].data.title}
                 </a>
               </h2>
-              <p class="text-gray-300 mb-6 text-lg">
-                {sortedPosts[0].data.description}
-              </p>
+              <p class="text-body mb-6">{sortedPosts[0].data.description}</p>
               <div class="flex gap-2 flex-wrap mb-6">
                 {sortedPosts[0].data.tags.map((tag) => (
-                  <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-                    {tag}
-                  </span>
+                  <span class="badge-outline">{tag}</span>
                 ))}
               </div>
               <a
                 href={`/blog/${sortedPosts[0].id.replace("finops/", "")}`}
-                class="bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors inline-flex items-center"
+                class="btn-primary"
               >
                 Ler Artigo Completo
               </a>
             </div>
           )
         }
-      </header>
 
-      <!-- Recent Posts -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8">Artigos Recentes</h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Recent Articles -->
+        <h2 class="heading-2 text-center mb-12">Artigos Recentes</h2>
+        <div class="grid-3">
           {
-            sortedPosts.slice(1, 7).map((post) => (
-              <article class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors group">
+            sortedPosts.slice(1).map((post) => (
+              <a
+                href={`/blog/${post.id.replace("finops/", "")}`}
+                class="card block hover:border-cyan-500/40 transition-all"
+              >
                 <div class="flex items-center gap-3 mb-4">
-                  <span class="bg-cyan-500/20 text-cyan-400 text-xs font-bold px-2 py-1 rounded">
-                    {post.data.cloudProvider}
-                  </span>
-                  <span class="text-gray-400 text-xs">
+                  <span class="badge-primary">{post.data.cloudProvider}</span>
+                  <span class="badge-secondary">
                     {post.data.pubDate.toLocaleDateString()}
                   </span>
                 </div>
-
-                <h3 class="text-xl font-bold mb-3">
-                  <a
-                    href={`/blog/${post.id.replace("finops/", "")}`}
-                    class="text-white group-hover:text-cyan-500 transition-colors"
-                  >
-                    {post.data.title}
-                  </a>
-                </h3>
-
-                <p class="text-gray-400 mb-4 line-clamp-3">
-                  {post.data.description}
-                </p>
-
-                <div class="flex gap-2 flex-wrap mb-4">
-                  {post.data.tags.slice(0, 3).map((tag) => (
-                    <span class="bg-gray-700 border border-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded">
-                      {tag}
-                    </span>
+                <h3 class="heading-3">{post.data.title}</h3>
+                <p class="text-small">{post.data.description}</p>
+                <div class="flex gap-2 flex-wrap mt-4">
+                  {post.data.tags.map((tag) => (
+                    <span class="badge-outline">{tag}</span>
                   ))}
                 </div>
-
-                <a
-                  href={`/blog/${post.id.replace("finops/", "")}`}
-                  class="text-cyan-500 hover:text-cyan-400 font-medium text-sm"
-                >
-                  Ler mais →
-                </a>
-              </article>
+              </a>
             ))
           }
         </div>
-      </section>
-
-      <!-- Categories -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8">Categorias</h2>
-        <div class="grid md:grid-cols-4 gap-6">
-          <a
-            href="#"
-            class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-          >
-            <div class="text-3xl font-bold text-cyan-500 mb-2">
-              {
-                posts.filter((p) => p.data.tags.includes("Cost Optimization"))
-                  .length
-              }
-            </div>
-            <div class="text-gray-300">Otimização</div>
-          </a>
-
-          <a
-            href="#"
-            class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-          >
-            <div class="text-3xl font-bold text-emerald-500 mb-2">
-              {posts.filter((p) => p.data.tags.includes("AWS")).length}
-            </div>
-            <div class="text-gray-300">AWS</div>
-          </a>
-
-          <a
-            href="#"
-            class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-          >
-            <div class="text-3xl font-bold text-cyan-500 mb-2">
-              {posts.filter((p) => p.data.tags.includes("EC2")).length}
-            </div>
-            <div class="text-gray-300">EC2</div>
-          </a>
-
-          <a
-            href="#"
-            class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
-          >
-            <div class="text-3xl font-bold text-emerald-500 mb-2">
-              {posts.length}
-            </div>
-            <div class="text-gray-300">Total</div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Calculator Integration -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8 text-center">Calcule Seus Custos</h2>
-        <Calculator client:load />
-      </section>
-
-      <!-- Newsletter CTA -->
-      <section
-        class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
-      >
-        <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
-        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-          Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito
-          + dicas exclusivas de {
-            siteConfig.contentFolder === "finops"
-              ? "FinOps"
-              : siteConfig.contentFolder === "devsec"
-                ? "segurança"
-                : "IA"
-          }.
-        </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="seu@email.com"
-            class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
-          />
-          <button
-            type="submit"
-            class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
-          >
-            Baixar Agora
-          </button>
-        </form>
-      </section>
+      </header>
+      }
     </div>
   </div>
+
+  <!-- Categories -->
+  <section class="mb-16">
+    <h2 class="text-2xl font-bold mb-8">Categorias</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <a
+        href="#"
+        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
+      >
+        <div class="text-3xl font-bold text-cyan-500 mb-2">
+          {
+            posts.filter((p) => p.data.tags.includes("Cost Optimization"))
+              .length
+          }
+        </div>
+        <div class="text-gray-300">Otimização</div>
+      </a>
+
+      <a
+        href="#"
+        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
+      >
+        <div class="text-3xl font-bold text-emerald-500 mb-2">
+          {posts.filter((p) => p.data.tags.includes("AWS")).length}
+        </div>
+        <div class="text-gray-300">AWS</div>
+      </a>
+
+      <a
+        href="#"
+        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
+      >
+        <div class="text-3xl font-bold text-cyan-500 mb-2">
+          {posts.filter((p) => p.data.tags.includes("EC2")).length}
+        </div>
+        <div class="text-gray-300">EC2</div>
+      </a>
+
+      <a
+        href="#"
+        class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-cyan-500/40 transition-colors text-center"
+      >
+        <div class="text-3xl font-bold text-emerald-500 mb-2">
+          {posts.length}
+        </div>
+        <div class="text-gray-300">Total</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section
+    class="bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-xl p-8 text-center"
+  >
+    <h2 class="text-2xl font-bold mb-4">Receba {siteConfig.leadMagnet}</h2>
+    <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+      Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito +
+      dicas exclusivas de {
+        siteConfig.contentFolder === "finops"
+          ? "FinOps"
+          : siteConfig.contentFolder === "devsec"
+            ? "segurança"
+            : "IA"
+      }.
+    </p>
+    <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+      <input
+        type="email"
+        placeholder="seu@email.com"
+        class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-cyan-500 focus:border-cyan-500 outline-none"
+      />
+      <button
+        type="submit"
+        class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
+      >
+        Baixar Agora
+      </button>
+    </form>
+  </section>
 </BaseLayout>

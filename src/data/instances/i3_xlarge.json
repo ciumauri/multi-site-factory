@@ -1,0 +1,60 @@
+{
+  "instanceType": "i3.xlarge",
+  "instances": [
+    {
+      "instanceType": "i3.xlarge",
+      "vCPU": 4,
+      "memory": 30.5,
+      "pricePerHour": 0.312,
+      "pricePerMonth": 224.64,
+      "region": "us-east-1",
+      "category": "storage",
+      "pricePerVCPU": 0.078,
+      "pricePerGBMemory": 0.010229508196721311,
+      "valueScore": 513
+    },
+    {
+      "instanceType": "i3.xlarge",
+      "vCPU": 4,
+      "memory": 30.5,
+      "pricePerHour": 0.3276,
+      "pricePerMonth": 235.87199999999999,
+      "region": "us-west-2",
+      "category": "storage",
+      "pricePerVCPU": 0.0819,
+      "pricePerGBMemory": 0.010740983606557376,
+      "valueScore": 498
+    },
+    {
+      "instanceType": "i3.xlarge",
+      "vCPU": 4,
+      "memory": 30.5,
+      "pricePerHour": 0.3432,
+      "pricePerMonth": 247.104,
+      "region": "eu-west-1",
+      "category": "storage",
+      "pricePerVCPU": 0.0858,
+      "pricePerGBMemory": 0.011252459016393443,
+      "valueScore": 484
+    },
+    {
+      "instanceType": "i3.xlarge",
+      "vCPU": 4,
+      "memory": 30.5,
+      "pricePerHour": 0.35879999999999995,
+      "pricePerMonth": 258.33599999999996,
+      "region": "ap-southeast-1",
+      "category": "storage",
+      "pricePerVCPU": 0.08969999999999999,
+      "pricePerGBMemory": 0.011763934426229507,
+      "valueScore": 471
+    }
+  ],
+  "averagePrice": 0.3354,
+  "regions": [
+    "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "ap-southeast-1"
+  ]
+}

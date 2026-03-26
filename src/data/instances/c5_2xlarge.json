@@ -1,0 +1,60 @@
+{
+  "instanceType": "c5.2xlarge",
+  "instances": [
+    {
+      "instanceType": "c5.2xlarge",
+      "vCPU": 8,
+      "memory": 16,
+      "pricePerHour": 0.34,
+      "pricePerMonth": 244.8,
+      "region": "us-east-1",
+      "category": "compute",
+      "pricePerVCPU": 0.0425,
+      "pricePerGBMemory": 0.02125,
+      "valueScore": 454
+    },
+    {
+      "instanceType": "c5.2xlarge",
+      "vCPU": 8,
+      "memory": 16,
+      "pricePerHour": 0.35700000000000004,
+      "pricePerMonth": 257.04,
+      "region": "us-west-2",
+      "category": "compute",
+      "pricePerVCPU": 0.044625000000000005,
+      "pricePerGBMemory": 0.022312500000000002,
+      "valueScore": 440
+    },
+    {
+      "instanceType": "c5.2xlarge",
+      "vCPU": 8,
+      "memory": 16,
+      "pricePerHour": 0.37400000000000005,
+      "pricePerMonth": 269.28000000000003,
+      "region": "eu-west-1",
+      "category": "compute",
+      "pricePerVCPU": 0.04675000000000001,
+      "pricePerGBMemory": 0.023375000000000003,
+      "valueScore": 427
+    },
+    {
+      "instanceType": "c5.2xlarge",
+      "vCPU": 8,
+      "memory": 16,
+      "pricePerHour": 0.391,
+      "pricePerMonth": 281.52,
+      "region": "ap-southeast-1",
+      "category": "compute",
+      "pricePerVCPU": 0.048875,
+      "pricePerGBMemory": 0.0244375,
+      "valueScore": 416
+    }
+  ],
+  "averagePrice": 0.36550000000000005,
+  "regions": [
+    "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "ap-southeast-1"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "instanceType": "t3.large",
+  "instances": [
+    {
+      "instanceType": "t3.large",
+      "vCPU": 2,
+      "memory": 8,
+      "pricePerHour": 0.0832,
+      "pricePerMonth": 59.9,
+      "region": "us-east-1",
+      "category": "general",
+      "pricePerVCPU": 0.0416,
+      "pricePerGBMemory": 0.0104,
+      "valueScore": 1262
+    },
+    {
+      "instanceType": "t3.large",
+      "vCPU": 2,
+      "memory": 8,
+      "pricePerHour": 0.08736,
+      "pricePerMonth": 62.895,
+      "region": "us-west-2",
+      "category": "general",
+      "pricePerVCPU": 0.04368,
+      "pricePerGBMemory": 0.01092,
+      "valueScore": 1205
+    },
+    {
+      "instanceType": "t3.large",
+      "vCPU": 2,
+      "memory": 8,
+      "pricePerHour": 0.09152,
+      "pricePerMonth": 65.89,
+      "region": "eu-west-1",
+      "category": "general",
+      "pricePerVCPU": 0.04576,
+      "pricePerGBMemory": 0.01144,
+      "valueScore": 1153
+    },
+    {
+      "instanceType": "t3.large",
+      "vCPU": 2,
+      "memory": 8,
+      "pricePerHour": 0.09567999999999999,
+      "pricePerMonth": 68.88499999999999,
+      "region": "ap-southeast-1",
+      "category": "general",
+      "pricePerVCPU": 0.047839999999999994,
+      "pricePerGBMemory": 0.011959999999999998,
+      "valueScore": 1105
+    }
+  ],
+  "averagePrice": 0.08943999999999999,
+  "regions": [
+    "us-east-1",
+    "us-west-2",
+    "eu-west-1",
+    "ap-southeast-1"
+  ]
+}

@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.tsx';
+import '../../styles/global.css';
+
+// Ler os dados gerados pelo script
+const pricesData = await import('../../data/aws-prices.json');
+const allInstances = pricesData.default.instances;
+const categories = pricesData.default.categories;
+const bestValue = pricesData.default.bestValue;
+---
+
+<BaseLayout 
+  title="Comparar Preços AWS EC2 - FinOps Pro" 
+  description="Compare preços de todas as instâncias AWS EC2 em todas as regiões. Encontre a melhor opção para sua workload e economize até 75% com nossas recomendações FinOps."
+>
+  <div class="min-h-screen py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <header class="text-center mb-16">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 finops-gradient-text">
+          Comparador de Preços AWS EC2
+        </h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+          Análise completa de {allInstances.length} instâncias em 4 regiões AWS. 
+          Economize até 75% escolhendo a configuração ideal.
+        </p>
+        
+        <!-- Quick Stats -->
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
+            <div class="text-3xl font-bold text-brand-cyan mb-2">
+              {allInstances.length}
+            </div>
+            <div class="text-gray-400 text-sm">Configurações</div>
+          </div>
+          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
+            <div class="text-3xl font-bold text-brand-emerald mb-2">
+              4
+            </div>
+            <div class="text-gray-400 text-sm">Regiões</div>
+          </div>
+          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
+            <div class="text-3xl font-bold text-brand-cyan mb-2">
+              {Math.round((Math.max(...allInstances.map((i: any) => i.pricePerHour)) - Math.min(...allInstances.map((i: any) => i.pricePerHour))) / Math.max(...allInstances.map((i: any) => i.pricePerHour)) * 100)}%
+            </div>
+            <div class="text-gray-400 text-sm">Economia Máxima</div>
+          </div>
+          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
+            <div class="text-3xl font-bold text-brand-emerald mb-2">
+              ${Math.min(...allInstances.map((i: any) => i.pricePerHour)).toFixed(4)}
+            </div>
+            <div class="text-gray-400 text-sm">Preço Mínimo/hora</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold mb-8">Filtrar por Categoria</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          <a href="#general" class="finops-card hover:border-brand-cyan/40 transition-colors">
+            <h3 class="text-lg font-bold mb-2 text-brand-cyan">General Purpose</h3>
+            <p class="text-gray-400 text-sm mb-3">Balanceadas para workloads gerais</p>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-500">{categories.general.length} instâncias</span>
+              <span class="text-xs bg-brand-cyan/20 text-brand-cyan px-2 py-1 rounded">
+                {bestValue.general.instanceType}
+              </span>
+            </div>
+          </a>
+          
+          <a href="#compute" class="finops-card hover:border-brand-cyan/40 transition-colors">
+            <h3 class="text-lg font-bold mb-2 text-brand-emerald">Compute Optimized</h3>
+            <p class="text-gray-400 text-sm mb-3">Alta performance para processamento</p>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-500">{categories.compute.length} instâncias</span>
+              <span class="text-xs bg-brand-emerald/20 text-brand-emerald px-2 py-1 rounded">
+                {bestValue.compute.instanceType}
+              </span>
+            </div>
+          </a>
+          
+          <a href="#memory" class="finops-card hover:border-brand-cyan/40 transition-colors">
+            <h3 class="text-lg font-bold mb-2 text-brand-cyan">Memory Optimized</h3>
+            <p class="text-gray-400 text-sm mb-3">Ideal para bancos de dados</p>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-500">{categories.memory.length} instâncias</span>
+              <span class="text-xs bg-brand-cyan/20 text-brand-cyan px-2 py-1 rounded">
+                {bestValue.memory.instanceType}
+              </span>
+            </div>
+          </a>
+          
+          <a href="#storage" class="finops-card hover:border-brand-cyan/40 transition-colors">
+            <h3 class="text-lg font-bold mb-2 text-brand-emerald">Storage Optimized</h3>
+            <p class="text-gray-400 text-sm mb-3">Alta performance I/O</p>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-500">{categories.storage.length} instâncias</span>
+              <span class="text-xs bg-brand-emerald/20 text-brand-emerald px-2 py-1 rounded">
+                {bestValue.storage.instanceType}
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- General Purpose Instances -->
+      <section id="general" class="mb-16">
+        <h2 class="text-2xl font-bold mb-8">General Purpose</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {categories.general.slice(0, 6).map((instance: any) => (
+            <a href={`/comparar/${instance.instanceType.replace('.', '_')}`} class="finops-card hover:border-brand-cyan/40 transition-colors">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="text-lg font-bold text-white">{instance.instanceType}</h3>
+                  <p class="text-sm text-gray-400">{instance.region}</p>
+                </div>
+                <span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">
+                  {instance.valueScore}
+                </span>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                  <div class="text-xs text-gray-400">vCPU</div>
+                  <div class="font-bold text-white">{instance.vCPU}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400">Memória</div>
+                  <div class="font-bold text-white">{instance.memory} GB</div>
+                </div>
+              </div>
+              
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="text-xs text-gray-400">Preço/hora</div>
+                  <div class="font-mono text-brand-cyan">${instance.pricePerHour.toFixed(4)}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-gray-400">Preço/mês</div>
+                  <div class="font-mono text-brand-emerald">${instance.pricePerMonth.toFixed(0)}</div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+        
+        <div class="text-center mt-8">
+          <a href="#" class="finops-button-secondary">
+            Ver todas {categories.general.length} instâncias General Purpose
+          </a>
+        </div>
+      </section>
+
+      <!-- Compute Optimized Instances -->
+      <section id="compute" class="mb-16">
+        <h2 class="text-2xl font-bold mb-8">Compute Optimized</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {categories.compute.slice(0, 6).map((instance: any) => (
+            <a href={`/comparar/${instance.instanceType.replace('.', '_')}`} class="finops-card hover:border-brand-cyan/40 transition-colors">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="text-lg font-bold text-white">{instance.instanceType}</h3>
+                  <p class="text-sm text-gray-400">{instance.region}</p>
+                </div>
+                <span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">
+                  {instance.valueScore}
+                </span>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                  <div class="text-xs text-gray-400">vCPU</div>
+                  <div class="font-bold text-white">{instance.vCPU}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400">Memória</div>
+                  <div class="font-bold text-white">{instance.memory} GB</div>
+                </div>
+              </div>
+              
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="text-xs text-gray-400">Preço/hora</div>
+                  <div class="font-mono text-brand-cyan">${instance.pricePerHour.toFixed(4)}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-gray-400">Preço/mês</div>
+                  <div class="font-mono text-brand-emerald">${instance.pricePerMonth.toFixed(0)}</div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+        
+        <div class="text-center mt-8">
+          <a href="#" class="finops-button-secondary">
+            Ver todas {categories.compute.length} instâncias Compute Optimized
+          </a>
+        </div>
+      </section>
+
+      <!-- Calculator Integration -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold mb-8 text-center">Calcule Seus Custos</h2>
+        <Calculator client:load />
+      </section>
+
+      <!-- Best Value Recommendations -->
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold mb-8">Melhor Custo-Benefício por Categoria</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4 text-white">Top 3 Instâncias</h3>
+            <div class="space-y-4">
+              {allInstances
+                .sort((a: any, b: any) => b.valueScore - a.valueScore)
+                .slice(0, 3)
+                .map((instance: any, index: number) => (
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <div class="font-bold text-white">{instance.instanceType}</div>
+                      <div class="text-sm text-gray-400">{instance.category} • {instance.region}</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-mono text-brand-emerald">${instance.pricePerHour.toFixed(4)}/h</div>
+                      <div class="text-xs text-brand-cyan">Score: {instance.valueScore}</div>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+          
+          <div class="bg-brand-surface border border-gray-700 rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4 text-white">Como Escolher</h3>
+            <div class="space-y-4">
+              <div>
+                <h4 class="font-bold text-brand-cyan mb-2">Para Desenvolvimento/Teste</h4>
+                <p class="text-gray-300 text-sm">Instâncias General Purpose com menor preço. T3.micro ou T3.small são ideais.</p>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-emerald mb-2">Para Produção</h4>
+                <p class="text-gray-300 text-sm">Balanceie custo e performance. M5.large ou C5.large oferecem bom valor.</p>
+              </div>
+              <div>
+                <h4 class="font-bold text-brand-cyan mb-2">Para High Performance</h4>
+                <p class="text-gray-300 text-sm">Compute Optimized (C5) para CPU-bound ou Memory Optimized (R5) para databases.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-xl p-8 text-center">
+        <h2 class="text-2xl font-bold mb-4">Precisa de Ajuda para Escolher?</h2>
+        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+          Nossos especialistas FinOps podem analisar sua workload e recomendar a arquitetura ideal para economizar até 60% em custos AWS.
+        </p>
+        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+          <input 
+            type="email" 
+            placeholder="seu@email.com"
+            class="flex-1 bg-brand-dark border border-gray-700 rounded px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none"
+          />
+          <button type="submit" class="finops-button-primary">
+            Solicitar Análise Gratuita
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

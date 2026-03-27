@@ -339,7 +339,7 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
                 allInstances
                   .sort((a: any, b: any) => b.valueScore - a.valueScore)
                   .slice(0, 3)
-                  .map((instance: any, index: number) => (
+                  .map((instance: any) => (
                     <div class="flex justify-between items-center">
                       <div>
                         <div class="font-bold text-white">

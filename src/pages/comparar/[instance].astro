@@ -34,9 +34,6 @@ export async function getStaticPaths() {
 const { instanceType, instances } = Astro.props;
 
 // Calcular estatísticas
-const avgPrice =
-  instances.reduce((sum: number, i: any) => sum + i.pricePerHour, 0) /
-  instances.length;
 const cheapestRegion = instances.reduce((min: any, i: any) =>
   i.pricePerHour < min.pricePerHour ? i : min,
 );

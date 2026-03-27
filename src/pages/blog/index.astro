@@ -19,38 +19,11 @@ const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Obter contadores dinâmicos
-const costOptimizationCount = posts.filter((p) => {
-  const tags = p.data.tags || [];
-  return tags.includes("Cost Optimization") || tags.includes("AWS Prices");
-}).length;
-
-const awsCount = posts.filter((p) => {
-  const tags = p.data.tags || [];
-  return tags.includes("AWS Prices");
-}).length;
-
-const ec2Count = posts.filter((p) => {
-  const tags = p.data.tags || [];
-  return tags.includes("EC2");
-}).length;
-
 // Obter parâmetro de filtro da URL
-const currentFilter = ""; // Will be handled client-side
+// const currentFilter = ""; // Will be handled client-side
 
 // Usar todos os posts, filtragem será feita no client-side
 const filteredPosts = posts;
-
-// Posts relacionados (mesma categoria do primeiro post)
-const relatedPosts = sortedPosts[0]
-  ? posts
-      .filter(
-        (post) =>
-          post.id !== sortedPosts[0].id &&
-          post.data.tags.some((tag) => sortedPosts[0].data.tags.includes(tag)),
-      )
-      .slice(0, 3)
-  : [];
 ---
 
 <BaseLayout title={`Blog | ${siteConfig.name}`}>

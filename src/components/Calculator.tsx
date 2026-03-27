@@ -32,7 +32,7 @@ export default function FinOpsCalculator() {
     setShowEmailForm(true);
   };
 
-  const handleSubmitEmail = async (e: React.FormEvent) => {
+  const handleSubmitEmail = async (e: any) => {
     e.preventDefault();
 
     if (!email || !email.includes("@")) {
@@ -73,7 +73,7 @@ export default function FinOpsCalculator() {
   };
 
   return (
-    <div className="not-prose my-8 rounded-xl border border-cyan-500/20 bg-gray-800 p-6 shadow-2xl [color-scheme:dark]">
+    <div className="not-prose my-8 rounded-xl border border-cyan-500/20 bg-gray-800 p-6 shadow-2xl scheme:dark">
       <div className="flex items-center gap-3 mb-6">
         <CalcIcon className="text-cyan-500" size={24} />
         <h3 className="text-xl font-bold text-white m-0">

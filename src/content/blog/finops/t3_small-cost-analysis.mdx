@@ -8,20 +8,22 @@ heroImage: "/images/aws-t3_small.png"
 savingsPotential: " até 70%"
 ---
 
-import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
+import Ec2CostCalculator from "../../../components/Ec2CostCalculator.tsx";
 
 ## Análise Técnica da Instância t3.small
 
-Se você está buscando otimizar sua infraestrutura, a **t3.small** é uma opção que custa aproximadamente **$0.0239 por hora** na região de us-east-1. 
+Se você está buscando otimizar sua infraestrutura, a **t3.small** é uma opção que custa aproximadamente **$0.0239 por hora** na região de us-east-1.
 
 ### Especificações Principais:
-* **vCPUs:** 2
-* **Memória RAM:** 2 GB
-* **Arquitetura:** 64-bit
-* **Categoria:** general
+
+- **vCPUs:** 2
+- **Memória RAM:** 2 GB
+- **Arquitetura:** 64-bit
+- **Categoria:** general
 
 ### Comparativo de Eficiência (FinOps Score)
-Para calcular se a t3.small é eficiente, dividimos o custo pelo poder de processamento. 
+
+Para calcular se a t3.small é eficiente, dividimos o custo pelo poder de processamento.
 Com um custo de **$0.0239/hora**, esta instância entrega um excelente equilíbrio para workloads de Ambientes de Dev.
 
 > **Dica de Especialista:** Se você mudar para instâncias **Spot**, pode economizar até 70% sobre o valor de $0.0239.
@@ -29,7 +31,8 @@ Com um custo de **$0.0239/hora**, esta instância entrega um excelente equilíbr
 ### Cenários de Uso Ideais
 
 #### Para Ambientes de Dev
-A t3.small brilha em ambientes que exigem flexibilidade e custo baixo. 
+
+A t3.small brilha em ambientes que exigem flexibilidade e custo baixo.
 Com 2 vCPUs e 2GB de RAM, você pode rodar:
 
 - **Microserviços:** Até 10 containers simultâneos
@@ -39,6 +42,7 @@ Com 2 vCPUs e 2GB de RAM, você pode rodar:
 ### Análise de Custo-Benefício
 
 #### Custo Mensal Estimado
+
 - **Uso Contínuo (24/7):** $17.22
 - **Horário Comercial (8h/dia):** $4.21
 - **Uso Intermitente (4h/dia):** $2.10
@@ -47,23 +51,25 @@ Com 2 vCPUs e 2GB de RAM, você pode rodar:
 
 Com base no **On-Demand 24/7** deste artigo (**$17.22/mês**), cenários educativos de desconto médio:
 
-| Modelo | Custo mensal aprox. (USD) | Economia vs On-Demand |
-|--------|--------------------------:|----------------------:|
-| On-Demand 24/7 | $17.22 | — |
-| ~30% abaixo (ex.: RI 1a / SP) | $12.05 | ~$5.17 |
-| ~40% abaixo (ex.: SP compute) | $10.33 | ~$6.89 |
-| ~70% abaixo (ex.: Spot) | $5.17 | ~$12.05 |
+| Modelo                        | Custo mensal aprox. (USD) | Economia vs On-Demand |
+| ----------------------------- | ------------------------: | --------------------: |
+| On-Demand 24/7                |                    $17.22 |                     — |
+| ~30% abaixo (ex.: RI 1a / SP) |                    $12.05 |                ~$5.17 |
+| ~40% abaixo (ex.: SP compute) |                    $10.33 |                ~$6.89 |
+| ~70% abaixo (ex.: Spot)       |                     $5.17 |               ~$12.05 |
 
-*Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer.*
+_Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer._
 
 ### Quando Escolher t3.small
 
 ✅ **Ideal para:**
+
 - Ambientes de Dev de médio porte
 - Aplicações que precisam de memória balanceada
 - Orçamento mensal de até $100-300/mês
 
 ❌ **Evitar se:**
+
 - Precisa de mais de 4 vCPUs
 - Requer mais de 4GB RAM
 - Workload é esporádica (considere Spot/Lambda)
@@ -83,7 +89,7 @@ Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
 ### Conclusão
 
-A t3.small é uma excelente escolha para Ambientes de Dev que precisam de 2 vCPUs e 2GB RAM. 
+A t3.small é uma excelente escolha para Ambientes de Dev que precisam de 2 vCPUs e 2GB RAM.
 Com um custo de $0.0239/hora, oferece um bom equilíbrio entre performance e custo.
 
 **Recomendação Final:** Use t3.small para desenvolvimento e testes e considere Spot Instances para maximizar economia.
@@ -96,9 +102,17 @@ Baixe nosso script gratuito de auditoria FinOps e descubra onde você está perd
 
 <form class="mt-8 p-6 bg-brand-surface rounded-xl">
   <h3 class="text-xl font-bold mb-4">Script de Auditoria AWS</h3>
-  <p class="text-gray-300 mb-4">Receba um script completo para identificar recursos não utilizados</p>
+  <p class="text-gray-300 mb-4">
+    Receba um script completo para identificar recursos não utilizados
+  </p>
   <div class="flex gap-4">
-    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary" />
-    <button type="submit" class="finops-button-primary">Baixar Script</button>
+    <input
+      type="email"
+      placeholder="seu@email.com"
+      class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary"
+    />
+    <button type="submit" class="finops-button-primary">
+      Baixar Script
+    </button>
   </div>
 </form>

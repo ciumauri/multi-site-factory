@@ -8,20 +8,22 @@ heroImage: "/images/aws-i3_2xlarge.png"
 savingsPotential: " até 70%"
 ---
 
-import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
+import Ec2CostCalculator from "../../../components/Ec2CostCalculator.tsx";
 
 ## Análise Técnica da Instância i3.2xlarge
 
-Se você está buscando otimizar sua infraestrutura, a **i3.2xlarge** é uma opção que custa aproximadamente **$0.7176 por hora** na região de us-east-1. 
+Se você está buscando otimizar sua infraestrutura, a **i3.2xlarge** é uma opção que custa aproximadamente **$0.7176 por hora** na região de us-east-1.
 
 ### Especificações Principais:
-* **vCPUs:** 8
-* **Memória RAM:** 61 GB
-* **Arquitetura:** 64-bit
-* **Categoria:** storage
+
+- **vCPUs:** 8
+- **Memória RAM:** 61 GB
+- **Arquitetura:** 64-bit
+- **Categoria:** storage
 
 ### Comparativo de Eficiência (FinOps Score)
-Para calcular se a i3.2xlarge é eficiente, dividimos o custo pelo poder de processamento. 
+
+Para calcular se a i3.2xlarge é eficiente, dividimos o custo pelo poder de processamento.
 Com um custo de **$0.7176/hora**, esta instância entrega um excelente equilíbrio para workloads de Bancos de Dados.
 
 > **Dica de Especialista:** Se você mudar para instâncias **Spot**, pode economizar até 70% sobre o valor de $0.7176.
@@ -29,7 +31,8 @@ Com um custo de **$0.7176/hora**, esta instância entrega um excelente equilíbr
 ### Cenários de Uso Ideais
 
 #### Para Bancos de Dados
-A i3.2xlarge brilha em ambientes que exigem alta performance de I/O. 
+
+A i3.2xlarge brilha em ambientes que exigem alta performance de I/O.
 Com 8 vCPUs e 61GB de RAM, você pode rodar:
 
 - **Microserviços:** Até 5 containers simultâneos
@@ -39,6 +42,7 @@ Com 8 vCPUs e 61GB de RAM, você pode rodar:
 ### Análise de Custo-Benefício
 
 #### Custo Mensal Estimado
+
 - **Uso Contínuo (24/7):** $516.67
 - **Horário Comercial (8h/dia):** $126.30
 - **Uso Intermitente (4h/dia):** $63.15
@@ -47,23 +51,25 @@ Com 8 vCPUs e 61GB de RAM, você pode rodar:
 
 Com base no **On-Demand 24/7** deste artigo (**$516.67/mês**), cenários educativos de desconto médio:
 
-| Modelo | Custo mensal aprox. (USD) | Economia vs On-Demand |
-|--------|--------------------------:|----------------------:|
-| On-Demand 24/7 | $516.67 | — |
-| ~30% abaixo (ex.: RI 1a / SP) | $361.67 | ~$155.00 |
-| ~40% abaixo (ex.: SP compute) | $310.00 | ~$206.67 |
-| ~70% abaixo (ex.: Spot) | $155.00 | ~$361.67 |
+| Modelo                        | Custo mensal aprox. (USD) | Economia vs On-Demand |
+| ----------------------------- | ------------------------: | --------------------: |
+| On-Demand 24/7                |                   $516.67 |                     — |
+| ~30% abaixo (ex.: RI 1a / SP) |                   $361.67 |              ~$155.00 |
+| ~40% abaixo (ex.: SP compute) |                   $310.00 |              ~$206.67 |
+| ~70% abaixo (ex.: Spot)       |                   $155.00 |              ~$361.67 |
 
-*Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer.*
+_Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer._
 
 ### Quando Escolher i3.2xlarge
 
 ✅ **Ideal para:**
+
 - Bancos de Dados de médio porte
 - Aplicações que precisam de memória de alta performance
 - Orçamento mensal de até $500-2000/mês
 
 ❌ **Evitar se:**
+
 - Precisa de mais de 16 vCPUs
 - Requer mais de 122GB RAM
 - Workload é esporádica (considere Spot/Lambda)
@@ -83,7 +89,7 @@ Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
 ### Conclusão
 
-A i3.2xlarge é uma excelente escolha para Bancos de Dados que precisam de 8 vCPUs e 61GB RAM. 
+A i3.2xlarge é uma excelente escolha para Bancos de Dados que precisam de 8 vCPUs e 61GB RAM.
 Com um custo de $0.7176/hora, oferece um bom equilíbrio entre performance e custo.
 
 **Recomendação Final:** Use i3.2xlarge para databases primários e considere Savings Plans para maximizar economia.
@@ -96,9 +102,17 @@ Baixe nosso script gratuito de auditoria FinOps e descubra onde você está perd
 
 <form class="mt-8 p-6 bg-brand-surface rounded-xl">
   <h3 class="text-xl font-bold mb-4">Script de Auditoria AWS</h3>
-  <p class="text-gray-300 mb-4">Receba um script completo para identificar recursos não utilizados</p>
+  <p class="text-gray-300 mb-4">
+    Receba um script completo para identificar recursos não utilizados
+  </p>
   <div class="flex gap-4">
-    <input type="email" placeholder="seu@email.com" class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary" />
-    <button type="submit" class="finops-button-primary">Baixar Script</button>
+    <input
+      type="email"
+      placeholder="seu@email.com"
+      class="flex-1 bg-brand-dark border border-brand-primary/20 rounded px-4 py-2 text-brand-primary"
+    />
+    <button type="submit" class="finops-button-primary">
+      Baixar Script
+    </button>
   </div>
 </form>

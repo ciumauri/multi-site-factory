@@ -3,16 +3,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 import "../styles/components.css";
-import "../styles/forms.css";
 const { title, description, image = "/og-image.png" } = Astro.props;
 const { siteConfig } = Astro.locals;
-
-// Dynamic theme classes
-const isPrive = siteConfig.id === 'prive';
-const themeClasses = isPrive ? 'site-prive' : 'site-finops';
-const primaryColor = isPrive ? 'prive-gold' : 'finops-cyan';
-const secondaryColor = isPrive ? 'prive-amber' : 'finops-emerald';
-const bgColor = isPrive ? 'prive-black' : 'finops-dark';
 ---
 
 <!doctype html>
@@ -80,7 +72,7 @@ const bgColor = isPrive ? 'prive-black' : 'finops-dark';
     <meta name="twitter:image" content={image} />
 
     <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
+    <script is:inline type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",

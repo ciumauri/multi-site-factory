@@ -150,36 +150,6 @@ const relatedPosts = sortedPosts[0]
           </div>
         </section>
 
-        <!-- Related Posts -->
-        {
-          relatedPosts.length > 0 && (
-            <section class="section">
-              <div class="container">
-                <h2 class="heading-2 text-center mb-12">Posts Relacionados</h2>
-                <div class="grid-3">
-                  {relatedPosts.map((post) => (
-                    <a
-                      href={`/blog/${post.id.replace("finops/", "")}`}
-                      class="card hover:border-cyan-500/40 transition-all"
-                    >
-                      <div class="flex items-center gap-3 mb-4">
-                        <span class="badge-primary">
-                          {post.data.cloudProvider}
-                        </span>
-                        <span class="badge-secondary">
-                          {post.data.pubDate.toLocaleDateString()}
-                        </span>
-                      </div>
-                      <h3 class="heading-4 mb-4">{post.data.title}</h3>
-                      <p class="text-small mb-4">{post.data.description}</p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )
-        }
-
         <!-- Categories -->
         <section class="section">
           <div class="container">

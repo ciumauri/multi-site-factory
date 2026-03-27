@@ -43,10 +43,15 @@ function getSiteConfig(request: Request) {
   }
 
   // Para produção, detectar pelo domínio
-  return (
-    SITES_CONFIG[hostname as keyof typeof SITES_CONFIG] ||
-    SITES_CONFIG["finopspro.com.br"]
-  );
+  const siteConfig = SITES_CONFIG[hostname as keyof typeof SITES_CONFIG];
+
+  // Se encontrar o domínio específico, usa ele
+  if (siteConfig) {
+    return siteConfig;
+  }
+
+  // Se não encontrar, retorna FinOps Pro como fallback
+  return SITES_CONFIG["finopspro.com.br"];
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {

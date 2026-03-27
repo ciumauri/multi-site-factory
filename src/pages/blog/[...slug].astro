@@ -14,11 +14,24 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+// Get all blog entries to find related articles
+const allEntries = await getCollection("blog");
+
+// Find related articles (same tags, excluding current article)
+const relatedArticles = allEntries
+  .filter(
+    (article) =>
+      article.id !== entry.id &&
+      article.data.tags?.some((tag) => entry.data.tags?.includes(tag)),
+  )
+  .sort(() => Math.random() - 0.5) // Randomize order
+  .slice(0, 3); // Limit to 3 related articles
 ---
 
 <BaseLayout title={entry.data.title}>
   <div class="section">
-    <div class="container-sm">
+    <div class="container">
       <!-- Article Header -->
       <header class="mb-12">
         <div class="flex items-center gap-3 mb-6">
@@ -55,8 +68,32 @@ const { Content } = await render(entry);
       <!-- Related Articles -->
       <section class="mb-16">
         <h2 class="heading-2 text-center mb-12">Artigos Relacionados</h2>
-        <div class="grid-2">
-          <!-- Related articles will be added here -->
+        <div class="grid-3">
+          {
+            relatedArticles.length > 0 ? (
+              relatedArticles.map((article) => (
+                <a
+                  href={`/blog/${article.id.replace("finops/", "")}`}
+                  class="card hover:border-cyan-500/40 transition-all"
+                >
+                  <div class="flex items-center gap-3 mb-4">
+                    <span class="badge-primary">
+                      {article.data.cloudProvider || "AWS"}
+                    </span>
+                    <span class="badge-secondary">
+                      {article.data.pubDate.toLocaleDateString()}
+                    </span>
+                  </div>
+                  <h3 class="heading-4 mb-4">{article.data.title}</h3>
+                  <p class="text-small mb-4">{article.data.description}</p>
+                </a>
+              ))
+            ) : (
+              <div class="col-span-3 text-center text-gray-400">
+                <p>Nenhum artigo relacionado encontrado.</p>
+              </div>
+            )
+          }
         </div>
       </section>
     </div>

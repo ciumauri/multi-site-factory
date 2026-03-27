@@ -7,57 +7,69 @@ import "../styles/global.css";
   title="FinOps Pro - Otimização de Custos de Nuvem"
   description="Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas."
 >
-  <div class="min-h-screen">
-    <!-- Hero Section -->
-    <section class="section-lg">
-      <div class="container text-center">
-        <h1 class="heading-1">FinOps Pro</h1>
-        <p class="text-body max-w-3xl mx-auto">
+  <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Hero Section -->
+      <section class="text-center mb-8 md:mb-12">
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
+        >
+          FinOps Pro
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6">
           Reduza custos de nuvem em até 60% com estratégias técnicas que
           funcionam
         </p>
-        <div class="flex flex-col md:flex-row gap-4 justify-center">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="/blog" class="btn-primary"> Ver Artigos </a>
           <a href="/calculadora" class="btn-outline"> Calcular Economia </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Featured Post -->
-    <div class="section container-sm">
-      <div class="card-featured">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="badge-primary">AWS</span>
-          <span class="badge-secondary">EC2</span>
+      <!-- Featured Post -->
+      <section class="mb-12 md:mb-16">
+        <div class="card-featured">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="badge-primary">AWS</span>
+            <span class="badge-secondary">EC2</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
+            Como Economizar até 70% em Instâncias Lambda
+          </h2>
+          <p class="text-gray-300 mb-6">
+            Descubra estratégias práticas para reduzir custos em funções
+            serverless sem comprometer performance. Guia completo com exemplos
+            reais.
+          </p>
+          <div class="flex gap-2 flex-wrap mb-6">
+            <span class="badge-outline">Lambda</span>
+            <span class="badge-outline">Cost Optimization</span>
+            <span class="badge-outline">Serverless</span>
+          </div>
+          <a href="/blog/como-economizar-lambda" class="btn-primary">
+            Ler Artigo Completo
+          </a>
         </div>
-        <h2 class="heading-2">Como Economizar até 70% em Instâncias Lambda</h2>
-        <p class="text-body mb-6">
-          Descubra estratégias práticas para reduzir custos em funções
-          serverless sem comprometer performance. Guia completo com exemplos
-          reais.
-        </p>
-        <div class="flex gap-2 flex-wrap mb-6">
-          <span class="badge-outline">Lambda</span>
-          <span class="badge-outline">Cost Optimization</span>
-          <span class="badge-outline">Serverless</span>
-        </div>
-        <button class="btn-primary"> Ler Artigo Completo </button>
-      </div>
-    </div>
+      </section>
 
-    <!-- Features Section -->
-    <section class="section bg-gray-800/50">
-      <div class="container">
-        <h2 class="heading-2 text-center mb-12">Como Funciona</h2>
-        <div class="grid-3">
+      <!-- Features Section -->
+      <section class="mb-12 md:mb-16 bg-gray-800/50 rounded-2xl p-8 md:p-12">
+        <h2
+          class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
+        >
+          Como Funciona
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           <div class="text-center">
             <div
               class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
               <span class="text-2xl font-bold text-cyan-500">1</span>
             </div>
-            <h3 class="heading-3 mb-3">Análise Técnica</h3>
-            <p class="text-small">
+            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+              Análise Técnica
+            </h3>
+            <p class="text-gray-400 text-sm">
               Identificamos gargalos de custos com scripts de auditoria
               automatizados
             </p>
@@ -68,8 +80,10 @@ import "../styles/global.css";
             >
               <span class="text-2xl font-bold text-emerald-500">2</span>
             </div>
-            <h3 class="heading-3 mb-3">Otimização</h3>
-            <p class="text-small">
+            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+              Otimização
+            </h3>
+            <p class="text-gray-400 text-sm">
               Implementamos estratégias de right-sizing, arm64 e serverless
             </p>
           </div>
@@ -79,88 +93,114 @@ import "../styles/global.css";
             >
               <span class="text-2xl font-bold text-cyan-500">3</span>
             </div>
-            <h3 class="heading-3 mb-3">Monitoramento</h3>
-            <p class="text-small">
+            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+              Monitoramento
+            </h3>
+            <p class="text-gray-400 text-sm">
               Acompanhamos os resultados com dashboards em tempo real
             </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Calculator Section -->
-    <section id="calculator" class="section">
-      <div class="container-sm">
-        <h2 class="heading-2 text-center mb-12">
-          Calculadora de Economia Cloud
-        </h2>
-        <div class="card-featured">
-          <div class="text-center mb-8">
-            <h3 class="heading-3 mb-4">Descubra Seu Potencial de Economia</h3>
-            <p class="text-body mb-6">
-              Nossa calculadora profissional analisa seu ambiente AWS e mostra
-              exatamente quanto você pode economizar com estratégias de FinOps
-              comprovadas.
+    <section id="calculator" class="mb-12 md:mb-16">
+      <h2
+        class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
+      >
+        Calculadora de Economia Cloud
+      </h2>
+      <div class="card-featured">
+        <div class="text-center mb-8">
+          <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
+            Descubra Seu Potencial de Economia
+          </h3>
+          <p class="text-gray-300 mb-6">
+            Nossa calculadora profissional analisa seu ambiente AWS e mostra
+            exatamente quanto você pode economizar com estratégias de FinOps
+            comprovadas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-cyan-500">📊</span>
+            </div>
+            <h4 class="text-lg font-bold tracking-tight mb-2">Análise Real</h4>
+            <p class="text-gray-400 text-sm">
+              Cálculos baseados nos preços oficiais da AWS
             </p>
           </div>
-
-          <div class="grid-3 mb-8">
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
-              >
-                <span class="text-2xl font-bold text-cyan-500">📊</span>
-              </div>
-              <h4 class="heading-4 mb-2">Análise Real</h4>
-              <p class="text-small">
-                Cálculos baseados nos preços oficiais da AWS
-              </p>
-            </div>
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
-              >
-                <span class="text-2xl font-bold text-emerald-500">💰</span>
-              </div>
-              <h4 class="heading-4 mb-2">Economia Imediata</h4>
-              <p class="text-small">Veja quanto pode economizar em segundos</p>
-            </div>
-            <div class="text-center">
-              <div
-                class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
-              >
-                <span class="text-2xl font-bold text-cyan-500">📈</span>
-              </div>
-              <h4 class="heading-4 mb-2">ROI Comprovado</h4>
-              <p class="text-small">Até 40% de redução de custos garantida</p>
-            </div>
-          </div>
-
           <div class="text-center">
-            <a href="/calculadora" class="btn-primary">
-              🚀 Usar Calculadora Agora
-            </a>
-            <p class="text-caption mt-3">Análise gratuita e sem compromisso</p>
+            <div
+              class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-emerald-500">💰</span>
+            </div>
+            <h4 class="text-lg font-bold tracking-tight mb-2">
+              Economia Imediata
+            </h4>
+            <p class="text-gray-400 text-sm">
+              Veja quanto pode economizar em segundos
+            </p>
           </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-cyan-500">📈</span>
+            </div>
+            <h4 class="text-lg font-bold tracking-tight mb-2">
+              ROI Comprovado
+            </h4>
+            <p class="text-gray-400 text-sm">
+              Até 40% de redução de custos garantida
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <a href="/calculadora" class="btn-primary">
+            🚀 Usar Calculadora Agora
+          </a>
+          <p class="text-gray-400 text-sm mt-3">
+            Análise gratuita e sem compromisso
+          </p>
         </div>
       </div>
     </section>
 
     <!-- CTA Section -->
     <section
-      class="section bg-linear-to-r from-cyan-500/10 to-emerald-500/10"
+      class="mb-12 md:mb-16 bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-2xl p-6 md:p-10"
     >
-      <div class="container-sm text-center">
-        <h2 class="heading-2 mb-6">Pronto para Economizar?</h2>
-        <p class="text-body mb-8">
+      <div class="text-center">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">
+          Pronto para Economizar?
+        </h2>
+        <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
           Baixe nosso script de auditoria gratuita e comece a identificar
           oportunidades de economia hoje mesmo.
         </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-          <input type="email" placeholder="seu@email.com" class="form-input" />
-          <button type="submit" class="btn-primary"> Baixar Script </button>
+        <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+          <input
+            type="email"
+            placeholder="seu@email.com"
+            class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none transition-colors"
+          />
+          <button
+            type="submit"
+            class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
+            style="background-color: rgb(16, 185, 129) !important; color: rgb(17, 24, 39) !important; cursor: pointer !important;"
+          >
+            Baixar Script
+          </button>
         </form>
       </div>
     </section>
-  </div>
-</BaseLayout>
+  </div></BaseLayout
+>

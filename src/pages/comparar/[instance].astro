@@ -1,150 +1,304 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
-import '../../styles/global.css';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Ec2CostCalculator from "../../components/Ec2CostCalculator.tsx";
+import "../../styles/global.css";
 
 function getRegionName(region: string): string {
   const names: Record<string, string> = {
-    'us-east-1': 'Leste dos EUA (N. Virginia)',
-    'us-west-2': 'Oeste dos EUA (Oregon)',
-    'eu-west-1': 'Europa (Irlanda)',
-    'ap-southeast-1': 'Ásia (Singapura)',
+    "us-east-1": "Leste dos EUA (N. Virginia)",
+    "us-west-2": "Oeste dos EUA (Oregon)",
+    "eu-west-1": "Europa (Irlanda)",
+    "ap-southeast-1": "Ásia (Singapura)",
   };
   return names[region] || region;
 }
 
 export async function getStaticPaths() {
   // Ler os dados gerados pelo script
-  const pricesData = await import('../../data/aws-prices.json');
-  const instanceTypes = [...new Set(pricesData.default.instances.map((i: any) => i.instanceType))];
-  
+  const pricesData = await import("../../data/aws-prices.json");
+  const instanceTypes = [
+    ...new Set(pricesData.default.instances.map((i: any) => i.instanceType)),
+  ];
+
   return instanceTypes.map((instanceType: string) => ({
-    params: { instance: instanceType.replace('.', '_') },
-    props: { 
+    params: { instance: instanceType.replace(".", "_") },
+    props: {
       instanceType,
-      instances: pricesData.default.instances.filter((i: any) => i.instanceType === instanceType)
-    }
+      instances: pricesData.default.instances.filter(
+        (i: any) => i.instanceType === instanceType,
+      ),
+    },
   }));
 }
 
 const { instanceType, instances } = Astro.props;
 
 // Calcular estatísticas
-const avgPrice = instances.reduce((sum: number, i: any) => sum + i.pricePerHour, 0) / instances.length;
-const cheapestRegion = instances.reduce((min: any, i: any) => i.pricePerHour < min.pricePerHour ? i : min);
-const mostExpensiveRegion = instances.reduce((max: any, i: any) => i.pricePerHour > max.pricePerHour ? i : max);
-const bestValue = instances.reduce((best: any, i: any) => i.valueScore > best.valueScore ? i : best);
-const usEastInstance = instances.find((i: any) => i.region === 'us-east-1');
+const avgPrice =
+  instances.reduce((sum: number, i: any) => sum + i.pricePerHour, 0) /
+  instances.length;
+const cheapestRegion = instances.reduce((min: any, i: any) =>
+  i.pricePerHour < min.pricePerHour ? i : min,
+);
+const mostExpensiveRegion = instances.reduce((max: any, i: any) =>
+  i.pricePerHour > max.pricePerHour ? i : max,
+);
+const bestValue = instances.reduce((best: any, i: any) =>
+  i.valueScore > best.valueScore ? i : best,
+);
+const usEastInstance = instances.find((i: any) => i.region === "us-east-1");
 const hourlyForCalculator = usEastInstance
   ? usEastInstance.pricePerHour
   : instances[0].pricePerHour;
 ---
 
-<BaseLayout 
-  title={`Comparar Preços ${instanceType} - FinOps Pro`} 
-  description={`Análise completa de preços da instância ${instanceType} em todas as regiões AWS. Economize até ${Math.round((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour * 100)}% escolhendo a região certa.`}
+<BaseLayout
+  title={`Comparar Preços ${instanceType} - FinOps Pro`}
+  description={`Análise completa de preços da instância ${instanceType} em todas as regiões AWS. Economize até ${Math.round(((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour) * 100)}% escolhendo a região certa.`}
 >
-  <div class="min-h-screen py-16 px-6">
+  <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
       <!-- Header -->
-      <header class="text-center mb-12">
-        <div class="flex items-center justify-center gap-3 mb-6">
-          <span class="bg-brand-cyan/20 text-brand-cyan text-sm font-bold px-3 py-1 rounded">
+      <header class="text-center mb-8 md:mb-12">
+        <div class="flex items-center justify-center gap-3 mb-4 md:mb-6">
+          <span
+            class="bg-brand-cyan/20 text-brand-cyan text-sm font-bold px-3 py-1 rounded"
+          >
             AWS EC2
           </span>
-          <span class="bg-brand-emerald/20 text-brand-emerald text-sm font-bold px-3 py-1 rounded">
+          <span
+            class="bg-brand-emerald/20 text-brand-emerald text-sm font-bold px-3 py-1 rounded"
+          >
             {instances[0].category.toUpperCase()}
           </span>
         </div>
-        
-        <h1 class="text-4xl md:text-5xl font-bold mb-6 text-white">
-          {instanceType}
+
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-white"
+        >
+          Comparar Preços {instanceType}
         </h1>
-        
-        <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-          Compare preços em {instances.length} regiões diferentes e encontre a melhor opção para sua workload
+
+        <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+          Economize até <span class="text-brand-cyan font-bold"
+            >{
+              Math.round(
+                ((mostExpensiveRegion.pricePerHour -
+                  cheapestRegion.pricePerHour) /
+                  mostExpensiveRegion.pricePerHour) *
+                  100,
+              )
+            }%</span
+          > escolhendo a região ideal para sua instância
         </p>
-        
+
         <!-- Stats Cards -->
-        <div class="grid md:grid-cols-4 gap-6 mb-12">
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <div class="text-3xl font-bold text-brand-cyan mb-2">
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16"
+        >
+          <div
+            class="bg-brand-surface border border-gray-700 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200"
+          >
+            <div class="text-2xl md:text-3xl font-bold text-brand-cyan mb-2">
               ${instances[0].vCPU} vCPU
             </div>
-            <div class="text-gray-400 text-sm">Processamento</div>
+            <div class="text-sm text-gray-400">Processadores</div>
           </div>
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <div class="text-3xl font-bold text-brand-emerald mb-2">
-              {instances[0].memory} GB
+
+          <div
+            class="bg-brand-surface border border-gray-700 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200"
+          >
+            <div class="text-2xl md:text-3xl font-bold text-brand-emerald mb-2">
+              ${instances[0].memory}GB
             </div>
-            <div class="text-gray-400 text-sm">Memória RAM</div>
+            <div class="text-sm text-gray-400">Memória RAM</div>
           </div>
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <div class="text-3xl font-bold text-brand-cyan mb-2">
-              ${avgPrice.toFixed(4)}
+
+          <div
+            class="bg-brand-surface border border-gray-700 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200"
+          >
+            <div class="text-2xl md:text-3xl font-bold text-brand-cyan mb-2">
+              ${cheapestRegion.pricePerHour.toFixed(4)}
             </div>
-            <div class="text-gray-400 text-sm">Preço médio/hora</div>
+            <div class="text-sm text-gray-400">Preço/hora mais baixo</div>
           </div>
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <div class="text-3xl font-bold text-brand-emerald mb-2">
-              ${Math.round((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour * 100)}%
+
+          <div
+            class="bg-brand-surface border border-gray-700 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200"
+          >
+            <div class="text-2xl md:text-3xl font-bold text-brand-emerald mb-2">
+              ${
+                Math.round(
+                  ((mostExpensiveRegion.pricePerHour -
+                    cheapestRegion.pricePerHour) /
+                    mostExpensiveRegion.pricePerHour) *
+                    100,
+                )
+              }%
             </div>
-            <div class="text-gray-400 text-sm">Economia máxima</div>
+            <div class="text-sm text-gray-400">Economia potencial</div>
           </div>
         </div>
       </header>
 
       <!-- Price Comparison Table -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8">Comparação por Região</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full bg-brand-surface border border-gray-700 rounded-lg">
-            <thead>
-              <tr class="border-b border-gray-700">
-                <th class="text-left p-4 font-bold text-white">Região</th>
-                <th class="text-left p-4 font-bold text-white">Preço/Hora</th>
-                <th class="text-left p-4 font-bold text-white">Preço/Mês</th>
-                <th class="text-left p-4 font-bold text-white">Preço/vCPU</th>
-                <th class="text-left p-4 font-bold text-white">Value Score</th>
-                <th class="text-left p-4 font-bold text-white">Recomendação</th>
+      <section class="mb-12 md:mb-16">
+        <h2 class="text-2xl font-bold tracking-tight mb-8">
+          Comparação por Região
+        </h2>
+
+        <!-- MOBILE CARDS -->
+        <div class="md:hidden space-y-4">
+          {
+            instances.map((instance: any) => (
+              <div class="bg-brand-surface border border-gray-700 rounded-xl p-5 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <div class="font-bold text-white text-lg">
+                      {instance.region}
+                    </div>
+                    <div class="text-sm text-gray-400">
+                      {getRegionName(instance.region)}
+                    </div>
+                  </div>
+
+                  {instance.region === cheapestRegion.region && (
+                    <span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">
+                      MELHOR PREÇO
+                    </span>
+                  )}
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-3">
+                  <div>
+                    <div class="text-xs text-gray-400 mb-1">Preço/hora</div>
+                    <div class="font-mono text-brand-cyan font-bold">
+                      ${instance.pricePerHour.toFixed(4)}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-gray-400 mb-1">Preço/mês</div>
+                    <div class="font-mono text-brand-emerald font-bold">
+                      ${instance.pricePerMonth.toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center text-sm">
+                  <div>
+                    <span class="text-gray-400">Value Score: </span>
+                    <span class="text-brand-cyan font-bold">
+                      {instance.valueScore.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <div class="text-right">
+                    {instance.recommendation === "EXCELLENT" && (
+                      <span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">
+                        EXCELENTE
+                      </span>
+                    )}
+                    {instance.recommendation === "GOOD" && (
+                      <span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">
+                        BOM
+                      </span>
+                    )}
+                    {instance.recommendation === "FAIR" && (
+                      <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">
+                        RAZOÁVEL
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- DESKTOP TABLE -->
+        <div class="hidden md:block overflow-x-auto">
+          <table
+            class="w-full bg-brand-surface border border-gray-800 rounded-xl"
+          >
+            <thead class="sticky top-0 bg-brand-surface z-10">
+              <tr class="border-b border-gray-800">
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Região</th
+                >
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Preço/Hora</th
+                >
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Preço/Mês</th
+                >
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Preço/vCPU</th
+                >
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Value Score</th
+                >
+                <th
+                  class="text-left px-4 py-3 font-bold text-white whitespace-nowrap"
+                  >Recomendação</th
+                >
               </tr>
             </thead>
             <tbody>
-              {instances.map((instance: any) => (
-                <tr class="border-b border-gray-700 hover:bg-brand-dark/50 transition-colors">
-                  <td class="p-4">
-                    <div class="font-bold text-white">{instance.region}</div>
-                    <div class="text-sm text-gray-400">{getRegionName(instance.region)}</div>
-                  </td>
-                  <td class="p-4">
-                    <div class="font-mono text-brand-cyan">${instance.pricePerHour.toFixed(4)}</div>
-                  </td>
-                  <td class="p-4">
-                    <div class="font-mono text-brand-emerald">${instance.pricePerMonth.toFixed(2)}</div>
-                  </td>
-                  <td class="p-4">
-                    <div class="font-mono text-gray-300">${instance.pricePerVCPU.toFixed(4)}</div>
-                  </td>
-                  <td class="p-4">
-                    <div class="font-mono text-white">{instance.valueScore}</div>
-                  </td>
-                  <td class="p-4">
-                    {instance.region === cheapestRegion.region ? (
-                      <span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">
-                        MELHOR PREÇO
-                      </span>
-                    ) : instance.region === bestValue.region ? (
-                      <span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">
-                        MELHOR VALOR
-                      </span>
-                    ) : (
-                      <span class="bg-gray-700 text-gray-400 text-xs px-2 py-1 rounded">
-                        PADRÃO
-                      </span>
-                    )}
-                  </td>
-                </tr>
-              ))}
+              {
+                instances.map((instance: any) => (
+                  <tr class="border-b border-gray-800 hover:bg-brand-dark/50 transition-colors">
+                    <td class="px-4 py-3">
+                      <div class="font-bold text-white">{instance.region}</div>
+                      <div class="text-sm text-gray-400">
+                        {getRegionName(instance.region)}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="font-mono text-brand-cyan">
+                        ${instance.pricePerHour.toFixed(4)}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="font-mono text-brand-emerald">
+                        ${instance.pricePerMonth.toFixed(2)}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="font-mono text-gray-300">
+                        ${instance.pricePerVCPU.toFixed(4)}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="font-mono text-brand-cyan">
+                        {instance.valueScore.toFixed(1)}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      {instance.recommendation === "EXCELLENT" && (
+                        <span class="bg-brand-emerald/20 text-brand-emerald text-xs font-bold px-2 py-1 rounded">
+                          EXCELENTE
+                        </span>
+                      )}
+                      {instance.recommendation === "GOOD" && (
+                        <span class="bg-brand-cyan/20 text-brand-cyan text-xs font-bold px-2 py-1 rounded">
+                          BOM
+                        </span>
+                      )}
+                      {instance.recommendation === "FAIR" && (
+                        <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">
+                          RAZOÁVEL
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -160,110 +314,180 @@ const hourlyForCalculator = usEastInstance
             <div class="space-y-4">
               <div class="flex justify-between items-center">
                 <span class="text-gray-300">Desenvolvimento (8h/dia)</span>
-                <span class="font-mono text-brand-cyan">${(cheapestRegion.pricePerHour * 8 * 22).toFixed(2)}/mês</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-300">Produção (24/7)</span>
-                <span class="font-mono text-brand-emerald">${cheapestRegion.pricePerMonth.toFixed(2)}/mês</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-300">Batch (4h/dia)</span>
-                <span class="font-mono text-brand-cyan">${(cheapestRegion.pricePerHour * 4 * 22).toFixed(2)}/mês</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Savings Opportunity -->
-          <div class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 border border-brand-cyan/20 rounded-lg p-6">
-            <h3 class="text-xl font-bold mb-4 text-white">Oportunidade de Economia</h3>
-            <div class="space-y-4">
-              <div>
-                <div class="text-sm text-gray-400 mb-1">Economia vs região mais cara</div>
-                <div class="text-2xl font-bold text-brand-emerald">
-                  ${((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) * 24 * 30).toFixed(2)}/mês
+                <span class="font-mono text-brand-cyan"
+                  >${
+                    (cheapestRegion.pricePerHour * 8 * 22).toFixed(2)
+                  }/mês</span
+                >
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-300">Desenvolvimento (8h/dia)</span>
+                    <span class="font-mono text-brand-cyan"
+                      >${
+                        (cheapestRegion.pricePerHour * 8 * 22).toFixed(2)
+                      }/mês</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-300">Produção (24/7)</span>
+                    <span class="font-mono text-brand-emerald"
+                      >${cheapestRegion.pricePerMonth.toFixed(2)}/mês</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-300">Batch (4h/dia)</span>
+                    <span class="font-mono text-brand-cyan"
+                      >${
+                        (cheapestRegion.pricePerHour * 4 * 22).toFixed(2)
+                      }/mês</span
+                    >
+                  </div>
                 </div>
               </div>
-              <div>
-                <div class="text-sm text-gray-400 mb-1">Economia anual</div>
-                <div class="text-xl font-bold text-brand-cyan">
-                  ${((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) * 24 * 365).toFixed(2)}
+
+              <!-- Savings Opportunity -->
+              <div
+                class="bg-linear-to-r from-brand-cyan/10 to-brand-emerald/10 border border-brand-cyan/20 rounded-lg p-6"
+              >
+                <h3 class="text-xl font-bold mb-4 text-white">
+                  Oportunidade de Economia
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="text-sm text-gray-400 mb-1">
+                      Economia vs região mais cara
+                    </div>
+                    <div class="text-2xl font-bold text-brand-emerald">
+                      ${
+                        (
+                          (mostExpensiveRegion.pricePerHour -
+                            cheapestRegion.pricePerHour) *
+                          24 *
+                          30
+                        ).toFixed(2)
+                      }/mês
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-sm text-gray-400 mb-1">Economia anual</div>
+                    <div class="text-xl font-bold text-brand-cyan">
+                      ${
+                        (
+                          (mostExpensiveRegion.pricePerHour -
+                            cheapestRegion.pricePerHour) *
+                          24 *
+                          365
+                        ).toFixed(2)
+                      }
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Calculator Integration -->
+          <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-4 text-center">
+              Estimativa de custo EC2
+            </h2>
+            <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+              Base <span class="text-brand-cyan font-mono">us-east-1</span> On-Demand
+              deste tipo. Ajuste as horas ligadas no mês para ver RI, Savings Plans
+              e Spot ilustrativos.
+            </p>
+            <Ec2CostCalculator
+              client:load
+              hourlyUsd={hourlyForCalculator}
+              instanceType={instanceType}
+            />
+          </section>
+
+          <!-- Recommendations -->
+          <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8">Recomendações FinOps</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div
+                class="bg-brand-surface border border-gray-700 rounded-lg p-6"
+              >
+                <h3 class="text-lg font-bold mb-3 text-brand-cyan">
+                  Para Desenvolvimento
+                </h3>
+                <p class="text-gray-300 mb-4">
+                  Use a região {cheapestRegion.region} para ambientes de dev. Economia
+                  de ~{
+                    Math.round(
+                      ((mostExpensiveRegion.pricePerHour -
+                        cheapestRegion.pricePerHour) /
+                        mostExpensiveRegion.pricePerHour) *
+                        100,
+                    )
+                  }% vs região mais cara.
+                </p>
+                <div class="text-sm font-mono text-brand-emerald">
+                  {cheapestRegion.pricePerHour.toFixed(4)}/hora
+                </div>
+              </div>
+
+              <div
+                class="bg-brand-surface border border-gray-700 rounded-lg p-6"
+              >
+                <h3 class="text-lg font-bold mb-3 text-brand-emerald">
+                  Para Produção
+                </h3>
+                <p class="text-gray-300 mb-4">
+                  Considere a região {bestValue.region} pelo melhor balance entre
+                  custo e performance para workloads críticas.
+                </p>
+                <div class="text-sm font-mono text-brand-cyan">
+                  Value Score: {bestValue.valueScore}
+                </div>
+              </div>
+
+              <div
+                class="bg-brand-surface border border-gray-700 rounded-lg p-6"
+              >
+                <h3 class="text-lg font-bold mb-3 text-brand-cyan">
+                  Otimização
+                </h3>
+                <p class="text-gray-300 mb-4">
+                  Use Reserved Instances para workloads previsíveis e Spot
+                  Instances para workloads tolerantes a interrupções.
+                </p>
+                <div class="text-sm font-mono text-brand-emerald">
+                  Até 75% de economia
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CTA -->
+          <section
+            class="bg-linear-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-2xl p-6 md:p-10 text-center"
+          >
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
+              Quer Otimizar Seus Custos AWS?
+            </h2>
+            <p class="text-gray-300 mb-6 max-w-lg mx-auto">
+              Nossa equipe de especialistas FinOps pode ajudar você a economizar
+              até 60% em sua conta AWS com estratégias comprovadas.
+            </p>
+            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+              <input
+                type="email"
+                placeholder="seu@email.com"
+                class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
+              >
+                Falar com Especialista
+              </button>
+            </form>
+          </section>
         </div>
-      </section>
-
-      <!-- Calculator Integration -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-4 text-center">
-          Estimativa de custo EC2
-        </h2>
-        <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
-          Base <span class="text-brand-cyan font-mono">us-east-1</span> On-Demand
-          deste tipo. Ajuste as horas ligadas no mês para ver RI, Savings Plans e
-          Spot ilustrativos.
-        </p>
-        <Ec2CostCalculator
-          client:load
-          hourlyUsd={hourlyForCalculator}
-          instanceType={instanceType}
-        />
-      </section>
-
-      <!-- Recommendations -->
-      <section class="mb-16">
-        <h2 class="text-2xl font-bold mb-8">Recomendações FinOps</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <h3 class="text-lg font-bold mb-3 text-brand-cyan">Para Desenvolvimento</h3>
-            <p class="text-gray-300 mb-4">
-              Use a região {cheapestRegion.region} para ambientes de dev. Economia de ~{Math.round((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour * 100)}% vs região mais cara.
-            </p>
-            <div class="text-sm font-mono text-brand-emerald">
-              {cheapestRegion.pricePerHour.toFixed(4)}/hora
-            </div>
-          </div>
-          
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <h3 class="text-lg font-bold mb-3 text-brand-emerald">Para Produção</h3>
-            <p class="text-gray-300 mb-4">
-              Considere a região {bestValue.region} pelo melhor balance entre custo e performance para workloads críticas.
-            </p>
-            <div class="text-sm font-mono text-brand-cyan">
-              Value Score: {bestValue.valueScore}
-            </div>
-          </div>
-          
-          <div class="bg-brand-surface border border-gray-700 rounded-lg p-6">
-            <h3 class="text-lg font-bold mb-3 text-brand-cyan">Otimização</h3>
-            <p class="text-gray-300 mb-4">
-              Use Reserved Instances para workloads previsíveis e Spot Instances para workloads tolerantes a interrupções.
-            </p>
-            <div class="text-sm font-mono text-brand-emerald">
-              Até 75% de economia
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <section class="bg-gradient-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-xl p-8 text-center">
-        <h2 class="text-2xl font-bold mb-4">Quer Otimizar Seus Custos AWS?</h2>
-        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-          Nossa equipe de especialistas FinOps pode ajudar você a economizar até 60% em sua conta AWS com estratégias comprovadas.
-        </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-          <input 
-            type="email" 
-            placeholder="seu@email.com"
-            class="flex-1 bg-brand-dark border border-gray-700 rounded px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none"
-          />
-          <button type="submit" class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-bold py-3 px-6 rounded transition-colors">
-            Falar com Especialista
-          </button>
-        </form>
       </section>
     </div>
-  </div>
-</BaseLayout>
+  </div></BaseLayout
+>

@@ -7,3 +7,18 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 }
+
+@layer components {
+  .finops-card {
+    background-color: rgb(30 41 59);
+    border: 1px solid rgb(55 65 81);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+  }
+  
+  .finops-card:hover {
+    border-color: rgb(34 211 238 / 0.4);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
+  }
+}

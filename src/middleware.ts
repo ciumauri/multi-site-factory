@@ -15,9 +15,47 @@ const SITE_CONFIG = {
   calculatorType: "aws",
 };
 
+// Exemplo de configuração para site DevSec
+const DEVSEC_CONFIG = {
+  id: "devsec",
+  name: "DevSec Engine",
+  theme: {
+    primary: "#DC2626",
+    secondary: "#7C3AED",
+    dark: "#030712",
+    surface: "#1E293B",
+  },
+  contentFolder: "devsec",
+  leadMagnet: "Security Audit Checklist",
+  calculatorType: "security",
+};
+
+// Detectar qual site carregar baseado no domínio
+function getSiteConfig(request: Request) {
+  const url = new URL(request.url);
+  const hostname = url.hostname;
+
+  // Para desenvolvimento local, usa FinOps
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return SITE_CONFIG;
+  }
+
+  // Para produção, detectar pelo domínio
+  if (hostname.includes("finops")) {
+    return SITE_CONFIG;
+  }
+
+  if (hostname.includes("devsec")) {
+    return DEVSEC_CONFIG;
+  }
+
+  // Default para FinOps
+  return SITE_CONFIG;
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
-  // Sempre usa o config do FinOps para desenvolvimento local
-  context.locals.siteConfig = SITE_CONFIG;
+  const siteConfig = getSiteConfig(context.request);
+  context.locals.siteConfig = siteConfig;
 
   return next();
 });

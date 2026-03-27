@@ -1,7 +1,11 @@
 import { getCollection } from "astro:content";
 
 export async function getSitePosts(siteFolder: string) {
-  return await getCollection("blog");
+  const allPosts = await getCollection("blog");
+  return allPosts.filter((post) => {
+    const id = post.id;
+    return id.startsWith(`${siteFolder}/`);
+  });
 }
 
 export async function getSitePost(siteFolder: string, slug: string) {

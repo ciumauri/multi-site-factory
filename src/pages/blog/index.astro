@@ -36,16 +36,10 @@ const ec2Count = posts.filter((p) => {
 }).length;
 
 // Obter parâmetro de filtro da URL
-const urlParams = Astro.url.searchParams;
-const currentFilter = urlParams.get("filter") || "";
+const currentFilter = ""; // Will be handled client-side
 
-// Filtrar posts baseado no parâmetro
-const filteredPosts = currentFilter
-  ? posts.filter((post) => {
-      const tags = post.data.tags || [];
-      return tags.includes(currentFilter);
-    })
-  : posts;
+// Usar todos os posts, filtragem será feita no client-side
+const filteredPosts = posts;
 
 // Posts relacionados (mesma categoria do primeiro post)
 const relatedPosts = sortedPosts[0]
@@ -114,19 +108,16 @@ const relatedPosts = sortedPosts[0]
         <!-- All Posts -->
         <section class="section">
           <div class="container">
-            <h2 class="heading-2 text-center mb-12">
-              {
-                currentFilter
-                  ? `Posts sobre "${currentFilter}"`
-                  : "Todos os Posts"
-              }
+            <h2 class="heading-2 text-center mb-12" id="posts-title">
+              Todos os Posts
             </h2>
-            <div class="grid-2">
+            <div class="grid-2" id="posts-container">
               {
                 filteredPosts.map((post) => (
                   <a
                     href={`/blog/${post.id.replace("finops/", "")}`}
                     class="card hover:border-cyan-500/40 transition-all"
+                    data-tags={post.data.tags?.join(",")}
                   >
                     <div class="flex items-center gap-3 mb-4">
                       <span class="badge-primary">
@@ -240,3 +231,25 @@ const relatedPosts = sortedPosts[0]
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const filter = urlParams.get("filter");
+    const postsContainer = document.getElementById("posts-container");
+    const postsTitle = document.getElementById("posts-title");
+
+    if (filter && postsContainer && postsTitle) {
+      postsTitle.textContent = `Posts sobre "${filter}"`;
+
+      const posts = postsContainer.querySelectorAll(".card");
+      posts.forEach((post) => {
+        const card = post as HTMLElement;
+        const tags = card.dataset.tags?.split(",") || [];
+        if (!tags.includes(filter)) {
+          card.style.display = "none";
+        }
+      });
+    }
+  });
+</script>

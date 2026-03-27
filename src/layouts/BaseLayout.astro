@@ -3,8 +3,16 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 import "../styles/components.css";
+import "../styles/forms.css";
 const { title, description, image = "/og-image.png" } = Astro.props;
 const { siteConfig } = Astro.locals;
+
+// Dynamic theme classes
+const isPrive = siteConfig.id === 'prive';
+const themeClasses = isPrive ? 'site-prive' : 'site-finops';
+const primaryColor = isPrive ? 'prive-gold' : 'finops-cyan';
+const secondaryColor = isPrive ? 'prive-amber' : 'finops-emerald';
+const bgColor = isPrive ? 'prive-black' : 'finops-dark';
 ---
 
 <!doctype html>
@@ -17,6 +25,46 @@ const { siteConfig } = Astro.locals;
 
     <title>{title} | {siteConfig.name}</title>
     <meta name="description" content={description} />
+    
+    <!-- Dynamic Theme CSS -->
+    <style is:global>
+      :root {
+        --primary: {siteConfig.theme.primary};
+        --secondary: {siteConfig.theme.secondary};
+        --bg-main: {siteConfig.theme.bg};
+      }
+      
+      body {
+        background-color: var(--bg-main);
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+      }
+      
+      /* Universo Privê - Luxo Theme */
+      .site-prive {
+        font-family: 'Playfair Display', serif;
+      }
+      
+      .site-prive .finops-button-primary {
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        color: #000000;
+      }
+      
+      .site-prive .finops-button-primary:hover {
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+      }
+      
+      .site-prive .finops-form-input {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      
+      .site-prive .finops-analysis-card {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+    </style>
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />

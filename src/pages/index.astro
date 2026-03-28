@@ -1,12 +1,52 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/global.css";
+const { siteConfig } = Astro.locals;
+
+// Conteúdo dinâmico baseado no site
+const siteContent = {
+  finops: {
+    title: "FinOps Pro - Otimização de Custos de Nuvem",
+    description:
+      "Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas.",
+    heroTitle: "FinOps Pro",
+    heroSubtitle:
+      "Reduza custos de nuvem em até 60% com estratégias técnicas que funcionam",
+    featuredTitle: "Como Economizar até 70% em Instâncias Lambda",
+    featuredDesc:
+      "Descubra estratégias práticas para reduzir custos em funções serverless sem comprometer performance. Guia completo com exemplos reais.",
+    calculatorTitle: "Calculadora de Economia Cloud",
+    calculatorDesc:
+      "Nossa calculadora profissional analisa seu ambiente AWS e mostra exatamente quanto você pode economizar com estratégias de FinOps comprovadas.",
+    ctaTitle: "Pronto para Economizar?",
+    ctaDesc:
+      "Baixe nosso script de auditoria gratuita e comece a identificar oportunidades de economia hoje mesmo.",
+    buttonText: "Baixar Script",
+  },
+  prive: {
+    title: "Universo Privê - O Guia do Estilo de Vida Premium",
+    description:
+      "Descubra os melhores destinos de luxo, experiências exclusivas e o guia completo para um estilo de vida sofisticado.",
+    heroTitle: "Universo Privê",
+    heroSubtitle:
+      "Acesso VIP ao mundo do luxo, experiências exclusivas e destinos sofisticados",
+    featuredTitle: "Os 10 Melhores Destinos Privê para 2026",
+    featuredDesc:
+      "Explore os lugares mais exclusivos do mundo, desde ilhas particulares até hotéis 7 estrelas. Guia completo para quem busca o melhor.",
+    calculatorTitle: "Calculadora de Experiências de Luxo",
+    calculatorDesc:
+      "Descubra quanto investir em experiências premium baseado no seu estilo de vida. De jatos particulares a iates de luxo.",
+    ctaTitle: "Pronto para o Luxo?",
+    ctaDesc:
+      "Receba nosso guia exclusivo de estilo de vida premium e comece a transformar suas experiências hoje mesmo.",
+    buttonText: "Receber Guia",
+  },
+};
+
+const content = siteContent[siteConfig.id as keyof typeof siteContent];
 ---
 
-<BaseLayout
-  title="FinOps Pro - Otimização de Custos de Nuvem"
-  description="Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas."
->
+<BaseLayout title={content.title} description={content.description}>
   <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
       <!-- Hero Section -->
@@ -14,15 +54,20 @@ import "../styles/global.css";
         <h1
           class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
         >
-          FinOps Pro
+          {content.heroTitle}
         </h1>
         <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6">
-          Reduza custos de nuvem em até 60% com estratégias técnicas que
-          funcionam
+          {content.heroSubtitle}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/blog" class="btn-primary"> Ver Artigos </a>
-          <a href="/calculadora" class="btn-outline"> Calcular Economia </a>
+          <a href="/blog" class="btn-primary">Ver Artigos</a>
+          <a href="/calculadora" class="btn-outline">
+            {
+              siteConfig.id === "prive"
+                ? "Calcular Experiência"
+                : "Calcular Economia"
+            }
+          </a>
         </div>
       </section>
 
@@ -30,24 +75,54 @@ import "../styles/global.css";
       <section class="mb-12 md:mb-16">
         <div class="card-featured">
           <div class="flex items-center gap-3 mb-4">
-            <span class="badge-primary">AWS</span>
-            <span class="badge-secondary">EC2</span>
+            {
+              siteConfig.id === "prive" ? (
+                <>
+                  <span class="badge-primary">Luxo</span>
+                  <span class="badge-secondary">Viagens</span>
+                </>
+              ) : (
+                <>
+                  <span class="badge-primary">AWS</span>
+                  <span class="badge-secondary">EC2</span>
+                </>
+              )
+            }
           </div>
           <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-            Como Economizar até 70% em Instâncias Lambda
+            {content.featuredTitle}
           </h2>
           <p class="text-gray-300 mb-6">
-            Descubra estratégias práticas para reduzir custos em funções
-            serverless sem comprometer performance. Guia completo com exemplos
-            reais.
+            {content.featuredDesc}
           </p>
           <div class="flex gap-2 flex-wrap mb-6">
-            <span class="badge-outline">Lambda</span>
-            <span class="badge-outline">Cost Optimization</span>
-            <span class="badge-outline">Serverless</span>
+            {
+              siteConfig.id === "prive" ? (
+                <>
+                  <span class="badge-outline">Destinos</span>
+                  <span class="badge-outline">Experiências</span>
+                  <span class="badge-outline">Luxo</span>
+                </>
+              ) : (
+                <>
+                  <span class="badge-outline">Lambda</span>
+                  <span class="badge-outline">Cost Optimization</span>
+                  <span class="badge-outline">Serverless</span>
+                </>
+              )
+            }
           </div>
-          <a href="/blog/como-economizar-lambda" class="btn-primary">
-            Ler Artigo Completo
+          <a
+            href={siteConfig.id === "prive"
+              ? "/blog/destinos-luxo"
+              : "/blog/como-economizar-lambda"}
+            class="btn-primary"
+          >
+            {
+              siteConfig.id === "prive"
+                ? "Ver Guia Completo"
+                : "Ler Artigo Completo"
+            }
           </a>
         </div>
       </section>
@@ -57,47 +132,58 @@ import "../styles/global.css";
         <h2
           class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
         >
-          Como Funciona
+          {siteConfig.id === "prive" ? "Como Funciona" : "Como Funciona"}
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-cyan-500">1</span>
+              <span class="text-2xl font-bold text-brand-primary">1</span>
             </div>
             <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              Análise Técnica
+              {siteConfig.id === "prive" ? "Descoberta" : "Análise Técnica"}
             </h3>
             <p class="text-gray-400 text-sm">
-              Identificamos gargalos de custos com scripts de auditoria
-              automatizados
+              {
+                siteConfig.id === "prive"
+                  ? "Identificamos experiências exclusivas baseadas no seu estilo de vida"
+                  : "Identificamos gargalos de custos com scripts de auditoria automatizados"
+              }
             </p>
           </div>
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-emerald-500">2</span>
+              <span class="text-2xl font-bold text-brand-secondary">2</span>
             </div>
             <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              Otimização
+              {siteConfig.id === "prive" ? "Curadoria" : "Otimização"}
             </h3>
             <p class="text-gray-400 text-sm">
-              Implementamos estratégias de right-sizing, arm64 e serverless
+              {
+                siteConfig.id === "prive"
+                  ? "Selecionamos os melhores destinos e experiências premium do mundo"
+                  : "Implementamos estratégias de right-sizing, arm64 e serverless"
+              }
             </p>
           </div>
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-cyan-500">3</span>
+              <span class="text-2xl font-bold text-brand-primary">3</span>
             </div>
             <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              Monitoramento
+              {siteConfig.id === "prive" ? "Acesso VIP" : "Monitoramento"}
             </h3>
             <p class="text-gray-400 text-sm">
-              Acompanhamos os resultados com dashboards em tempo real
+              {
+                siteConfig.id === "prive"
+                  ? "Acompanhamos suas experiências com suporte exclusivo 24/7"
+                  : "Acompanhamos os resultados com dashboards em tempo real"
+              }
             </p>
           </div>
         </div>
@@ -109,7 +195,7 @@ import "../styles/global.css";
       <h2
         class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
       >
-        Calculadora de Economia Cloud
+        {content.calculatorTitle}
       </h2>
       <div class="card-featured">
         <div class="text-center mb-8">
@@ -117,58 +203,92 @@ import "../styles/global.css";
             Descubra Seu Potencial de Economia
           </h3>
           <p class="text-gray-300 mb-6">
-            Nossa calculadora profissional analisa seu ambiente AWS e mostra
-            exatamente quanto você pode economizar com estratégias de FinOps
-            comprovadas.
+            {content.calculatorDesc}
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-cyan-500">📊</span>
+              <span class="text-2xl font-bold text-brand-primary">
+                {siteConfig.id === "prive" ? "✨" : "📊"}
+              </span>
             </div>
-            <h4 class="text-lg font-bold tracking-tight mb-2">Análise Real</h4>
+            <h4 class="text-lg font-bold tracking-tight mb-2">
+              {
+                siteConfig.id === "prive"
+                  ? "Análise Personalizada"
+                  : "Análise Real"
+              }
+            </h4>
             <p class="text-gray-400 text-sm">
-              Cálculos baseados nos preços oficiais da AWS
+              {
+                siteConfig.id === "prive"
+                  ? "Recomendações baseadas no seu perfil de luxo"
+                  : "Cálculos baseados nos preços oficiais da AWS"
+              }
             </p>
           </div>
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-emerald-500">💰</span>
+              <span class="text-2xl font-bold text-brand-secondary">
+                {siteConfig.id === "prive" ? "💎" : "💰"}
+              </span>
             </div>
             <h4 class="text-lg font-bold tracking-tight mb-2">
-              Economia Imediata
+              {
+                siteConfig.id === "prive"
+                  ? "Experiências Premium"
+                  : "Economia Imediata"
+              }
             </h4>
             <p class="text-gray-400 text-sm">
-              Veja quanto pode economizar em segundos
+              {
+                siteConfig.id === "prive"
+                  ? "Acesso a eventos e destinos exclusivos"
+                  : "Veja quanto pode economizar em segundos"
+              }
             </p>
           </div>
           <div class="text-center">
             <div
-              class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-4"
+              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <span class="text-2xl font-bold text-cyan-500">📈</span>
+              <span class="text-2xl font-bold text-brand-primary">
+                {siteConfig.id === "prive" ? "🌟" : "📈"}
+              </span>
             </div>
             <h4 class="text-lg font-bold tracking-tight mb-2">
-              ROI Comprovado
+              {siteConfig.id === "prive" ? "Status VIP" : "ROI Comprovado"}
             </h4>
             <p class="text-gray-400 text-sm">
-              Até 40% de redução de custos garantida
+              {
+                siteConfig.id === "prive"
+                  ? "Transforme seu estilo de vida hoje"
+                  : "Até 40% de redução de custos garantida"
+              }
             </p>
           </div>
         </div>
 
         <div class="text-center">
           <a href="/calculadora" class="btn-primary">
-            🚀 Usar Calculadora Agora
+            🚀 {
+              siteConfig.id === "prive"
+                ? "Explorar Agora"
+                : "Usar Calculadora Agora"
+            }
           </a>
           <p class="text-gray-400 text-sm mt-3">
-            Análise gratuita e sem compromisso
+            {
+              siteConfig.id === "prive"
+                ? "Acesso exclusivo e sem compromisso"
+                : "Análise gratuita e sem compromisso"
+            }
           </p>
         </div>
       </div>
@@ -176,15 +296,14 @@ import "../styles/global.css";
 
     <!-- CTA Section -->
     <section
-      class="mb-12 md:mb-16 bg-linear-to-r from-cyan-500/10 to-emerald-500/10 rounded-2xl p-6 md:p-10"
+      class="mb-12 md:mb-16 bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-2xl p-6 md:p-10"
     >
       <div class="text-center">
         <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">
-          Pronto para Economizar?
+          {content.ctaTitle}
         </h2>
         <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
-          Baixe nosso script de auditoria gratuita e comece a identificar
-          oportunidades de economia hoje mesmo.
+          {content.ctaDesc}
         </p>
         <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
           <input
@@ -194,10 +313,9 @@ import "../styles/global.css";
           />
           <button
             type="submit"
-            class="bg-emerald-500 hover:bg-emerald-600 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
-            style="background-color: rgb(16, 185, 129) !important; color: rgb(17, 24, 39) !important; cursor: pointer !important;"
+            class="bg-brand-secondary hover:bg-brand-secondary/80 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
           >
-            Baixar Script
+            {content.buttonText}
           </button>
         </form>
       </div>

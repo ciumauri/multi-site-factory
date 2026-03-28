@@ -34,8 +34,16 @@ const SITES_CONFIG = {
 
 // Detectar qual site carregar baseado no domínio
 function getSiteConfig(request: Request) {
+  // Para Vercel, usar x-forwarded-host primeiro
+  const host =
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    "";
+
   const url = new URL(request.url);
-  const hostname = url.hostname;
+  const hostname = host || url.hostname;
+
+  console.log("HOST DETECTADO:", hostname); // Debug para Vercel
 
   // Para desenvolvimento local, usa FinOps Pro
   if (hostname === "localhost" || hostname === "127.0.0.1") {
@@ -47,15 +55,30 @@ function getSiteConfig(request: Request) {
 
   // Se encontrar o domínio específico, usa ele
   if (siteConfig) {
+    console.log("SITE ENCONTRADO:", siteConfig.name); // Debug
     return siteConfig;
   }
 
   // Se não encontrar, retorna FinOps Pro como fallback
+  console.log("FALLBACK - Usando FinOps Pro"); // Debug
   return SITES_CONFIG["finopspro.com.br"];
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const siteConfig = getSiteConfig(context.request);
+
+  console.log(
+    "MIDDLEWARE - Host detectado:",
+    context.request.headers.get("x-forwarded-host") ||
+      context.request.headers.get("host"),
+  );
+  console.log("MIDDLEWARE - Site config:", siteConfig);
+
+  if (!siteConfig) {
+    console.log("MIDDLEWARE - ERRO: siteConfig é undefined!");
+    return new Response("Site configuration not found", { status: 500 });
+  }
+
   context.locals.siteConfig = siteConfig;
 
   return next();

@@ -17,8 +17,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { siteConfig } = Astro.locals;
 
-// Segurança: Se o post não pertence à pasta do site atual, 404 (opcional em SSG)
-if (!entry.id.includes(siteConfig.contentFolder)) {
+// Segurança: Se o post não pertence à pasta do site atual, 404 (só em runtime)
+if (siteConfig && !entry.id.includes(siteConfig.contentFolder)) {
   return Astro.redirect("/404");
 }
 
@@ -30,7 +30,7 @@ const relatedArticles = allEntries
   .filter(
     (article) =>
       article.id !== entry.id &&
-      article.id.includes(siteConfig.contentFolder) &&
+      (!siteConfig || article.id.includes(siteConfig.contentFolder)) &&
       article.data.tags?.some((tag) => entry.data.tags?.includes(tag)),
   )
   .sort(() => Math.random() - 0.5) // Randomize order
@@ -44,7 +44,11 @@ const relatedArticles = allEntries
       <header class="mb-12">
         <div class="flex items-center gap-3 mb-6">
           <span class="badge-primary">
-            {entry.data.cloudProvider || "AWS"}
+            {
+              siteConfig.id === "prive"
+                ? entry.data.tags?.[0] || "Luxo"
+                : entry.data.cloudProvider || "AWS"
+            }
           </span>
           <span class="badge-secondary">
             {entry.data.pubDate.toLocaleDateString()}
@@ -86,7 +90,9 @@ const relatedArticles = allEntries
                 >
                   <div class="flex items-center gap-3 mb-4">
                     <span class="badge-primary">
-                      {article.data.cloudProvider || "AWS"}
+                      {siteConfig.id === "prive"
+                        ? article.data.tags?.[0] || "Luxo"
+                        : article.data.cloudProvider || "AWS"}
                     </span>
                     <span class="badge-secondary">
                       {article.data.pubDate.toLocaleDateString()}

@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/global.css";
+const { siteConfig } = Astro.locals;
+---
+
+<BaseLayout title="Erro 500 - Problema no Servidor" description="Ocorreu um erro inesperado.">
+  <div class="min-h-screen flex items-center justify-center px-4">
+    <div class="text-center max-w-2xl">
+      <div class="mb-8">
+        <div class="text-6xl font-bold text-brand-primary mb-4">500</div>
+        <h1 class="text-2xl md:text-3xl font-bold mb-4">
+          Erro Interno do Servidor
+        </h1>
+        <p class="text-gray-300 mb-8">
+          Ocorreu um erro inesperado ao processar sua solicitação. 
+          Nossa equipe foi notificada e está trabalhando para resolver o problema.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <a href="/" class="btn-primary">
+          Página Inicial
+        </a>
+        <div class="text-sm text-gray-400">
+          Site: {siteConfig?.name || 'Desconhecido'}
+        </div>
+      </div>
+
+      <!-- Debug Info (remover em produção) -->
+      <div class="mt-12 p-4 bg-brand-surface rounded-lg text-left">
+        <h3 class="text-lg font-bold mb-2">Informações de Debug:</h3>
+        <pre class="text-xs text-gray-400">
+{JSON.stringify(siteConfig, null, 2)}
+        </pre>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

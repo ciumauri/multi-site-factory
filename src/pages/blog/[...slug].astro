@@ -3,34 +3,52 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/global.css";
 
-export async function getStaticPaths() {
-  const blogEntries = await getCollection("blog");
-  return blogEntries.map((entry) => ({
-    params: {
-      // Remove a pasta do prefixo para a URL ficar limpa
-      slug: entry.id.split("/").pop(),
-    },
-    props: { entry },
-  }));
-}
-
-const { entry } = Astro.props;
+// Em modo server, precisamos buscar o entry dinamicamente
+const { slug } = Astro.params;
 const { siteConfig } = Astro.locals;
 
-// Segurança: Se o post não pertence à pasta do site atual, 404 (só em runtime)
-if (siteConfig && !entry.id.includes(siteConfig.contentFolder)) {
+// Verificação crítica para siteConfig
+if (!siteConfig) {
+  console.error("ERRO CRÍTICO: siteConfig não está disponível nos locals");
+  return Astro.redirect("/500");
+}
+
+// Buscar todos os posts e encontrar o correto pelo slug
+const allEntries = await getCollection("blog");
+console.log("PROCURANDO SLUG:", slug, "SITE:", siteConfig.id);
+console.log(
+  "ENTRIES DISPONÍVEIS:",
+  allEntries.map((e) => ({ id: e.id, slug: e.id.split("/").pop() })),
+);
+
+const entry = allEntries.find((entry) => {
+  const entrySlug = entry.id.split("/").pop();
+  return entrySlug === slug;
+});
+
+// Verificação crítica para entry
+if (!entry) {
+  console.error("ERRO: entry não encontrado para slug:", slug);
   return Astro.redirect("/404");
 }
 
-// Get all blog entries to find related articles
-const allEntries = await getCollection("blog");
+// Verificação de segurança: Se o post não pertence à pasta do site atual, 404
+if (!entry.id.includes(siteConfig.contentFolder)) {
+  console.error(
+    "ERRO: Post não pertence ao site. Entry ID:",
+    entry.id,
+    "Content Folder:",
+    siteConfig.contentFolder,
+  );
+  return Astro.redirect("/404");
+}
 
 // Find related articles (same tags, excluding current article)
 const relatedArticles = allEntries
   .filter(
     (article) =>
       article.id !== entry.id &&
-      (!siteConfig || article.id.includes(siteConfig.contentFolder)) &&
+      article.id.includes(siteConfig.contentFolder) &&
       article.data.tags?.some((tag) => entry.data.tags?.includes(tag)),
   )
   .sort(() => Math.random() - 0.5) // Randomize order

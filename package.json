@@ -12,7 +12,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync-prices": "tsx src/scripts/fetch-aws-prices.ts",
-    "generate-prive": "tsx src/scripts/generate-prive-seo.ts"
+    "generate-prive": "tsx src/scripts/generate-prive-seo.ts",
+    "generate-site": "tsx scripts/generate-site.ts",
+    "list-sites": "tsx -e \"import { getAllSites } from './src/sites/config'; console.log('Sites disponíveis:'); getAllSites().forEach(site => console.log(`- ${site.name} (${site.domain})`));\"",
+    "validate-config": "tsx -e \"import { SITES_CONFIG } from './src/sites/config'; console.log('✅ Configuração válida para', Object.keys(SITES_CONFIG).length, 'sites');\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",

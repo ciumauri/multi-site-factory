@@ -111,10 +111,15 @@ const { siteConfig } = Astro.locals;
       }}
     >
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap");
       @import "tailwindcss";
+
+      body.site-prive {
+        font-family: "Playfair Display", serif !important;
+      }
     </style>
   </head>
-  <body>
+  <body class={siteConfig.id === "prive" ? "site-prive" : ""}>
     <Header />
     <slot />
     <Footer />

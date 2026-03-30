@@ -131,9 +131,21 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
   },
 };
 
+/** Host HTTP pode vir como www.dominio.com.br, DOMINIO.com.br:443, etc. */
+function canonicalDomainKey(domain: string): string {
+  let d = domain.trim().toLowerCase();
+  const noPort = d.split(":")[0] ?? d;
+  if (noPort.startsWith("www.")) {
+    return noPort.slice(4);
+  }
+  return noPort;
+}
+
 // Helper functions
 export function getSiteByDomain(domain: string): SiteConfig | null {
-  return SITES_CONFIG[domain] || null;
+  if (!domain.trim()) return null;
+  const key = canonicalDomainKey(domain);
+  return SITES_CONFIG[key] || null;
 }
 
 export function getSiteById(id: string): SiteConfig | null {

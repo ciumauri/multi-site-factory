@@ -1,10 +1,28 @@
 @import "tailwindcss";
 
+/* Padrão FinOps; Universo Privê e outros sobrescrevem no <html> (BaseLayout). */
+:root {
+  --brand-primary: #06b6d4;
+  --brand-secondary: #10b981;
+  --brand-dark: #020617;
+  --brand-surface: #1e293b;
+}
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-surface: var(--brand-surface);
+  /* Aliases usados em páginas legadas: seguem o tema ativo do site */
+  --color-brand-cyan: var(--brand-primary);
+  --color-brand-emerald: var(--brand-secondary);
+}
+
 @layer base {
   body {
-    background-color: rgb(17 24 39);
+    background-color: var(--brand-dark);
     color: rgb(229 231 235);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
   }
 }
 
@@ -18,7 +36,7 @@
   }
   
   .finops-card:hover {
-    border-color: rgb(34 211 238 / 0.4);
+    border-color: color-mix(in srgb, var(--brand-primary) 40%, transparent);
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
   }
 }

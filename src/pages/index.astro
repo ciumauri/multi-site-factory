@@ -200,7 +200,11 @@ const content = siteContent[siteConfig.id as keyof typeof siteContent];
       <div class="card-featured">
         <div class="text-center mb-8">
           <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
-            Descubra Seu Potencial de Economia
+            {
+              siteConfig.id === "prive"
+                ? "Descubra o Potencial das Suas Experiências"
+                : "Descubra Seu Potencial de Economia"
+            }
           </h3>
           <p class="text-gray-300 mb-6">
             {content.calculatorDesc}
@@ -309,7 +313,7 @@ const content = siteContent[siteConfig.id as keyof typeof siteContent];
           <input
             type="email"
             placeholder="seu@email.com"
-            class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none transition-colors"
+            class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-primary focus:border-brand-primary outline-none transition-colors"
           />
           <button
             type="submit"

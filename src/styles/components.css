@@ -6,7 +6,11 @@
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1.5rem;
-  background: linear-gradient(to right, rgb(6 182 212), rgb(16 185 129));
+  background: linear-gradient(
+    to right,
+    var(--brand-primary),
+    var(--brand-secondary)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -72,7 +76,7 @@
 }
 
 .card:hover {
-  border-color: rgb(6 182 212 / 0.4);
+  border-color: color-mix(in srgb, var(--brand-primary) 40%, transparent);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
   transform: translateY(-2px);
 }
@@ -94,7 +98,11 @@
 
 /* Botões - Padrão Consistente */
 .btn-primary {
-  background: linear-gradient(to right, rgb(6 182 212), rgb(16 185 129));
+  background: linear-gradient(
+    to right,
+    var(--brand-primary),
+    var(--brand-secondary)
+  );
   color: rgb(17 24 39);
   font-weight: 700;
   padding: 0.75rem 1.5rem;
@@ -106,7 +114,11 @@
 }
 
 .btn-primary:hover {
-  background: linear-gradient(to right, rgb(8 198 220), rgb(5 150 105));
+  background: linear-gradient(
+    to right,
+    var(--brand-secondary),
+    var(--brand-primary)
+  );
   transform: scale(1.05);
 }
 
@@ -125,8 +137,8 @@
 }
 
 .btn-outline {
-  border: 1px solid rgb(6 182 212);
-  color: rgb(6 182 212);
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-primary);
   font-weight: 600;
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
@@ -135,7 +147,7 @@
 }
 
 .btn-outline:hover {
-  background-color: rgb(6 182 212);
+  background-color: var(--brand-primary);
   color: rgb(17 24 39);
 }
 
@@ -163,8 +175,8 @@
 
 /* Badges - Padrão Consistente */
 .badge-primary {
-  background-color: rgb(6 182 212 / 0.2);
-  color: rgb(6 182 212);
+  background-color: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  color: var(--brand-primary);
   font-size: 0.875rem;
   font-weight: 700;
   padding: 0.25rem 0.75rem;
@@ -172,8 +184,8 @@
 }
 
 .badge-secondary {
-  background-color: rgb(16 185 129 / 0.2);
-  color: rgb(16 185 129);
+  background-color: color-mix(in srgb, var(--brand-secondary) 22%, transparent);
+  color: var(--brand-secondary);
   font-size: 0.875rem;
   font-weight: 700;
   padding: 0.25rem 0.75rem;
@@ -182,8 +194,8 @@
 
 .badge-outline {
   background-color: rgb(55 65 81);
-  border: 1px solid rgb(6 182 212 / 0.2);
-  color: rgb(6 182 212);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);
+  color: var(--brand-primary);
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
@@ -286,9 +298,9 @@
 
 .form-input:focus {
   outline: none;
-  border-color: rgb(6 182 212);
+  border-color: var(--brand-primary);
   background-color: rgb(31 41 55);
-  box-shadow: 0 0 0 3px rgb(6 182 212 / 0.1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 15%, transparent);
 }
 
 .form-input::placeholder {
@@ -299,7 +311,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgb(6 182 212);
+  color: var(--brand-primary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;

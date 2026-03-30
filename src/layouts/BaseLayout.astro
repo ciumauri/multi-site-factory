@@ -5,10 +5,17 @@ import "../styles/global.css";
 import "../styles/components.css";
 const { title, description, image = "/og-image.png" } = Astro.props;
 const { siteConfig } = Astro.locals;
+
+const themeCssVars = [
+  `--brand-primary: ${siteConfig.theme.primary}`,
+  `--brand-secondary: ${siteConfig.theme.secondary}`,
+  `--brand-dark: ${siteConfig.theme.dark}`,
+  `--brand-surface: ${siteConfig.theme.surface}`,
+].join("; ");
 ---
 
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-br" style={themeCssVars}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -62,6 +69,12 @@ const { siteConfig } = Astro.locals;
       .site-prive .finops-analysis-card {
         background-color: rgba(255, 255, 255, 0.05);
         border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .site-prive .card,
+      .site-prive .card-featured {
+        background-color: color-mix(in srgb, var(--brand-surface) 92%, black);
+        border-color: color-mix(in srgb, var(--brand-primary) 28%, transparent);
       }
     </style>
 

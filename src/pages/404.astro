@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/global.css";
+
+const { siteConfig } = Astro.locals;
+---
+
+<BaseLayout title="Página não encontrada" description="O conteúdo que você procura não existe ou foi movido.">
+  <div class="section">
+    <div class="container text-center max-w-lg mx-auto">
+      <p class="text-brand-primary font-semibold tracking-wide uppercase text-sm mb-2">
+        {siteConfig.name}
+      </p>
+      <h1 class="heading-1 mb-4">404</h1>
+      <p class="text-body mb-8">
+        Esta página não existe ou o artigo não está disponível neste site.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="btn-primary">Voltar ao início</a>
+        <a href="/blog" class="btn-outline">Ver blog</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

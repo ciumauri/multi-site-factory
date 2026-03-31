@@ -2,92 +2,129 @@
 const { siteConfig } = Astro.locals;
 const privePillarsHref = "/#pilares";
 const priveAccessHref = "/#acesso";
-// Header component dinâmico para qualquer site
+const isPrive = siteConfig.id === "prive";
 ---
 
-<header class={`border-b sticky top-0 z-50 ${
-  siteConfig.id === 'prive' ? 'bg-black border-amber-900/30' : 
-  siteConfig.id === 'techcorp' ? 'bg-purple-950 border-purple-800/30' :
-  'bg-gray-900 border-gray-800'
-}`}>
-  <nav class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center justify-between">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2">
+<header
+  class:list={[
+    "sticky top-0 z-50 border-b",
+    isPrive
+      ? "border-amber-900/25 bg-black/88 backdrop-blur-md backdrop-saturate-150"
+      : siteConfig.id === "techcorp"
+        ? "border-purple-800/30 bg-purple-950"
+        : "border-gray-800 bg-gray-900",
+  ]}
+>
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-[1.125rem]">
+    <div class="flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 shrink-0 min-w-0">
         <div
-          class={`w-8 h-8 rounded-lg flex items-center justify-center ${
-            siteConfig.id === 'prive' 
-              ? 'bg-linear-to-r from-amber-500 to-amber-600' 
-              : siteConfig.id === 'techcorp'
-              ? 'bg-linear-to-r from-purple-500 to-purple-600'
-              : 'bg-linear-to-r from-cyan-500 to-emerald-500'
-          }`}
+          class:list={[
+            "flex items-center justify-center rounded-lg shadow-sm shrink-0",
+            isPrive ? "h-9 w-9 md:h-10 md:w-10" : "h-8 w-8",
+            isPrive
+              ? "bg-linear-to-br from-amber-500 to-amber-600 ring-1 ring-amber-400/25"
+              : siteConfig.id === "techcorp"
+                ? "bg-linear-to-r from-purple-500 to-purple-600"
+                : "bg-linear-to-r from-cyan-500 to-emerald-500",
+          ]}
         >
-          <span class="text-gray-900 font-bold text-lg">
+          <span
+            class:list={[
+              "font-bold text-gray-900 leading-none",
+              isPrive ? "text-lg md:text-xl" : "text-lg",
+            ]}
+          >
             {siteConfig.logo.letter}
           </span>
         </div>
-        <span class={`font-bold text-xl ${
-          siteConfig.id === 'prive' ? 'text-amber-400' : 
-          siteConfig.id === 'techcorp' ? 'text-purple-400' :
-          'text-white'
-        }`}>
+        <span
+          class:list={[
+            "font-bold tracking-tight truncate",
+            isPrive
+              ? "text-lg md:text-xl text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-xl text-purple-400"
+                : "text-xl text-white",
+          ]}
+        >
           {siteConfig.name}
         </span>
       </a>
 
-      <!-- Navigation Links -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="/" class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+      <div
+        class:list={[
+          "hidden md:flex items-center gap-6 lg:gap-9 shrink-0",
+          isPrive ? "text-[15px] tracking-wide" : "",
+        ]}
+      >
+        <a
+          href="/"
+          class:list={[
+            "transition-colors font-medium",
+            isPrive
+              ? "text-amber-200/90 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.home}
         </a>
-        <a href="/blog" class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+        <a
+          href="/blog"
+          class:list={[
+            "transition-colors font-medium",
+            isPrive
+              ? "text-amber-200/90 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.blog}
         </a>
-        <a href={siteConfig.id === "prive" ? privePillarsHref : "/comparar"} class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+        <a
+          href={isPrive ? privePillarsHref : "/comparar"}
+          class:list={[
+            "transition-colors font-medium",
+            isPrive
+              ? "text-amber-200/90 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.compare}
         </a>
         <a
-          href={siteConfig.id === "prive" ? priveAccessHref : "/calculadora"}
-          class={`font-bold py-2 px-4 rounded transition-colors ${
-            siteConfig.id === 'prive'
-              ? 'bg-amber-500 hover:bg-amber-600 text-gray-900'
-              : siteConfig.id === 'techcorp'
-              ? 'bg-purple-500 hover:bg-purple-600 text-gray-900'
-              : 'bg-cyan-500 hover:bg-cyan-600 text-gray-900'
-          }`}
+          href={isPrive ? priveAccessHref : "/calculadora"}
+          class:list={[
+            "font-semibold py-2.5 px-5 rounded-md transition-all text-sm tracking-wide whitespace-nowrap",
+            isPrive
+              ? "bg-linear-to-r from-amber-500 to-amber-600 text-gray-950 hover:brightness-110 shadow-md shadow-amber-950/35 ring-1 ring-amber-400/20"
+              : siteConfig.id === "techcorp"
+                ? "bg-purple-500 hover:bg-purple-600 text-gray-900"
+                : "bg-cyan-500 hover:bg-cyan-600 text-gray-900",
+          ]}
         >
           {siteConfig.navigation.calculator}
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
       <button
-        class={`md:hidden transition-colors ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class:list={[
+          "md:hidden p-2 -mr-2 rounded-md transition-colors shrink-0",
+          isPrive
+            ? "text-amber-200 hover:bg-amber-500/10 hover:text-amber-300"
+            : siteConfig.id === "techcorp"
+              ? "text-purple-100 hover:text-purple-400"
+              : "text-gray-300 hover:text-cyan-500",
+        ]}
         id="mobile-menu-button"
       >
         <svg
@@ -100,6 +137,7 @@ const priveAccessHref = "/#acesso";
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <line x1="4" x2="20" y1="12" y2="12"></line>
           <line x1="4" x2="20" y1="6" y2="6"></line>
@@ -108,52 +146,65 @@ const priveAccessHref = "/#acesso";
       </button>
     </div>
 
-    <!-- Mobile Menu -->
     <div
-      class={`hidden md:hidden mt-4 pt-4 border-t ${
-        siteConfig.id === 'prive' ? 'border-amber-900/30' : 
-        siteConfig.id === 'techcorp' ? 'border-purple-800/30' :
-        'border-gray-800'
-      }`}
+      class:list={[
+        "hidden md:hidden mt-4 pt-4 border-t",
+        isPrive ? "border-amber-900/35" : "",
+        siteConfig.id === "techcorp" ? "border-purple-800/30" : "",
+        !isPrive && siteConfig.id !== "techcorp" ? "border-gray-800" : "",
+      ]}
       id="mobile-menu"
     >
-      <div class="flex flex-col gap-4">
-        <a href="/" class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+      <div class={`flex flex-col gap-3 ${isPrive ? "tracking-wide" : ""}`}>
+        <a
+          href="/"
+          class:list={[
+            "transition-colors font-medium py-1",
+            isPrive
+              ? "text-amber-100 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.home}
         </a>
-        <a href="/blog" class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+        <a
+          href="/blog"
+          class:list={[
+            "transition-colors font-medium py-1",
+            isPrive
+              ? "text-amber-100 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.blog}
         </a>
-        <a href={siteConfig.id === "prive" ? privePillarsHref : "/comparar"} class={`transition-colors font-medium ${
-          siteConfig.id === 'prive'
-            ? 'text-amber-100 hover:text-amber-400'
-            : siteConfig.id === 'techcorp'
-            ? 'text-purple-100 hover:text-purple-400'
-            : 'text-gray-300 hover:text-cyan-500'
-        }`}>
+        <a
+          href={isPrive ? privePillarsHref : "/comparar"}
+          class:list={[
+            "transition-colors font-medium py-1",
+            isPrive
+              ? "text-amber-100 hover:text-amber-300"
+              : siteConfig.id === "techcorp"
+                ? "text-purple-100 hover:text-purple-400"
+                : "text-gray-300 hover:text-cyan-500",
+          ]}
+        >
           {siteConfig.navigation.compare}
         </a>
         <a
-          href={siteConfig.id === "prive" ? priveAccessHref : "/calculadora"}
-          class={`font-bold py-2 px-4 rounded transition-colors text-center ${
-            siteConfig.id === 'prive'
-              ? 'bg-amber-500 hover:bg-amber-600 text-gray-900'
-              : siteConfig.id === 'techcorp'
-              ? 'bg-purple-500 hover:bg-purple-600 text-gray-900'
-              : 'bg-cyan-500 hover:bg-cyan-600 text-gray-900'
-          }`}
+          href={isPrive ? priveAccessHref : "/calculadora"}
+          class:list={[
+            "font-semibold py-3 px-4 rounded-md transition-all text-center mt-1",
+            isPrive
+              ? "bg-linear-to-r from-amber-500 to-amber-600 text-gray-950"
+              : siteConfig.id === "techcorp"
+                ? "bg-purple-500 hover:bg-purple-600 text-gray-900"
+                : "bg-cyan-500 hover:bg-cyan-600 text-gray-900",
+          ]}
         >
           {siteConfig.navigation.calculator}
         </a>
@@ -163,14 +214,17 @@ const priveAccessHref = "/#acesso";
 </header>
 
 <script>
-  // Mobile menu toggle
   document.addEventListener("DOMContentLoaded", () => {
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
+    const btn = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
 
-    if (mobileMenuButton && mobileMenu) {
-      mobileMenuButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
+    if (btn && menu) {
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+        btn.setAttribute(
+          "aria-expanded",
+          (!menu.classList.contains("hidden")).toString(),
+        );
       });
     }
   });

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { siteConfig } = Astro.locals;
+---
+
+<BaseLayout title="Termos de Uso" description={`Condições de uso de ${siteConfig.name}.`}>
+  <div class="section">
+    <div class="container-sm">
+      <h1 class="heading-1">Termos de Uso</h1>
+      <p class="text-body">
+        Condições gerais de uso do site e dos serviços oferecidos por {siteConfig.name}
+        serão detalhadas aqui. Conteúdo em elaboração junto ao seu time jurídico.
+      </p>
+      <p class="text-body">
+        Contato: <a
+          href={`mailto:${siteConfig.contact.email}`}
+          class="text-brand-primary hover:underline">{siteConfig.contact.email}</a
+        >
+      </p>
+    </div>
+  </div>
+</BaseLayout>

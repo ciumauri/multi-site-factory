@@ -317,6 +317,64 @@
   margin-bottom: 0.5rem;
 }
 
+/* Tabelas dentro de artigos MDX (prose) */
+.article-content :where(table) {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgb(55 65 81);
+  background-color: rgb(17 24 39 / 0.6);
+}
+
+.article-content :where(thead) {
+  background-color: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+}
+
+.article-content :where(th) {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--brand-primary);
+  border-bottom: 1px solid rgb(55 65 81);
+  white-space: nowrap;
+}
+
+.article-content :where(td) {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(55 65 81 / 0.85);
+  color: rgb(229 231 235);
+  vertical-align: top;
+}
+
+.article-content :where(tbody tr:last-child td) {
+  border-bottom: none;
+}
+
+.article-content :where(tbody tr:nth-child(even) td) {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+.article-content :where(table) :where(th:not(:last-child), td:not(:last-child)) {
+  border-right: 1px solid rgb(55 65 81 / 0.5);
+}
+
+.article-content :where(table) :where(th:last-child, td:last-child) {
+  border-right: none;
+}
+
+/* Rolagem horizontal em telas estreitas sem quebrar display:table */
+.article-content {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Mobile Responsivo */
 @media (max-width: 768px) {
   .card-featured {

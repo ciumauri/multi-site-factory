@@ -8,6 +8,8 @@ heroImage: "/blog-placeholder.jpg"
 tags: ["Serverless", "Lambda", "Cost Optimization"]
 ---
 
+import MdCloudSavingsCalculator from "../../../components/MdCloudSavingsCalculator.astro";
+
 ## O Problema do Cold Start e o Custo Oculto
 
 Muitos devs ignoram que o tempo de execução impacta diretamente no faturamento. 
@@ -33,14 +35,9 @@ Com Provisioned Concurrency, você elimina cold starts mas paga por capacidade r
 
 ## Calculadora de ROI
 
-Use nossa calculadora para estimar sua economia:
+Use a calculadora abaixo para estimar economia com base em invocações, memória e duração média:
 
-```javascript
-// Exemplo de cálculo
-const currentCost = (invocations * duration * memory) * 0.0000166667;
-const optimizedCost = currentCost * 0.6; // 40% economia
-const savings = currentCost - optimizedCost;
-```
+<MdCloudSavingsCalculator />
 
 ## Próximos Passos
 

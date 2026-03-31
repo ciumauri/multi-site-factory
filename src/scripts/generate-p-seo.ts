@@ -65,7 +65,7 @@ heroImage: "/images/aws-${slug}.png"
 savingsPotential: " até 70%"
 ---
 
-import Ec2CostCalculator from '../../components/Ec2CostCalculator.tsx';
+import MdEc2Calculator from '../../components/MdEc2Calculator.astro';
 
 ## Análise Técnica da Instância ${instance.instanceType}
 
@@ -89,7 +89,7 @@ Se você está buscando otimizar sua infraestrutura, a **${instance.instanceType
 
 Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
-<Ec2CostCalculator client:load hourlyUsd={${instance.pricePerHour}} instanceType="${instance.instanceType}" />
+<MdEc2Calculator hourlyUsd={${instance.pricePerHour}} instanceType="${instance.instanceType}" />
 
 ### Comparando modelos de compra (ilustrativo)
 

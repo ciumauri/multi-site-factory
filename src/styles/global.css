@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* Padrão FinOps; Universo Privê e outros sobrescrevem no <html> (BaseLayout). */
 :root {

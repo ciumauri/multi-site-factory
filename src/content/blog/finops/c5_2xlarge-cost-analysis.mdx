@@ -8,7 +8,7 @@ heroImage: "/images/aws-c5_2xlarge.png"
 savingsPotential: " até 70%"
 ---
 
-import Ec2CostCalculator from "../../../components/Ec2CostCalculator.tsx";
+import MdEc2Calculator from "../../../components/MdEc2Calculator.astro";
 
 ## Análise Técnica da Instância c5.2xlarge
 
@@ -78,7 +78,7 @@ _Spot varia por AZ e capacidade. Confirme no AWS Cost Explorer._
 
 Simule horas de uso e compare On-Demand com cenários típicos de desconto:
 
-<Ec2CostCalculator client:load hourlyUsd={0.391} instanceType="c5.2xlarge" />
+<MdEc2Calculator hourlyUsd={0.391} instanceType="c5.2xlarge" />
 
 ### Próximos Passos
 

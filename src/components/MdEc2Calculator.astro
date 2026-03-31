@@ -1,0 +1,20 @@
+---
+/**
+ * Wrapper Astro para ilhas React no MDX: hidratação mais estável que
+ * <Ec2CostCalculator client:* /> direto no markdown.
+ */
+import Ec2CostCalculator from "./Ec2CostCalculator.tsx";
+
+interface Props {
+  hourlyUsd: number;
+  instanceType: string;
+}
+
+const { hourlyUsd, instanceType } = Astro.props;
+---
+
+<Ec2CostCalculator
+  client:visible
+  hourlyUsd={hourlyUsd}
+  instanceType={instanceType}
+/>

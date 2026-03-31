@@ -75,8 +75,8 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       surface: "#1A1A1A",
     },
     contentFolder: "prive",
-    title: "Universo Privê - O Guia do Estilo de Vida Premium",
-    leadMagnet: "Luxury Lifestyle Guide",
+    title: "Universo Privê — O inventário invisível",
+    leadMagnet: "Lista de seleção — oportunidades off-market e experiências fechadas",
     calculatorType: "luxury",
     logo: {
       letter: "U",
@@ -92,8 +92,8 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     navigation: {
       home: "Início",
       blog: "Blog",
-      compare: "Destinos", 
-      calculator: "Experiências",
+      compare: "Os pilares",
+      calculator: "Solicitar acesso",
     },
   },
   // Adicionar novos sites aqui...

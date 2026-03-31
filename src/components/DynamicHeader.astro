@@ -1,5 +1,7 @@
 ---
 const { siteConfig } = Astro.locals;
+const privePillarsHref = "/#pilares";
+const priveAccessHref = "/#acesso";
 // Header component dinâmico para qualquer site
 ---
 
@@ -54,7 +56,7 @@ const { siteConfig } = Astro.locals;
         }`}>
           {siteConfig.navigation.blog}
         </a>
-        <a href="/comparar" class={`transition-colors font-medium ${
+        <a href={siteConfig.id === "prive" ? privePillarsHref : "/comparar"} class={`transition-colors font-medium ${
           siteConfig.id === 'prive'
             ? 'text-amber-100 hover:text-amber-400'
             : siteConfig.id === 'techcorp'
@@ -64,7 +66,7 @@ const { siteConfig } = Astro.locals;
           {siteConfig.navigation.compare}
         </a>
         <a
-          href="/calculadora"
+          href={siteConfig.id === "prive" ? priveAccessHref : "/calculadora"}
           class={`font-bold py-2 px-4 rounded transition-colors ${
             siteConfig.id === 'prive'
               ? 'bg-amber-500 hover:bg-amber-600 text-gray-900'
@@ -134,7 +136,7 @@ const { siteConfig } = Astro.locals;
         }`}>
           {siteConfig.navigation.blog}
         </a>
-        <a href="/comparar" class={`transition-colors font-medium ${
+        <a href={siteConfig.id === "prive" ? privePillarsHref : "/comparar"} class={`transition-colors font-medium ${
           siteConfig.id === 'prive'
             ? 'text-amber-100 hover:text-amber-400'
             : siteConfig.id === 'techcorp'
@@ -144,7 +146,7 @@ const { siteConfig } = Astro.locals;
           {siteConfig.navigation.compare}
         </a>
         <a
-          href="/calculadora"
+          href={siteConfig.id === "prive" ? priveAccessHref : "/calculadora"}
           class={`font-bold py-2 px-4 rounded transition-colors text-center ${
             siteConfig.id === 'prive'
               ? 'bg-amber-500 hover:bg-amber-600 text-gray-900'

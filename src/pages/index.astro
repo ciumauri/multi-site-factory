@@ -1,9 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PriveLanding from "../components/prive/PriveLanding.astro";
 import "../styles/global.css";
 const { siteConfig } = Astro.locals;
 
-// Conteúdo dinâmico baseado no site
+const isPrive = siteConfig.id === "prive";
+
+// Conteúdo dinâmico (FinOps e outros; Privê usa landing dedicada + metadados abaixo)
 const siteContent = {
   finops: {
     title: "FinOps Pro - Otimização de Custos de Nuvem",
@@ -24,9 +27,9 @@ const siteContent = {
     buttonText: "Baixar Script",
   },
   prive: {
-    title: "Universo Privê - O Guia do Estilo de Vida Premium",
+    title: "Universo Privê — O inventário invisível",
     description:
-      "Descubra os melhores destinos de luxo, experiências exclusivas e o guia completo para um estilo de vida sofisticado.",
+      "Hub de curadoria para alto patrimônio: ativos off-market, colecionáveis e experiências invite-only. Lista de seleção com critério.",
     heroTitle: "Universo Privê",
     heroSubtitle:
       "Acesso VIP ao mundo do luxo, experiências exclusivas e destinos sofisticados",
@@ -41,288 +44,184 @@ const siteContent = {
       "Receba nosso guia exclusivo de estilo de vida premium e comece a transformar suas experiências hoje mesmo.",
     buttonText: "Receber Guia",
   },
-};
+} as const;
 
-const content = siteContent[siteConfig.id as keyof typeof siteContent];
+const content =
+  siteContent[siteConfig.id as keyof typeof siteContent] ?? siteContent.finops;
+
+const pageTitle = isPrive ? siteContent.prive.title : content.title;
+const pageDescription = isPrive ? siteContent.prive.description : content.description;
 ---
 
-<BaseLayout title={content.title} description={content.description}>
-  <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <!-- Hero Section -->
-      <section class="text-center mb-8 md:mb-12">
-        <h1
-          class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
-        >
-          {content.heroTitle}
-        </h1>
-        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6">
-          {content.heroSubtitle}
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/blog" class="btn-primary">Ver Artigos</a>
-          <a href="/calculadora" class="btn-outline">
-            {
-              siteConfig.id === "prive"
-                ? "Calcular Experiência"
-                : "Calcular Economia"
-            }
-          </a>
-        </div>
-      </section>
+<BaseLayout title={pageTitle} description={pageDescription}>
+  {
+    isPrive ? (
+      <PriveLanding />
+    ) : (
+      <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <section class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">
+              {content.heroTitle}
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6">
+              {content.heroSubtitle}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="/blog" class="btn-primary">
+                Ver Artigos
+              </a>
+              <a href="/calculadora" class="btn-outline">
+                Calcular Economia
+              </a>
+            </div>
+          </section>
 
-      <!-- Featured Post -->
-      <section class="mb-12 md:mb-16">
-        <div class="card-featured">
-          <div class="flex items-center gap-3 mb-4">
-            {
-              siteConfig.id === "prive" ? (
-                <>
-                  <span class="badge-primary">Luxo</span>
-                  <span class="badge-secondary">Viagens</span>
-                </>
-              ) : (
-                <>
-                  <span class="badge-primary">AWS</span>
-                  <span class="badge-secondary">EC2</span>
-                </>
-              )
-            }
-          </div>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-            {content.featuredTitle}
+          <section class="mb-12 md:mb-16">
+            <div class="card-featured">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="badge-primary">AWS</span>
+                <span class="badge-secondary">EC2</span>
+              </div>
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
+                {content.featuredTitle}
+              </h2>
+              <p class="text-gray-300 mb-6">{content.featuredDesc}</p>
+              <div class="flex gap-2 flex-wrap mb-6">
+                <span class="badge-outline">Lambda</span>
+                <span class="badge-outline">Cost Optimization</span>
+                <span class="badge-outline">Serverless</span>
+              </div>
+              <a href="/blog/como-economizar-lambda" class="btn-primary">
+                Ler Artigo Completo
+              </a>
+            </div>
+          </section>
+
+          <section class="mb-12 md:mb-16 bg-gray-800/50 rounded-2xl p-8 md:p-12">
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12">
+              Como Funciona
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-brand-primary">1</span>
+                </div>
+                <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+                  Análise Técnica
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Identificamos gargalos de custos com scripts de auditoria
+                  automatizados
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-brand-secondary">2</span>
+                </div>
+                <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+                  Otimização
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Implementamos estratégias de right-sizing, arm64 e serverless
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="text-2xl font-bold text-brand-primary">3</span>
+                </div>
+                <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
+                  Monitoramento
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Acompanhamos os resultados com dashboards em tempo real
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section id="calculator" class="mb-12 md:mb-16">
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12">
+            {content.calculatorTitle}
           </h2>
-          <p class="text-gray-300 mb-6">
-            {content.featuredDesc}
-          </p>
-          <div class="flex gap-2 flex-wrap mb-6">
-            {
-              siteConfig.id === "prive" ? (
-                <>
-                  <span class="badge-outline">Destinos</span>
-                  <span class="badge-outline">Experiências</span>
-                  <span class="badge-outline">Luxo</span>
-                </>
-              ) : (
-                <>
-                  <span class="badge-outline">Lambda</span>
-                  <span class="badge-outline">Cost Optimization</span>
-                  <span class="badge-outline">Serverless</span>
-                </>
-              )
-            }
-          </div>
-          <a
-            href={siteConfig.id === "prive"
-              ? "/blog/destinos-luxo"
-              : "/blog/como-economizar-lambda"}
-            class="btn-primary"
-          >
-            {
-              siteConfig.id === "prive"
-                ? "Ver Guia Completo"
-                : "Ler Artigo Completo"
-            }
-          </a>
-        </div>
-      </section>
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card-featured">
+              <div class="text-center mb-8">
+                <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
+                  Descubra Seu Potencial de Economia
+                </h3>
+                <p class="text-gray-300 mb-6">{content.calculatorDesc}</p>
+              </div>
 
-      <!-- Features Section -->
-      <section class="mb-12 md:mb-16 bg-gray-800/50 rounded-2xl p-8 md:p-12">
-        <h2
-          class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
-        >
-          {siteConfig.id === "prive" ? "Como Funciona" : "Como Funciona"}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-primary">1</span>
-            </div>
-            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              {siteConfig.id === "prive" ? "Descoberta" : "Análise Técnica"}
-            </h3>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Identificamos experiências exclusivas baseadas no seu estilo de vida"
-                  : "Identificamos gargalos de custos com scripts de auditoria automatizados"
-              }
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-secondary">2</span>
-            </div>
-            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              {siteConfig.id === "prive" ? "Curadoria" : "Otimização"}
-            </h3>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Selecionamos os melhores destinos e experiências premium do mundo"
-                  : "Implementamos estratégias de right-sizing, arm64 e serverless"
-              }
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-primary">3</span>
-            </div>
-            <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-              {siteConfig.id === "prive" ? "Acesso VIP" : "Monitoramento"}
-            </h3>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Acompanhamos suas experiências com suporte exclusivo 24/7"
-                  : "Acompanhamos os resultados com dashboards em tempo real"
-              }
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-brand-primary">📊</span>
+                  </div>
+                  <h4 class="text-lg font-bold tracking-tight mb-2">Análise Real</h4>
+                  <p class="text-gray-400 text-sm">
+                    Cálculos baseados nos preços oficiais da AWS
+                  </p>
+                </div>
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-brand-secondary">💰</span>
+                  </div>
+                  <h4 class="text-lg font-bold tracking-tight mb-2">
+                    Economia Imediata
+                  </h4>
+                  <p class="text-gray-400 text-sm">
+                    Veja quanto pode economizar em segundos
+                  </p>
+                </div>
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-2xl font-bold text-brand-primary">📈</span>
+                  </div>
+                  <h4 class="text-lg font-bold tracking-tight mb-2">ROI Comprovado</h4>
+                  <p class="text-gray-400 text-sm">
+                    Até 40% de redução de custos garantida
+                  </p>
+                </div>
+              </div>
 
-    <!-- Calculator Section -->
-    <section id="calculator" class="mb-12 md:mb-16">
-      <h2
-        class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12"
-      >
-        {content.calculatorTitle}
-      </h2>
-      <div class="card-featured">
-        <div class="text-center mb-8">
-          <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
-            {
-              siteConfig.id === "prive"
-                ? "Descubra o Potencial das Suas Experiências"
-                : "Descubra Seu Potencial de Economia"
-            }
-          </h3>
-          <p class="text-gray-300 mb-6">
-            {content.calculatorDesc}
-          </p>
-        </div>
+              <div class="text-center">
+                <a href="/calculadora" class="btn-primary">
+                  🚀 Usar Calculadora Agora
+                </a>
+                <p class="text-gray-400 text-sm mt-3">
+                  Análise gratuita e sem compromisso
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-primary">
-                {siteConfig.id === "prive" ? "✨" : "📊"}
-              </span>
+        <section class="mb-12 md:mb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-2xl p-6 md:p-10">
+            <div class="text-center">
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">
+                {content.ctaTitle}
+              </h2>
+              <p class="text-gray-300 mb-8 max-w-2xl mx-auto">{content.ctaDesc}</p>
+              <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                <input
+                  type="email"
+                  placeholder="seu@email.com"
+                  class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-primary focus:border-brand-primary outline-none transition-colors"
+                />
+                <button
+                  type="submit"
+                  class="bg-brand-secondary hover:bg-brand-secondary/80 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
+                >
+                  {content.buttonText}
+                </button>
+              </form>
             </div>
-            <h4 class="text-lg font-bold tracking-tight mb-2">
-              {
-                siteConfig.id === "prive"
-                  ? "Análise Personalizada"
-                  : "Análise Real"
-              }
-            </h4>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Recomendações baseadas no seu perfil de luxo"
-                  : "Cálculos baseados nos preços oficiais da AWS"
-              }
-            </p>
           </div>
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-secondary">
-                {siteConfig.id === "prive" ? "💎" : "💰"}
-              </span>
-            </div>
-            <h4 class="text-lg font-bold tracking-tight mb-2">
-              {
-                siteConfig.id === "prive"
-                  ? "Experiências Premium"
-                  : "Economia Imediata"
-              }
-            </h4>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Acesso a eventos e destinos exclusivos"
-                  : "Veja quanto pode economizar em segundos"
-              }
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4"
-            >
-              <span class="text-2xl font-bold text-brand-primary">
-                {siteConfig.id === "prive" ? "🌟" : "📈"}
-              </span>
-            </div>
-            <h4 class="text-lg font-bold tracking-tight mb-2">
-              {siteConfig.id === "prive" ? "Status VIP" : "ROI Comprovado"}
-            </h4>
-            <p class="text-gray-400 text-sm">
-              {
-                siteConfig.id === "prive"
-                  ? "Transforme seu estilo de vida hoje"
-                  : "Até 40% de redução de custos garantida"
-              }
-            </p>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <a href="/calculadora" class="btn-primary">
-            🚀 {
-              siteConfig.id === "prive"
-                ? "Explorar Agora"
-                : "Usar Calculadora Agora"
-            }
-          </a>
-          <p class="text-gray-400 text-sm mt-3">
-            {
-              siteConfig.id === "prive"
-                ? "Acesso exclusivo e sem compromisso"
-                : "Análise gratuita e sem compromisso"
-            }
-          </p>
-        </div>
+        </section>
       </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section
-      class="mb-12 md:mb-16 bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-2xl p-6 md:p-10"
-    >
-      <div class="text-center">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">
-          {content.ctaTitle}
-        </h2>
-        <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
-          {content.ctaDesc}
-        </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-          <input
-            type="email"
-            placeholder="seu@email.com"
-            class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-primary focus:border-brand-primary outline-none transition-colors"
-          />
-          <button
-            type="submit"
-            class="bg-brand-secondary hover:bg-brand-secondary/80 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
-          >
-            {content.buttonText}
-          </button>
-        </form>
-      </div>
-    </section>
-  </div></BaseLayout
->
+    )
+  }
+</BaseLayout>

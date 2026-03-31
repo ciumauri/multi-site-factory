@@ -1,5 +1,7 @@
 ---
 const { siteConfig } = Astro.locals;
+const privePillarsHref = "/#pilares";
+const priveAccessHref = "/#acesso";
 // Footer component dinâmico para qualquer site
 ---
 
@@ -84,7 +86,7 @@ const { siteConfig } = Astro.locals;
           siteConfig.id === 'techcorp' ? 'text-purple-400' :
           'text-white'
         }`}>
-          {siteConfig.id === 'prive' ? 'Experiências' : 
+          {siteConfig.id === 'prive' ? 'Navegação' : 
            siteConfig.id === 'techcorp' ? 'Soluções' :
            'Links Úteis'}
         </h3>
@@ -94,21 +96,21 @@ const { siteConfig } = Astro.locals;
             siteConfig.id === 'techcorp' ? 'text-purple-100 hover:text-purple-400' :
             'text-gray-400 hover:text-cyan-500'
           }`}>Blog</a></li>
-          <li><a href="/comparar" class={`transition-colors ${
+          <li><a href={siteConfig.id === "prive" ? privePillarsHref : "/comparar"} class={`transition-colors ${
             siteConfig.id === 'prive' ? 'text-amber-100 hover:text-amber-400' : 
             siteConfig.id === 'techcorp' ? 'text-purple-100 hover:text-purple-400' :
             'text-gray-400 hover:text-cyan-500'
-          }`}>{siteConfig.id === 'prive' ? 'Destinos' : siteConfig.id === 'techcorp' ? 'Serviços' : 'Comparar Instâncias'}</a></li>
-          <li><a href="/calculadora" class={`transition-colors ${
+          }`}>{siteConfig.id === 'prive' ? 'Os pilares' : siteConfig.id === 'techcorp' ? 'Serviços' : 'Comparar Instâncias'}</a></li>
+          <li><a href={siteConfig.id === "prive" ? priveAccessHref : "/calculadora"} class={`transition-colors ${
             siteConfig.id === 'prive' ? 'text-amber-100 hover:text-amber-400' : 
             siteConfig.id === 'techcorp' ? 'text-purple-100 hover:text-purple-400' :
             'text-gray-400 hover:text-cyan-500'
-          }`}>{siteConfig.id === 'prive' ? 'Calculadora Luxo' : siteConfig.id === 'techcorp' ? 'Calculadora Tech' : 'Calculadora ROI'}</a></li>
-          <li><a href="#" class={`transition-colors ${
+          }`}>{siteConfig.id === 'prive' ? 'Lista de seleção' : siteConfig.id === 'techcorp' ? 'Calculadora Tech' : 'Calculadora ROI'}</a></li>
+          <li><a href={siteConfig.id === "prive" ? "/blog/destinos-luxo" : "#"} class={`transition-colors ${
             siteConfig.id === 'prive' ? 'text-amber-100 hover:text-amber-400' : 
             siteConfig.id === 'techcorp' ? 'text-purple-100 hover:text-purple-400' :
             'text-gray-400 hover:text-cyan-500'
-          }`}>{siteConfig.id === 'prive' ? 'Guia VIP' : siteConfig.id === 'techcorp' ? 'Tech Kit' : 'AWS Cost Audit'}</a></li>
+          }`}>{siteConfig.id === 'prive' ? 'Guia Destinos Privê' : siteConfig.id === 'techcorp' ? 'Tech Kit' : 'AWS Cost Audit'}</a></li>
         </ul>
       </div>
 

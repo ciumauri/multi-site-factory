@@ -102,6 +102,18 @@ O login em `https://finopspro.com.br/admin` (ou qualquer domínio do deploy) abr
 
 **Permissão:** o usuário GitHub precisa ter **write** no repositório `ciumauri/multi-site-factory`.
 
+**Branch:** `CMS_GITHUB_BRANCH` na Vercel deve ser a branch real do repo (`dev` ou `main`). Se o login concluir mas o painel ficar vazio ou voltar ao login, confira se a branch em `public/admin/config.yml` existe no GitHub.
+
+#### Login trava em “Entrar com o GitHub”
+
+Se o GitHub autorizou mas a tela do CMS não muda:
+
+1. Permita **pop-ups** para `finopspro.com.br`
+2. Use Chrome ou Edge (Firefox às vezes bloqueia `window.opener`)
+3. Feche o popup “Login concluído” manualmente e recarregue `/admin`
+4. Confira se `CMS_GITHUB_BRANCH` na Vercel = branch do repositório
+5. Após deploy com a correção de OAuth, limpe cache do site e tente de novo
+
 ### 3. Desenvolvimento local (sem OAuth)
 
 Terminal 1 — proxy do CMS:

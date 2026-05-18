@@ -1,7 +1,11 @@
 import type { APIRoute } from "astro";
-import { getCmsOAuthBaseUrl, getGitHubOAuthClientId } from "../../lib/cms-oauth";
+import {
+  buildAdminOriginCookie,
+  getCmsOAuthBaseUrl,
+  getGitHubOAuthClientId,
+} from "../../lib/cms-oauth";
 
-export const GET: APIRoute = async ({ request, redirect }) => {
+export const GET: APIRoute = async ({ request }) => {
   const clientId = getGitHubOAuthClientId();
   if (!clientId) {
     return new Response(
@@ -10,7 +14,6 @@ export const GET: APIRoute = async ({ request, redirect }) => {
     );
   }
 
-  const requestUrl = new URL(request.url);
   const oauthBase = getCmsOAuthBaseUrl();
   const redirectUri = `${oauthBase}/api/cms-callback`;
 
@@ -31,8 +34,13 @@ export const GET: APIRoute = async ({ request, redirect }) => {
     state: adminOrigin,
   });
 
-  return redirect(
-    `https://github.com/login/oauth/authorize?${params.toString()}`,
-    302,
-  );
+  const githubAuthorize = `https://github.com/login/oauth/authorize?${params.toString()}`;
+
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: githubAuthorize,
+      "Set-Cookie": buildAdminOriginCookie(adminOrigin),
+    },
+  });
 };

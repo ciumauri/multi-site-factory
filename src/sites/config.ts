@@ -29,6 +29,10 @@ export interface SiteConfig {
   navigation: {
     [key: string]: string;
   };
+  /** SEO técnico — meta de verificação só se o Search Console usar método "Tag HTML" (DNS TXT não precisa) */
+  seo?: {
+    googleSiteVerification?: string;
+  };
 }
 
 export const SITES_CONFIG: Record<string, SiteConfig> = {

@@ -11,5 +11,6 @@ export default defineConfig({
   },
   output: 'server',
   adapter: vercel(),
-  site: 'https://your-domain.com'
+  // URLs canônicas e sitemap são por domínio em src/lib/seo.ts (multi-site)
+  site: 'https://universoprive.com.br',
 });

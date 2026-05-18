@@ -1,10 +1,34 @@
 ---
 import DynamicHeader from "../components/DynamicHeader.astro";
 import DynamicFooter from "../components/DynamicFooter.astro";
+import {
+  absoluteUrl,
+  getGoogleSiteVerification,
+  getSiteOrigin,
+  resolveOgImageUrl,
+} from "../lib/seo";
 import "../styles/global.css";
 import "../styles/components.css";
-const { title, description, image = "/og-image.png" } = Astro.props;
+const { title, description, image = "/favicon.svg" } = Astro.props;
 const { siteConfig } = Astro.locals;
+
+const siteOrigin = getSiteOrigin(siteConfig);
+const canonicalUrl = absoluteUrl(siteOrigin, Astro.url.pathname);
+const ogImageUrl = resolveOgImageUrl(siteOrigin, image);
+const googleSiteVerification = getGoogleSiteVerification(siteConfig);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteOrigin,
+  description,
+  publisher: {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteOrigin,
+  },
+};
 
 const themeCssVars = [
   `--brand-primary: ${siteConfig.theme.primary}`,
@@ -24,6 +48,15 @@ const themeCssVars = [
 
     <title>{title} | {siteConfig.name}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      googleSiteVerification && (
+        <meta
+          name="google-site-verification"
+          content={googleSiteVerification}
+        />
+      )
+    }
 
     <!-- Dynamic Theme CSS -->
     <style
@@ -82,37 +115,19 @@ const themeCssVars = [
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content="pt_BR" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- JSON-LD Structured Data -->
-    <script is:inline type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "{title}",
-        "description": "{description}",
-        "image": "{image}",
-        "author": {
-          "@type": "Person",
-          "name": "{siteConfig.name}"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "{siteConfig.name}",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "/logo.png"
-          }
-        }
-      }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <style
       is:global

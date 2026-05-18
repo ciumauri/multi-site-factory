@@ -1,0 +1,36 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-8 text-sm text-gray-400">
+  <ol class="flex flex-wrap items-center gap-2">
+    {
+      items.map((item, index) => (
+        <li class="flex items-center gap-2">
+          {index > 0 && <span aria-hidden="true" class="text-gray-600">/</span>}
+          {item.href && index < items.length - 1 ? (
+            <a
+              href={item.href}
+              class="text-brand-primary hover:underline transition-colors"
+            >
+              {item.label}
+            </a>
+          ) : (
+            <span class={index === items.length - 1 ? "text-gray-300" : ""}>
+              {item.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

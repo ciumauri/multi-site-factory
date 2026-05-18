@@ -1,6 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { getSiteByDomain } from "./sites/config";
 import type { SiteConfig } from "./sites/config";
+import { isRouteAllowedForSite } from "./lib/seo";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   // Para Vercel, usar x-forwarded-host primeiro
@@ -23,17 +24,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
       ? getSiteByDomain(devSite)
       : getSiteByDomain(hostname);
 
-  console.log("HOST DETECTADO:", hostname);
-  console.log("SITE CONFIG:", siteConfig?.name || "NÃO ENCONTRADO");
+  const resolvedSite =
+    siteConfig ?? getSiteByDomain("finopspro.com.br");
 
-  if (!siteConfig) {
-    console.log("SITE NÃO ENCONTRADO - Usando fallback");
-    const fallbackSite = getSiteByDomain("finopspro.com.br");
-    if (fallbackSite) {
-      context.locals.siteConfig = fallbackSite;
+  if (resolvedSite) {
+    context.locals.siteConfig = resolvedSite;
+
+    if (!isRouteAllowedForSite(resolvedSite, url.pathname)) {
+      return context.redirect("/404");
     }
-  } else {
-    context.locals.siteConfig = siteConfig;
   }
 
   return next();

@@ -8,8 +8,13 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    /** Caminho em /public, ex: /og/posts/meu-artigo.png */
+    image: z.string().optional(),
     cloudProvider: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    /** true = meta robots noindex (rascunhos) */
+    noindex: z.boolean().default(false),
   }),
 });
 

@@ -29,9 +29,12 @@ export interface SiteConfig {
   navigation: {
     [key: string]: string;
   };
-  /** SEO técnico — meta de verificação só se o Search Console usar método "Tag HTML" (DNS TXT não precisa) */
+  /** SEO técnico — ver docs/SEO.md */
   seo?: {
+    /** Tag HTML do Search Console (opcional; DNS TXT não precisa) */
     googleSiteVerification?: string;
+    /** Imagem OG padrão (1200×630 em /public), ex: /og/universoprive.png */
+    defaultOgImage?: string;
   };
 }
 
@@ -67,6 +70,9 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       compare: "Comparar",
       calculator: "Calcular ROI",
     },
+    seo: {
+      defaultOgImage: "/og/finops.png",
+    },
   },
   "universoprive.com.br": {
     id: "prive",
@@ -98,6 +104,9 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       blog: "Blog",
       compare: "Os pilares",
       calculator: "Solicitar acesso",
+    },
+    seo: {
+      defaultOgImage: "/og/universoprive.png",
     },
   },
   // Adicionar novos sites aqui...
@@ -131,6 +140,9 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       blog: "Blog",
       compare: "Soluções",
       calculator: "Calculadora",
+    },
+    seo: {
+      defaultOgImage: "/og/techcorp.png",
     },
   },
 };

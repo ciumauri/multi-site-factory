@@ -1,0 +1,248 @@
+# Gerado por: npm run generate-cms — não edite manualmente
+# Fonte: src/sites/config.ts
+
+backend:
+  name: github
+  repo: ciumauri/multi-site-factory
+  branch: dev
+  squash_merges: true
+  # OAuth no próprio deploy (Vercel) — NÃO usar api.netlify.com
+  base_url: https://finopspro.com.br
+  auth_endpoint: api/cms-auth
+
+# Desenvolvimento local: npx decap-server + local_backend: true (ver docs/CONTEUDO.md)
+# local_backend: true
+
+publish_mode: simple
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://finopspro.com.br
+display_url: https://finopspro.com.br
+logo_url: /favicon.svg
+
+locale: "pt"
+
+collections:
+  - name: "blog-finops"
+    label: "FinOps Pro"
+    label_singular: "Post — FinOps Pro"
+    description: "Blog em finopspro.com.br"
+    folder: "src/content/blog/finops"
+    path: "{slug}"
+    create: true
+    slug: "{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: ["pubDate", "title", "updatedDate"]
+    view_filters:
+      - label: Rascunhos
+        field: noindex
+        pattern: true
+      - label: Publicados
+        field: noindex
+        pattern: false
+    fields:
+      - label: "Título"
+        name: title
+        widget: "string"
+      - label: "Descrição (SEO)"
+        name: description
+        widget: "text"
+        hint: "150–160 caracteres; aparece no Google e redes sociais"
+      - label: "Data de publicação"
+        name: pubDate
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        default: ""
+      - label: "Última atualização"
+        name: updatedDate
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Imagem de capa / OG"
+        name: image
+        widget: "image"
+        required: false
+        media_folder: "public/images/finops/posts"
+        public_folder: "/images/finops/posts"
+      - label: "Tags"
+        name: tags
+        widget: "list"
+        default: ["AWS"]
+        field:
+          label: "Tag"
+          name: tag
+          widget: "select"
+          options:
+          - "AWS"
+          - "EC2"
+          - "Cost Optimization"
+          - "Lambda"
+          - "AWS Prices"
+          - "FinOps"
+      - label: "Provedor / categoria (FinOps)"
+        name: cloudProvider
+        widget: "string"
+        required: false
+        hint: "Ex.: AWS, Multi-Cloud — deixe vazio no Privê"
+      - label: "Rascunho (não indexar)"
+        name: noindex
+        widget: "boolean"
+        default: false
+        hint: "Ativo = fora do sitemap até publicar"
+      - label: "Conteúdo"
+        name: body
+        widget: "markdown"
+  - name: "blog-prive"
+    label: "Universo Privê"
+    label_singular: "Post — Universo Privê"
+    description: "Blog em universoprive.com.br"
+    folder: "src/content/blog/prive"
+    path: "{slug}"
+    create: true
+    slug: "{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: ["pubDate", "title", "updatedDate"]
+    view_filters:
+      - label: Rascunhos
+        field: noindex
+        pattern: true
+      - label: Publicados
+        field: noindex
+        pattern: false
+    fields:
+      - label: "Título"
+        name: title
+        widget: "string"
+      - label: "Descrição (SEO)"
+        name: description
+        widget: "text"
+        hint: "150–160 caracteres; aparece no Google e redes sociais"
+      - label: "Data de publicação"
+        name: pubDate
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        default: ""
+      - label: "Última atualização"
+        name: updatedDate
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Imagem de capa / OG"
+        name: image
+        widget: "image"
+        required: false
+        media_folder: "public/images/prive/posts"
+        public_folder: "/images/prive/posts"
+      - label: "Tags"
+        name: tags
+        widget: "list"
+        default: ["Luxo"]
+        field:
+          label: "Tag"
+          name: tag
+          widget: "select"
+          options:
+          - "Luxo"
+          - "Destinos"
+          - "Viagens"
+          - "Experiências"
+          - "Lifestyle"
+      - label: "Provedor / categoria (FinOps)"
+        name: cloudProvider
+        widget: "string"
+        required: false
+        hint: "Ex.: AWS, Multi-Cloud — deixe vazio no Privê"
+      - label: "Rascunho (não indexar)"
+        name: noindex
+        widget: "boolean"
+        default: false
+        hint: "Ativo = fora do sitemap até publicar"
+      - label: "Conteúdo"
+        name: body
+        widget: "markdown"
+  - name: "blog-techcorp"
+    label: "TechCorp Solutions"
+    label_singular: "Post — TechCorp Solutions"
+    description: "Blog em techcorp.com.br"
+    folder: "src/content/blog/techcorp"
+    path: "{slug}"
+    create: true
+    slug: "{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    summary: "{{title}} — {{pubDate}}"
+    sortable_fields: ["pubDate", "title", "updatedDate"]
+    view_filters:
+      - label: Rascunhos
+        field: noindex
+        pattern: true
+      - label: Publicados
+        field: noindex
+        pattern: false
+    fields:
+      - label: "Título"
+        name: title
+        widget: "string"
+      - label: "Descrição (SEO)"
+        name: description
+        widget: "text"
+        hint: "150–160 caracteres; aparece no Google e redes sociais"
+      - label: "Data de publicação"
+        name: pubDate
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        default: ""
+      - label: "Última atualização"
+        name: updatedDate
+        widget: "datetime"
+        required: false
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Imagem de capa / OG"
+        name: image
+        widget: "image"
+        required: false
+        media_folder: "public/images/techcorp/posts"
+        public_folder: "/images/techcorp/posts"
+      - label: "Tags"
+        name: tags
+        widget: "list"
+        default: ["Tecnologia"]
+        field:
+          label: "Tag"
+          name: tag
+          widget: "select"
+          options:
+          - "Tecnologia"
+          - "Cloud"
+          - "DevOps"
+          - "Segurança"
+      - label: "Provedor / categoria (FinOps)"
+        name: cloudProvider
+        widget: "string"
+        required: false
+        hint: "Ex.: AWS, Multi-Cloud — deixe vazio no Privê"
+      - label: "Rascunho (não indexar)"
+        name: noindex
+        widget: "boolean"
+        default: false
+        hint: "Ativo = fora do sitemap até publicar"
+      - label: "Conteúdo"
+        name: body
+        widget: "markdown"

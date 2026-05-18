@@ -36,7 +36,6 @@ const STATIC_ROUTES: Record<
   techcorp: [
     { path: "/", priority: 1.0, changefreq: "weekly" },
     { path: "/blog", priority: 0.9, changefreq: "weekly" },
-    { path: "/calculadora", priority: 0.7, changefreq: "monthly" },
     { path: "/privacidade", priority: 0.3, changefreq: "yearly" },
     { path: "/termos", priority: 0.3, changefreq: "yearly" },
   ],
@@ -46,6 +45,16 @@ const GOOGLE_VERIFICATION_ENV: Record<string, string> = {
   finops: "PUBLIC_GOOGLE_SITE_VERIFICATION_FINOPS",
   techcorp: "PUBLIC_GOOGLE_SITE_VERIFICATION_TECHCORP",
 };
+
+/** Rotas exclusivas do FinOps Pro — outros sites retornam 404 */
+const FINOPS_ONLY_PREFIXES = ["/calculadora", "/comparar"];
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export type JsonLd = Record<string, unknown>;
 
 export function getSiteOrigin(site: SiteConfig): string {
   return `https://${site.domain}`;
@@ -61,6 +70,104 @@ export function resolveOgImageUrl(origin: string, image: string): string {
     return image;
   }
   return absoluteUrl(origin, image);
+}
+
+export function isFinopsOnlyRoute(pathname: string): boolean {
+  return FINOPS_ONLY_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+export function isRouteAllowedForSite(
+  site: SiteConfig,
+  pathname: string,
+): boolean {
+  if (site.id === "finops") return true;
+  return !isFinopsOnlyRoute(pathname);
+}
+
+export function getDefaultOgImage(site: SiteConfig): string {
+  return site.seo?.defaultOgImage ?? "/favicon.svg";
+}
+
+export function buildWebsiteJsonLd(
+  site: SiteConfig,
+  description: string,
+): JsonLd {
+  const origin = getSiteOrigin(site);
+  return {
+    "@type": "WebSite",
+    name: site.name,
+    url: origin,
+    description,
+    inLanguage: "pt-BR",
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: origin,
+    },
+  };
+}
+
+export function buildArticleJsonLd(
+  site: SiteConfig,
+  article: {
+    title: string;
+    description: string;
+    path: string;
+    pubDate: Date;
+    updatedDate?: Date;
+    image?: string;
+  },
+): JsonLd {
+  const origin = getSiteOrigin(site);
+  const pageUrl = absoluteUrl(origin, article.path);
+  const imagePath = article.image ?? getDefaultOgImage(site);
+
+  return {
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.description,
+    url: pageUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    datePublished: article.pubDate.toISOString(),
+    dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
+    image: resolveOgImageUrl(origin, imagePath),
+    author: {
+      "@type": "Organization",
+      name: site.name,
+      url: origin,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: site.name,
+      url: origin,
+    },
+    inLanguage: "pt-BR",
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  site: SiteConfig,
+  items: BreadcrumbItem[],
+): JsonLd {
+  const origin = getSiteOrigin(site);
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(origin, item.path),
+    })),
+  };
+}
+
+export function buildJsonLdGraph(...nodes: JsonLd[]): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": nodes,
+  });
 }
 
 export function getGoogleSiteVerification(
@@ -95,8 +202,9 @@ export async function collectSitemapUrls(
   }
 
   const posts = await getCollection("blog");
-  const sitePosts = posts.filter((post) =>
-    post.id.includes(`blog/${site.contentFolder}/`),
+  const sitePosts = posts.filter(
+    (post) =>
+      post.id.includes(`blog/${site.contentFolder}/`) && !post.data.noindex,
   );
 
   for (const post of sitePosts) {
@@ -172,7 +280,48 @@ export function buildRobotsTxt(origin: string): string {
     "User-agent: *",
     "Allow: /",
     "Disallow: /api/",
+    "Disallow: /admin/",
     "",
     `Sitemap: ${absoluteUrl(origin, "/sitemap.xml")}`,
   ].join("\n");
+}
+
+export function buildRssXml(
+  site: SiteConfig,
+  items: {
+    title: string;
+    description: string;
+    slug: string;
+    pubDate: Date;
+  }[],
+): string {
+  const origin = getSiteOrigin(site);
+  const channelLink = absoluteUrl(origin, "/blog");
+  const lastBuild = items[0]?.pubDate ?? new Date();
+
+  const entries = items
+    .map((item) => {
+      const link = absoluteUrl(origin, `/blog/${item.slug}`);
+      return `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <description>${escapeXml(item.description)}</description>
+      <pubDate>${item.pubDate.toUTCString()}</pubDate>
+    </item>`;
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(`${site.name} — Blog`)}</title>
+    <link>${escapeXml(channelLink)}</link>
+    <description>${escapeXml(`Artigos de ${site.name}`)}</description>
+    <language>pt-BR</language>
+    <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>
+    <atom:link href="${escapeXml(absoluteUrl(origin, "/rss.xml"))}" rel="self" type="application/rss+xml"/>
+${entries}
+  </channel>
+</rss>`;
 }

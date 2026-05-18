@@ -1,20 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeoBreadcrumbs from "../../components/SeoBreadcrumbs.astro";
 import { getSitePosts } from "../../lib/content";
 import "../../styles/global.css";
 
 const { siteConfig } = Astro.locals;
 const posts = await getSitePosts(siteConfig.contentFolder);
 
-// Debug para ver os posts
-console.log("Posts encontrados:", posts.length);
-console.log("Primeiro post tags:", posts[0]?.data?.tags);
-console.log(
-  "Todos os tags:",
-  posts.map((p) => p.data?.tags),
-);
-
-// Ordenar por data
 const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
@@ -26,10 +18,18 @@ const sortedPosts = posts.sort(
 const filteredPosts = posts;
 ---
 
-<BaseLayout title={`Blog | ${siteConfig.name}`}>
+<BaseLayout
+  title={`Blog | ${siteConfig.name}`}
+  description={`Artigos e guias de ${siteConfig.name}.`}
+>
   <div class="section">
     <div class="container">
-      <!-- Header -->
+      <SeoBreadcrumbs
+        items={[
+          { label: "Início", href: "/" },
+          { label: "Blog" },
+        ]}
+      />
       <header class="text-center mb-16">
         <h1 class="heading-1">Blog {siteConfig.name}</h1>
         <p class="text-body max-w-3xl mx-auto">

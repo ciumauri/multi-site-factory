@@ -1,66 +1,84 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeoBreadcrumbs from "../../components/SeoBreadcrumbs.astro";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+} from "../../lib/seo";
 import "../../styles/global.css";
 
-// Em modo server, precisamos buscar o entry dinamicamente
 const { slug } = Astro.params;
 const { siteConfig } = Astro.locals;
 
-// Verificação crítica para siteConfig
 if (!siteConfig) {
-  console.error("ERRO CRÍTICO: siteConfig não está disponível nos locals");
   return Astro.redirect("/500");
 }
 
-// Buscar todos os posts e encontrar o correto pelo slug
 const allEntries = await getCollection("blog");
-console.log("PROCURANDO SLUG:", slug, "SITE:", siteConfig.id);
-console.log(
-  "ENTRIES DISPONÍVEIS:",
-  allEntries.map((e) => ({ id: e.id, slug: e.id.split("/").pop() })),
-);
 
-const entry = allEntries.find((entry) => {
-  const entrySlug = entry.id.split("/").pop();
-  return entrySlug === slug;
-});
+const entry = allEntries.find((item) => item.id.split("/").pop() === slug);
 
-// Verificação crítica para entry
 if (!entry) {
-  console.error("ERRO: entry não encontrado para slug:", slug);
   return Astro.redirect("/404");
 }
 
-// Verificação de segurança: Se o post não pertence à pasta do site atual, 404
 if (!entry.id.includes(siteConfig.contentFolder)) {
-  console.error(
-    "ERRO: Post não pertence ao site. Entry ID:",
-    entry.id,
-    "Content Folder:",
-    siteConfig.contentFolder,
-  );
   return Astro.redirect("/404");
 }
 
-// Find related articles (same tags, excluding current article)
+const postSlug = entry.id.split("/").pop()!;
+const postPath = `/blog/${postSlug}`;
+
 const relatedArticles = allEntries
   .filter(
     (article) =>
       article.id !== entry.id &&
       article.id.includes(siteConfig.contentFolder) &&
+      !article.data.noindex &&
       article.data.tags?.some((tag) => entry.data.tags?.includes(tag)),
   )
-  .sort(() => Math.random() - 0.5) // Randomize order
-  .slice(0, 3); // Limit to 3 related articles
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 3);
 
 const { Content } = await render(entry);
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteConfig, [
+  { name: "Início", path: "/" },
+  { name: "Blog", path: "/blog" },
+  { name: entry.data.title, path: postPath },
+]);
+
+const articleJsonLd = buildArticleJsonLd(siteConfig, {
+  title: entry.data.title,
+  description: entry.data.description,
+  path: postPath,
+  pubDate: entry.data.pubDate,
+  updatedDate: entry.data.updatedDate,
+  image: entry.data.image,
+});
 ---
 
-<BaseLayout title={entry.data.title} description={entry.data.description}>
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={entry.data.image}
+  ogType="article"
+  noindex={entry.data.noindex}
+  articlePublishedTime={entry.data.pubDate}
+  articleModifiedTime={entry.data.updatedDate ?? entry.data.pubDate}
+  jsonLdExtra={[articleJsonLd, breadcrumbJsonLd]}
+>
   <div class="section">
     <div class="container">
-      <!-- Article Header -->
+      <SeoBreadcrumbs
+        items={[
+          { label: "Início", href: "/" },
+          { label: "Blog", href: "/blog" },
+          { label: entry.data.title },
+        ]}
+      />
+
       <header class="mb-12">
         <div class="flex items-center gap-3 mb-6">
           <span class="badge-primary">
@@ -71,7 +89,9 @@ const { Content } = await render(entry);
             }
           </span>
           <span class="badge-secondary">
-            {entry.data.pubDate.toLocaleDateString()}
+            <time datetime={entry.data.pubDate.toISOString()}>
+              {entry.data.pubDate.toLocaleDateString("pt-BR")}
+            </time>
           </span>
         </div>
 
@@ -92,7 +112,6 @@ const { Content } = await render(entry);
         </div>
       </header>
 
-      <!-- Conteúdo MDX compilado (markdown, tabelas, componentes React) -->
       <article
         class:list={[
           "article-content",
@@ -114,7 +133,6 @@ const { Content } = await render(entry);
         <Content />
       </article>
 
-      <!-- Related Articles -->
       <section class="mb-16">
         <h2 class="heading-2 text-center mb-12">Artigos Relacionados</h2>
         <div class="grid-3">
@@ -132,7 +150,7 @@ const { Content } = await render(entry);
                         : article.data.cloudProvider || "AWS"}
                     </span>
                     <span class="badge-secondary">
-                      {article.data.pubDate.toLocaleDateString()}
+                      {article.data.pubDate.toLocaleDateString("pt-BR")}
                     </span>
                   </div>
                   <h3 class="heading-4 mb-4">{article.data.title}</h3>

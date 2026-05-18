@@ -63,6 +63,7 @@ Todo o conteúdo aqui será específico para o ${name}, com as cores e configura
   console.log(`📁 Conteúdo: src/content/blog/${siteId}/`);
   console.log(`⚙️  Configuração: src/sites/config.ts`);
   console.log(`🌐 Domínio: ${domain}`);
+  console.log(`\n▶️  Após editar config.ts, rode: npm run generate-cms`);
 }
 
 // CLI para adicionar novos sites

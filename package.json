@@ -6,9 +6,11 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "npm run generate-cms && astro dev",
+    "cms:proxy": "npx decap-server",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "generate-cms": "tsx scripts/generate-cms-config.ts",
+    "build": "npm run generate-cms && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "sync-prices": "tsx src/scripts/fetch-aws-prices.ts",

@@ -122,7 +122,7 @@ No projeto Vercel → **Settings** → **Environment Variables**:
 | `GITHUB_OAUTH_CLIENT_SECRET` | Client Secret |
 | `CMS_OAUTH_BASE_URL` | `https://finopspro.com.br` |
 | `CMS_GITHUB_REPO` | `ciumauri/multi-site-factory` |
-| `CMS_GITHUB_BRANCH` | `main` ou `dev` (igual à branch que você usa no Git) |
+| `CMS_GITHUB_BRANCH` | `main` (branch padrão do repositório) |
 
 Faça **Redeploy** após salvar.
 
@@ -134,7 +134,7 @@ Após `npm run generate-cms`, confira `public/admin/config.yml`:
 backend:
   name: github
   repo: ciumauri/multi-site-factory
-  branch: main   # ou dev — deve existir no GitHub
+  branch: main
   base_url: https://finopspro.com.br
   auth_endpoint: api/cms-auth
 ```
@@ -231,7 +231,7 @@ Template de referência: `docs/templates/blog-post.mdx`
 | Variável | Descrição |
 |----------|-----------|
 | `CMS_GITHUB_REPO` | `owner/repo` (padrão: `ciumauri/multi-site-factory`) |
-| `CMS_GITHUB_BRANCH` | Branch dos commits do CMS (`main` ou `dev`) |
+| `CMS_GITHUB_BRANCH` | Branch dos commits do CMS (padrão: `main`) |
 | `CMS_OAUTH_BASE_URL` | Domínio do OAuth (ex.: `https://finopspro.com.br`) |
 | `GITHUB_OAUTH_CLIENT_ID` | OAuth App GitHub |
 | `GITHUB_OAUTH_CLIENT_SECRET` | Secret (só na Vercel, nunca no Git) |

@@ -28,7 +28,7 @@ const repo =
 const branch =
   process.env.CMS_GITHUB_BRANCH?.trim() ||
   process.env.VERCEL_GIT_COMMIT_REF?.trim() ||
-  "dev";
+  "main";
 
 const oauthBaseUrl = (
   process.env.CMS_OAUTH_BASE_URL?.trim() || "https://finopspro.com.br"

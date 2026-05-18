@@ -4,7 +4,7 @@
 backend:
   name: github
   repo: ciumauri/multi-site-factory
-  branch: dev
+  branch: main
   squash_merges: true
   # Login: use o botão em /admin (?flow=redirect) — não o popup do Decap
   base_url: https://finopspro.com.br

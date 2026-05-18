@@ -4,7 +4,7 @@ Monorepo Astro com vários domínios (FinOps Pro, Universo Privê, etc.) no mesm
 
 ## Documentação
 
-- **[Gestão de conteúdo / CMS único](docs/CONTEUDO.md)** — painel `/admin` para todos os sites
+- **[Gestão de conteúdo / CMS único](docs/CONTEUDO.md)** — `/admin` → Entrar com GitHub (login na mesma aba)
 - **[SEO orgânico e Search Console](docs/SEO.md)** — sitemap, robots, schema, OG, checklist
 
 ## 🚀 Project Structure

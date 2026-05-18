@@ -4,9 +4,9 @@ Painel **único** para todos os sites: **Decap CMS** em `/admin`, alimentado pel
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  /admin  (Decap CMS — um login, todos os sites)        │
+│  /admin  →  Entrar com GitHub (mesma aba, sem popup)   │
 └──────────────────────────┬──────────────────────────────┘
-                           │ commit no GitHub
+                           │ OAuth → commit no GitHub
                            ▼
 ┌─────────────────────────────────────────────────────────┐
 │  src/content/blog/{finops|prive|techcorp}/*.mdx        │
@@ -33,12 +33,53 @@ Scripts automatizados (preços AWS, posts EC2) **continuam** gerando MDX no Git;
 
 ## Acesso ao painel
 
-**Produção:** `https://{qualquer-domínio-do-deploy}/admin`  
-(ex.: `https://universoprive.com.br/admin`)
+**Produção:** `https://finopspro.com.br/admin` (recomendado para o CMS)
 
 O painel é o mesmo em todos os domínios — lista **FinOps Pro**, **Universo Privê**, **TechCorp**, etc.
 
+### Como entrar
+
+1. Abra **`https://finopspro.com.br/admin`** (ou o domínio do deploy + `/admin`)
+2. Na **tela preta inicial**, clique em **Entrar com GitHub**
+3. Autorize no GitHub na mesma aba
+4. Você volta ao `/admin` com o painel Decap (FinOps Pro, Universo Privê, TechCorp…)
+
+**Importante:** ignore o botão “Entrar com GitHub” que o Decap mostra depois (popup interno). O login correto é **só** o da tela preta, antes do Decap carregar.
+
 `/admin` está com `noindex` e bloqueado em `robots.txt`.
+
+---
+
+## Como funciona o login (OAuth redirect)
+
+O popup padrão do Decap perde a conexão com o painel após o redirect do GitHub. Por isso o login usa **redirect na mesma aba**:
+
+```mermaid
+sequenceDiagram
+  participant U as Usuário
+  participant A as /admin
+  participant Auth as /api/cms-auth
+  participant GH as GitHub
+  participant CB as /api/cms-callback
+
+  U->>A: Abre /admin
+  A->>U: Tela "Entrar com GitHub"
+  U->>Auth: ?flow=redirect
+  Auth->>GH: Autorizar app
+  GH->>CB: code OAuth
+  CB->>CB: Token + perfil GitHub
+  CB->>U: Salva decap-cms-user + redirect /admin
+  U->>A: Decap já autenticado
+```
+
+| Etapa | URL / ação |
+|-------|------------|
+| 1 | `/admin` — `public/admin/index.html` só carrega o Decap se já houver sessão |
+| 2 | `/api/cms-auth?flow=redirect` — redireciona ao GitHub |
+| 3 | `/api/cms-callback` — troca `code` por token, grava `localStorage` (`decap-cms-user`) |
+| 4 | `/admin/` — Decap lê a sessão e lista os sites |
+
+Arquivos: `src/pages/api/cms-auth.ts`, `src/pages/api/cms-callback.ts`, `src/lib/cms-oauth.ts`.
 
 ---
 
@@ -58,7 +99,7 @@ Também roda automaticamente em `npm run dev` e `npm run build`.
 
 ### 2. Autenticação GitHub (produção — Vercel)
 
-O erro **"Not Found" em `api.netlify.com/auth`** acontece quando o CMS tenta usar Netlify sem você estar na Netlify. Este projeto usa **OAuth no próprio domínio** (`/api/cms-auth` e `/api/cms-callback`).
+OAuth roda no **seu domínio** (Vercel), não na Netlify.
 
 #### 2.1 Criar OAuth App no GitHub
 
@@ -81,38 +122,33 @@ No projeto Vercel → **Settings** → **Environment Variables**:
 | `GITHUB_OAUTH_CLIENT_SECRET` | Client Secret |
 | `CMS_OAUTH_BASE_URL` | `https://finopspro.com.br` |
 | `CMS_GITHUB_REPO` | `ciumauri/multi-site-factory` |
-| `CMS_GITHUB_BRANCH` | `dev` |
+| `CMS_GITHUB_BRANCH` | `main` ou `dev` (igual à branch que você usa no Git) |
 
 Faça **Redeploy** após salvar.
 
 #### 2.3 Config gerada
 
-Após `npm run generate-cms`, o `public/admin/config.yml` deve conter:
+Após `npm run generate-cms`, confira `public/admin/config.yml`:
 
 ```yaml
 backend:
   name: github
   repo: ciumauri/multi-site-factory
-  branch: dev
+  branch: main   # ou dev — deve existir no GitHub
   base_url: https://finopspro.com.br
   auth_endpoint: api/cms-auth
 ```
 
-O login em `https://finopspro.com.br/admin` (ou qualquer domínio do deploy) abrirá o GitHub em `finopspro.com.br/api/cms-auth`, **não** `api.netlify.com`.
+**Permissão:** conta GitHub com **write** em `ciumauri/multi-site-factory`.
 
-**Permissão:** o usuário GitHub precisa ter **write** no repositório `ciumauri/multi-site-factory`.
+#### Problemas de login
 
-**Branch:** `CMS_GITHUB_BRANCH` na Vercel deve ser a branch real do repo (`dev` ou `main`). Se o login concluir mas o painel ficar vazio ou voltar ao login, confira se a branch em `public/admin/config.yml` existe no GitHub.
-
-#### Login trava em “Entrar com o GitHub”
-
-Se o GitHub autorizou mas a tela do CMS não muda:
-
-1. Permita **pop-ups** para `finopspro.com.br`
-2. Use Chrome ou Edge (Firefox às vezes bloqueia `window.opener`)
-3. Feche o popup “Login concluído” manualmente e recarregue `/admin`
-4. Confira se `CMS_GITHUB_BRANCH` na Vercel = branch do repositório
-5. Após deploy com a correção de OAuth, limpe cache do site e tente de novo
+| Sintoma | O que verificar |
+|---------|------------------|
+| 404 em `api.netlify.com` | Deploy antigo; faça redeploy com a versão atual |
+| GitHub 404 no authorize | `GITHUB_OAUTH_CLIENT_ID` errado (não use o Client Secret no lugar do ID) |
+| Volta à tela de login | `CMS_GITHUB_BRANCH` ≠ branch real; ou sem permissão no repo |
+| Popup “volte ao /admin” | Normal se abriu o popup do Decap — feche e use o botão da **tela preta** |
 
 ### 3. Desenvolvimento local (sem OAuth)
 
@@ -195,7 +231,10 @@ Template de referência: `docs/templates/blog-post.mdx`
 | Variável | Descrição |
 |----------|-----------|
 | `CMS_GITHUB_REPO` | `owner/repo` (padrão: `ciumauri/multi-site-factory`) |
-| `CMS_GITHUB_BRANCH` | Branch dos posts (padrão: `dev`) |
+| `CMS_GITHUB_BRANCH` | Branch dos commits do CMS (`main` ou `dev`) |
+| `CMS_OAUTH_BASE_URL` | Domínio do OAuth (ex.: `https://finopspro.com.br`) |
+| `GITHUB_OAUTH_CLIENT_ID` | OAuth App GitHub |
+| `GITHUB_OAUTH_CLIENT_SECRET` | Secret (só na Vercel, nunca no Git) |
 | `PUBLIC_DEV_SITE_DOMAIN` | Site simulado em localhost |
 
 ---
@@ -204,7 +243,7 @@ Template de referência: `docs/templates/blog-post.mdx`
 
 - **MDX com componentes** (calculadoras embutidas nos posts FinOps): editar no VS Code, não só no CMS.
 - **Landing / páginas legais:** continuam em `.astro`; o CMS cobre o **blog**.
-- **OAuth:** exige configuração única no GitHub; sem isso, use modo local (`cms:proxy`).
+- **Logout:** use “Logout” no Decap; para trocar de conta, limpe o site data do navegador ou `localStorage` → `decap-cms-user`.
 
 ---
 
@@ -212,8 +251,11 @@ Template de referência: `docs/templates/blog-post.mdx`
 
 | Arquivo | Função |
 |---------|--------|
-| `public/admin/index.html` | Entrada do Decap CMS |
+| `public/admin/index.html` | Tela de login + carrega Decap se há sessão |
 | `public/admin/config.yml` | Gerado — coleções por site |
+| `src/lib/cms-oauth.ts` | Token GitHub, sessão Decap, HTML de bootstrap |
+| `src/pages/api/cms-auth.ts` | Início OAuth (`?flow=redirect`) |
+| `src/pages/api/cms-callback.ts` | Callback GitHub → sessão |
 | `scripts/generate-cms-config.ts` | Gerador da fábrica |
 | `src/content.config.ts` | Schema validado no build |
 | `docs/SEO.md` | Sitemap, Search Console, OG |

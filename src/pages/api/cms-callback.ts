@@ -1,12 +1,14 @@
 import type { APIRoute } from "astro";
 import {
-  buildCallbackHtml,
+  buildDecapUser,
   buildOAuthErrorHtml,
+  buildRedirectBootstrapHtml,
+  clearOAuthCookies,
+  CMS_OAUTH_FLOW_COOKIE,
   CMS_OAUTH_HTML_HEADERS,
-  getGitHubOAuthClientId,
-  getGitHubOAuthClientSecret,
-  getCmsOAuthBaseUrl,
-  resolveAdminOrigin,
+  exchangeGitHubCode,
+  fetchGitHubUser,
+  parseCookies,
 } from "../../lib/cms-oauth";
 
 export const GET: APIRoute = async ({ request }) => {
@@ -14,67 +16,53 @@ export const GET: APIRoute = async ({ request }) => {
   const code = url.searchParams.get("code");
   const error = url.searchParams.get("error");
   const state = url.searchParams.get("state");
+  const cookies = parseCookies(request.headers.get("cookie"));
+  const isRedirect =
+    state === "redirect" || cookies[CMS_OAUTH_FLOW_COOKIE] === "redirect";
+
+  const clearCookies = { "Set-Cookie": clearOAuthCookies() };
 
   if (error) {
     return new Response(buildOAuthErrorHtml(`GitHub: ${error}`), {
       status: 400,
-      headers: CMS_OAUTH_HTML_HEADERS,
+      headers: { ...CMS_OAUTH_HTML_HEADERS, ...clearCookies },
     });
   }
 
-  const clientId = getGitHubOAuthClientId();
-  const clientSecret = getGitHubOAuthClientSecret();
+  if (!code) {
+    return new Response(buildOAuthErrorHtml("Código OAuth ausente."), {
+      status: 400,
+      headers: { ...CMS_OAUTH_HTML_HEADERS, ...clearCookies },
+    });
+  }
 
-  if (!code || !clientId || !clientSecret) {
+  try {
+    const accessToken = await exchangeGitHubCode(code);
+    const githubUser = await fetchGitHubUser(accessToken);
+    const decapUser = buildDecapUser(githubUser, accessToken);
+
+    if (isRedirect) {
+      return new Response(buildRedirectBootstrapHtml(decapUser), {
+        status: 200,
+        headers: { ...CMS_OAUTH_HTML_HEADERS, ...clearCookies },
+      });
+    }
+
     return new Response(
       buildOAuthErrorHtml(
-        "OAuth incompleto. Verifique GITHUB_OAUTH_CLIENT_ID e GITHUB_OAUTH_CLIENT_SECRET na Vercel.",
+        "Use o login em /admin (mesma aba). Abra /admin e clique em Entrar com GitHub.",
       ),
-      { status: 503, headers: CMS_OAUTH_HTML_HEADERS },
+      {
+        status: 400,
+        headers: { ...CMS_OAUTH_HTML_HEADERS, ...clearCookies },
+      },
     );
-  }
-
-  const redirectUri = `${getCmsOAuthBaseUrl()}/api/cms-callback`;
-
-  const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      client_id: clientId,
-      client_secret: clientSecret,
-      code,
-      redirect_uri: redirectUri,
-    }),
-  });
-
-  const tokenData = (await tokenResponse.json()) as {
-    access_token?: string;
-    error?: string;
-    error_description?: string;
-  };
-
-  if (!tokenResponse.ok || !tokenData.access_token) {
-    const msg =
-      tokenData.error_description ||
-      tokenData.error ||
-      "Não foi possível obter o token do GitHub.";
-    return new Response(buildOAuthErrorHtml(msg), {
-      status: 400,
-      headers: CMS_OAUTH_HTML_HEADERS,
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Erro desconhecido no OAuth";
+    return new Response(buildOAuthErrorHtml(message), {
+      status: 500,
+      headers: { ...CMS_OAUTH_HTML_HEADERS, ...clearCookies },
     });
   }
-
-  // Valida state/cookie (origem do /admin); o postMessage usa "*" como no provider oficial
-  resolveAdminOrigin(state, request.headers.get("cookie"), null);
-
-  return new Response(buildCallbackHtml(tokenData.access_token), {
-    status: 200,
-    headers: {
-      ...CMS_OAUTH_HTML_HEADERS,
-      "Set-Cookie": "cms_admin_origin=; Path=/; Max-Age=0",
-    },
-  });
 };

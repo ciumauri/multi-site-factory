@@ -128,7 +128,7 @@ backend:
   repo: ${repo}
   branch: ${branch}
   squash_merges: true
-  # OAuth no próprio deploy (Vercel) — NÃO usar api.netlify.com
+  # Login: use o botão em /admin (?flow=redirect) — não o popup do Decap
   base_url: ${oauthBaseUrl}
   auth_endpoint: api/cms-auth
 

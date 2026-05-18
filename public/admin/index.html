@@ -6,8 +6,93 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Multi-Site Factory — CMS</title>
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, sans-serif;
+        background: #0a0a0a;
+        color: #f5f5f5;
+      }
+      .login-card {
+        max-width: 420px;
+        padding: 2.5rem;
+        text-align: center;
+        border: 1px solid #333;
+        border-radius: 12px;
+        background: #111;
+      }
+      .login-card h1 {
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem;
+      }
+      .login-card p {
+        color: #a3a3a3;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0 0 1.5rem;
+      }
+      .login-card a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: #24292f;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .login-card a:hover {
+        background: #32383f;
+      }
+    </style>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js"></script>
+    <div id="root" class="login-card" hidden>
+      <h1>Multi-Site Factory</h1>
+      <p>Gerencie o blog de todos os sites (FinOps Pro, Universo Privê, …) com login GitHub.</p>
+      <a href="/api/cms-auth?flow=redirect">Entrar com GitHub</a>
+    </div>
+
+    <script>
+      (function () {
+        var USER_KEY = "decap-cms-user";
+
+        function hasSession() {
+          try {
+            var raw =
+              localStorage.getItem(USER_KEY) ||
+              localStorage.getItem("netlify-cms-user");
+            if (!raw) return false;
+            var data = JSON.parse(raw);
+            return Boolean(data && data.token);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function showLogin() {
+          document.getElementById("root").hidden = false;
+        }
+
+        function loadCms() {
+          var script = document.createElement("script");
+          script.src =
+            "https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js";
+          document.body.appendChild(script);
+        }
+
+        if (hasSession()) {
+          loadCms();
+        } else {
+          showLogin();
+        }
+      })();
+    </script>
   </body>
 </html>

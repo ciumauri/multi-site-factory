@@ -73,6 +73,15 @@ function blogFields(siteId: string, contentFolder: string): string {
           widget: "select"
           options:
 ${tagOptions}
+      - label: "Nome do autor (opcional)"
+        name: authorName
+        widget: "string"
+        required: false
+        hint: "Vazio = redator padrão do site (página /autor)"
+      - label: "Bio do autor neste post (opcional)"
+        name: authorBio
+        widget: "text"
+        required: false
       - label: "Provedor / categoria (FinOps)"
         name: cloudProvider
         widget: "string"

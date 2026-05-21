@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SeoBreadcrumbs from "../components/SeoBreadcrumbs.astro";
+import {
+  buildAuthorProfilePageJsonLd,
+  buildPersonJsonLd,
+  resolvePostAuthor,
+} from "../lib/author";
+const { siteConfig } = Astro.locals;
+const author = resolvePostAuthor(siteConfig);
+
+const personJsonLd = buildPersonJsonLd(siteConfig, author);
+const profileJsonLd = buildAuthorProfilePageJsonLd(siteConfig, author);
+---
+
+<BaseLayout
+  title={`Sobre ${author.name}`}
+  description={`${author.role}. ${author.bio.slice(0, 140)}…`}
+  jsonLdExtra={[profileJsonLd, personJsonLd]}
+>
+  <div class="section">
+    <div class="container-sm">
+      <SeoBreadcrumbs
+        items={[
+          { label: "Início", href: "/" },
+          { label: "Blog", href: "/blog" },
+          { label: author.name },
+        ]}
+      />
+
+      <article class="author-profile">
+        <header class="author-profile__header">
+          {
+            author.image ? (
+              <img
+                src={author.image}
+                alt=""
+                width="96"
+                height="96"
+                class="author-profile__avatar author-profile__avatar--img"
+              />
+            ) : (
+              <span class="author-profile__avatar" aria-hidden="true">
+                {author.name.charAt(0).toUpperCase()}
+              </span>
+            )
+          }
+          <div>
+            <p class="text-caption mb-2">Redator principal</p>
+            <h1 class="heading-1">{author.name}</h1>
+            <p class="text-body text-brand-primary font-semibold">
+              {author.role}
+            </p>
+            <p class="text-small mt-2">
+              Publica em <strong>{siteConfig.name}</strong>
+            </p>
+          </div>
+        </header>
+
+        <div class="author-profile__body">
+          <h2 class="heading-3 mb-4">Sobre o redator</h2>
+          <p class="text-body">{author.bio}</p>
+
+          {
+            author.sameAs && author.sameAs.length > 0 && (
+              <section class="mt-8">
+                <h2 class="heading-3 mb-4">Perfis</h2>
+                <ul class="author-profile__links">
+                  {author.sameAs.map((url) => (
+                    <li>
+                      <a
+                        href={url}
+                        rel="noopener noreferrer me"
+                        target="_blank"
+                        class="text-brand-primary hover:underline break-all"
+                      >
+                        {url}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <section class="mt-10 flex flex-wrap gap-4">
+            <a href="/blog" class="btn-primary">
+              Ver artigos do blog
+            </a>
+            <a href="/quem-somos" class="btn-secondary">
+              Sobre {siteConfig.name}
+            </a>
+            <a href="/contato" class="btn-secondary">
+              Contato
+            </a>
+          </section>
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

@@ -2,6 +2,8 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SeoBreadcrumbs from "../../components/SeoBreadcrumbs.astro";
+import { resolvePostAuthor } from "../../lib/author";
+import AuthorByline from "../../components/AuthorByline.astro";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
@@ -42,6 +44,7 @@ const relatedArticles = allEntries
   .slice(0, 3);
 
 const { Content } = await render(entry);
+const author = resolvePostAuthor(siteConfig, entry.data);
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteConfig, [
   { name: "Início", path: "/" },
@@ -56,6 +59,7 @@ const articleJsonLd = buildArticleJsonLd(siteConfig, {
   pubDate: entry.data.pubDate,
   updatedDate: entry.data.updatedDate,
   image: entry.data.image,
+  author,
 });
 ---
 
@@ -110,6 +114,8 @@ const articleJsonLd = buildArticleJsonLd(siteConfig, {
             ))
           }
         </div>
+
+        <AuthorByline author={author} />
       </header>
 
       <article

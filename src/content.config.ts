@@ -13,6 +13,9 @@ const blog = defineCollection({
     image: z.string().optional(),
     cloudProvider: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    /** Redator deste post (opcional; padrão = autor do site em config.ts) */
+    authorName: z.string().optional(),
+    authorBio: z.string().optional(),
     /** true = meta robots noindex (rascunhos) */
     noindex: z.boolean().default(false),
   }),

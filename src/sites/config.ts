@@ -36,6 +36,14 @@ export interface SiteConfig {
     /** Imagem OG padrão (1200×630 em /public), ex: /og/universoprive.png */
     defaultOgImage?: string;
   };
+  /** Redator padrão do blog (Google AdSense / E-E-A-T) */
+  author: {
+    name: string;
+    role: string;
+    bio: string;
+    image?: string;
+    sameAs?: string[];
+  };
   /** Dados para páginas legais (Google Ads, LGPD) */
   legal: {
     operatorName: string;
@@ -81,6 +89,11 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     seo: {
       defaultOgImage: "/og/finops.png",
     },
+    author: {
+      name: "Carlos Eduardo Nogueira",
+      role: "Especialista em FinOps e otimização de custos cloud",
+      bio: "Carlos atua há mais de uma década com infraestrutura AWS e FinOps no Brasil, ajudando equipes de engenharia a reduzir desperdício em nuvem com análises práticas, comparativos de instâncias e governança de custos.",
+    },
     legal: {
       operatorName: "FinOps Pro",
       businessDescription:
@@ -122,6 +135,11 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/universoprive.png",
+    },
+    author: {
+      name: "Helena Valente",
+      role: "Editora e curadora de lifestyle premium",
+      bio: "Helena cura conteúdo sobre viagens de luxo, destinos exclusivos e experiências sob medida, com foco em discrição, qualidade editorial e acesso a oportunidades off-market.",
     },
     legal: {
       operatorName: "Universo Privê",
@@ -165,6 +183,11 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/techcorp.png",
+    },
+    author: {
+      name: "Equipe TechCorp",
+      role: "Redação técnica",
+      bio: "Conteúdo especializado em tecnologia, cloud e transformação digital para empresas.",
     },
     legal: {
       operatorName: "TechCorp Solutions",

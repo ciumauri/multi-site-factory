@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import type { SiteConfig } from "../sites/config";
+import { buildPersonJsonLd, type ResolvedAuthor } from "./author";
 
 export interface SitemapUrl {
   loc: string;
@@ -26,6 +27,7 @@ const LEGAL_STATIC_ROUTES: {
   { path: "/quem-somos", priority: 0.5, changefreq: "yearly" },
   { path: "/politica-comentarios", priority: 0.3, changefreq: "yearly" },
   { path: "/contato", priority: 0.6, changefreq: "yearly" },
+  { path: "/autor", priority: 0.5, changefreq: "yearly" },
 ];
 
 const STATIC_ROUTES: Record<
@@ -128,6 +130,7 @@ export function buildArticleJsonLd(
     pubDate: Date;
     updatedDate?: Date;
     image?: string;
+    author: ResolvedAuthor;
   },
 ): JsonLd {
   const origin = getSiteOrigin(site);
@@ -143,11 +146,7 @@ export function buildArticleJsonLd(
     datePublished: article.pubDate.toISOString(),
     dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
     image: resolveOgImageUrl(origin, imagePath),
-    author: {
-      "@type": "Organization",
-      name: site.name,
-      url: origin,
-    },
+    author: buildPersonJsonLd(site, article.author),
     publisher: {
       "@type": "Organization",
       name: site.name,

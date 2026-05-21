@@ -1,0 +1,43 @@
+---
+import type { ResolvedAuthor } from "../lib/author";
+
+interface Props {
+  author: ResolvedAuthor;
+  /** Exibir bio curta abaixo do nome */
+  showBio?: boolean;
+}
+
+const { author, showBio = false } = Astro.props;
+const initial = author.name.trim().charAt(0).toUpperCase() || "?";
+---
+
+<aside class="author-byline" aria-label="Informações do autor">
+  <a href={author.profilePath} class="author-byline__link">
+    {
+      author.image ? (
+        <img
+          src={author.image}
+          alt=""
+          width="48"
+          height="48"
+          class="author-byline__avatar author-byline__avatar--img"
+          loading="lazy"
+        />
+      ) : (
+        <span class="author-byline__avatar" aria-hidden="true">
+          {initial}
+        </span>
+      )
+    }
+    <span class="author-byline__meta">
+      <span class="author-byline__label">Escrito por</span>
+      <span class="author-byline__name">{author.name}</span>
+      <span class="author-byline__role">{author.role}</span>
+      {
+        showBio && (
+          <span class="author-byline__bio">{author.bio}</span>
+        )
+      }
+    </span>
+  </a>
+</aside>

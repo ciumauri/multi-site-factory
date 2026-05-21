@@ -1,27 +1,14 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalDocument from "../components/LegalDocument.astro";
+import { buildLegalContext, getPrivacySections } from "../lib/legal";
 
 const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
 ---
 
-<BaseLayout
+<LegalDocument
   title="Política de Privacidade"
-  description={`Como tratamos dados em ${siteConfig.name}.`}
->
-  <div class="section">
-    <div class="container-sm">
-      <h1 class="heading-1">Política de Privacidade</h1>
-      <p class="text-body">
-        Esta página descreve, em linhas gerais, o compromisso de {siteConfig.name}
-        com a privacidade. O texto completo será publicado conforme a operação e a
-        legislação aplicável (incluindo LGPD, quando couber).
-      </p>
-      <p class="text-body">
-        Dúvidas: <a
-          href={`mailto:${siteConfig.contact.email}`}
-          class="text-brand-primary hover:underline">{siteConfig.contact.email}</a
-        >
-      </p>
-    </div>
-  </div>
-</BaseLayout>
+  description={`Como ${siteConfig.name} coleta, usa e protege seus dados pessoais (LGPD).`}
+  path="/privacidade"
+  sections={getPrivacySections(ctx)}
+/>

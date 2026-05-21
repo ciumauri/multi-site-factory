@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SeoBreadcrumbs from "./SeoBreadcrumbs.astro";
+import type { LegalSection } from "../lib/legal";
+import { buildLegalContext } from "../lib/legal";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  sections: LegalSection[];
+}
+
+const { title, description, path, sections } = Astro.props;
+const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="section">
+    <div class="container-sm legal-doc">
+      <SeoBreadcrumbs
+        items={[
+          { label: "Início", href: "/" },
+          { label: title },
+        ]}
+      />
+      <header class="mb-10">
+        <h1 class="heading-1">{title}</h1>
+        <p class="text-caption">
+          Última atualização: {ctx.lastUpdated} · {ctx.operatorName} ·{" "}
+          <a
+            href={`mailto:${ctx.email}`}
+            class="text-brand-primary hover:underline"
+          >
+            {ctx.email}
+          </a>
+        </p>
+      </header>
+
+      <nav class="legal-doc-toc mb-10" aria-label="Índice do documento">
+        <p class="text-small font-semibold text-gray-300 mb-3">Neste documento</p>
+        <ol class="text-small space-y-2">
+          {
+            sections.map((section) => (
+              <li>
+                <a
+                  href={`#${section.id}`}
+                  class="text-brand-primary hover:underline"
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      {
+        sections.map((section) => (
+          <section id={section.id} class="legal-doc-section mb-10">
+            <h2 class="heading-3 mb-4">{section.title}</h2>
+            {
+              section.paragraphs.map((paragraph) => (
+                <p class="text-body">{paragraph}</p>
+              ))
+            }
+            {
+              section.list && section.list.length > 0 && (
+                <ul class="legal-doc-list text-body">
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )
+            }
+          </section>
+        ))
+      }
+
+      <footer class="legal-doc-footer border-t border-gray-800 pt-8 mt-12">
+        <p class="text-small">
+          Documentos relacionados:{" "}
+          <a href="/privacidade" class="text-brand-primary hover:underline">
+            Privacidade
+          </a>
+          {" · "}
+          <a href="/termos" class="text-brand-primary hover:underline">
+            Termos
+          </a>
+          {" · "}
+          <a href="/cookies" class="text-brand-primary hover:underline">
+            Cookies
+          </a>
+          {" · "}
+          <a href="/contato" class="text-brand-primary hover:underline">
+            Contato
+          </a>
+        </p>
+      </footer>
+    </div>
+  </div>
+</BaseLayout>

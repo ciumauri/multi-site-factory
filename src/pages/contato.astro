@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SeoBreadcrumbs from "../components/SeoBreadcrumbs.astro";
+import { buildLegalContext, LEGAL_FOOTER_LINKS } from "../lib/legal";
+
+const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
+const telHref = `tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`;
+const isPrive = siteConfig.id === "prive";
+---
+
+<BaseLayout
+  title="Contato"
+  description={`Fale com ${siteConfig.name}. E-mail, telefone e endereço para atendimento.`}
+>
+  <div class="section">
+    <div class="container-sm">
+      <SeoBreadcrumbs
+        items={[
+          { label: "Início", href: "/" },
+          { label: "Contato" },
+        ]}
+      />
+
+      <header class="mb-12 text-center md:text-left">
+        <h1 class="heading-1">Contato</h1>
+        <p class="text-body max-w-2xl">
+          {
+            isPrive
+              ? "Entre em contato para dúvidas sobre conteúdo, privacidade, parcerias ou solicitação de acesso VIP. Respondemos em horário comercial."
+              : "Entre em contato para dúvidas sobre o blog, ferramentas, privacidade, parcerias ou materiais educativos. Respondemos em horário comercial."
+          }
+        </p>
+      </header>
+
+      <div class="grid-2 mb-12">
+        <div class="card">
+          <h2 class="heading-3 mb-4">E-mail</h2>
+          <p class="text-body mb-4">
+            Canal principal para suporte, privacidade (LGPD) e assuntos comerciais.
+          </p>
+          <a
+            href={`mailto:${ctx.email}`}
+            class="text-brand-primary font-semibold hover:underline break-all"
+          >
+            {ctx.email}
+          </a>
+        </div>
+
+        <div class="card">
+          <h2 class="heading-3 mb-4">Telefone</h2>
+          <p class="text-body mb-4">
+            Atendimento telefônico no horário indicado abaixo.
+          </p>
+          <a
+            href={telHref}
+            class="text-brand-primary font-semibold hover:underline"
+          >
+            {ctx.phone}
+          </a>
+        </div>
+
+        <div class="card md:col-span-2">
+          <h2 class="heading-3 mb-4">Endereço</h2>
+          <p class="text-body mb-2">{ctx.address}</p>
+          <p class="text-small">
+            <strong>Operador:</strong> {ctx.operatorName}
+            {ctx.cnpj && <> · CNPJ: {ctx.cnpj}</>}
+          </p>
+          <p class="text-small mt-2">
+            <strong>Horário:</strong> {ctx.businessHours}
+          </p>
+          <p class="text-small mt-2">
+            <strong>Site:</strong>{" "}
+            <a href={ctx.origin} class="text-brand-primary hover:underline">
+              {ctx.domain}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <section class="card mb-12">
+        <h2 class="heading-3 mb-4">Envie uma mensagem</h2>
+        <p class="text-body mb-6">
+          Utilize o formulário abaixo ou envie diretamente para{" "}
+          <a
+            href={`mailto:${ctx.email}`}
+            class="text-brand-primary hover:underline"
+          >
+            {ctx.email}
+          </a>
+          . Campos marcados com * são obrigatórios.
+        </p>
+        <form
+          class="space-y-5"
+          action={`mailto:${ctx.email}`}
+          method="post"
+          enctype="text/plain"
+        >
+          <div>
+            <label for="nome" class="form-label">Nome *</label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              required
+              autocomplete="name"
+              class="form-input w-full"
+              placeholder="Seu nome"
+            />
+          </div>
+          <div>
+            <label for="email" class="form-label">E-mail *</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class="form-input w-full"
+              placeholder="seu@email.com"
+            />
+          </div>
+          <div>
+            <label for="assunto" class="form-label">Assunto *</label>
+            <select id="assunto" name="assunto" required class="form-input w-full">
+              <option value="">Selecione</option>
+              <option value="Geral">Dúvida geral</option>
+              <option value="Privacidade">Privacidade / LGPD</option>
+              <option value="Parceria">Parceria ou mídia</option>
+              {
+                isPrive ? (
+                  <option value="Acesso VIP">Solicitação de acesso VIP</option>
+                ) : (
+                  <option value="FinOps">FinOps / consultoria</option>
+                )
+              }
+            </select>
+          </div>
+          <div>
+            <label for="mensagem" class="form-label">Mensagem *</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              required
+              rows="5"
+              class="form-input w-full resize-y"
+              placeholder="Como podemos ajudar?"
+            />
+          </div>
+          <p class="text-caption">
+            Ao enviar, você declara ter lido a{" "}
+            <a href="/privacidade" class="text-brand-primary hover:underline">
+              Política de Privacidade
+            </a>
+            .
+          </p>
+          <button type="submit" class="btn-primary"> Enviar mensagem </button>
+        </form>
+      </section>
+
+      <section>
+        <h2 class="heading-3 mb-4">Informações legais</h2>
+        <ul class="flex flex-wrap gap-4">
+          {
+            LEGAL_FOOTER_LINKS.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-brand-primary text-sm hover:underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

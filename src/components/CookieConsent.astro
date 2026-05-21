@@ -1,0 +1,105 @@
+---
+import { getTrackingConfig, hasTrackingConfigured } from "../lib/tracking";
+
+const { siteConfig } = Astro.locals;
+const tracking = getTrackingConfig(siteConfig);
+const hasTracking = hasTrackingConfigured(tracking);
+const isPrive = siteConfig.id === "prive";
+---
+
+<div
+  id="cookie-consent-root"
+  class="cookie-consent-root"
+  data-site-id={siteConfig.id}
+  data-gtm-id={tracking.gtmId ?? ""}
+  data-ga4-id={tracking.ga4Id ?? ""}
+>
+  <div
+    class:list={[
+      "cookie-consent-banner hidden",
+      isPrive && "cookie-consent-banner--prive",
+    ]}
+    data-cookie-banner
+    role="dialog"
+    aria-labelledby="cookie-consent-title"
+    aria-describedby="cookie-consent-desc"
+    aria-hidden="true"
+  >
+    <div class="cookie-consent-banner__inner">
+      <div class="cookie-consent-banner__text" data-cookie-intro>
+        <p id="cookie-consent-title" class="cookie-consent-banner__title">
+          Cookies e privacidade
+        </p>
+        <p id="cookie-consent-desc" class="cookie-consent-banner__desc">
+          Utilizamos cookies essenciais para o funcionamento do site.
+          {
+            hasTracking
+              ? " Com seu consentimento, também usamos cookies de análise e publicidade (Google Analytics / Google Ads) para medir campanhas e melhorar a experiência."
+              : " Quando configurados, cookies de análise e publicidade só serão ativados com seu consentimento."
+          }
+          {" "}
+          <a href="/cookies" class="cookie-consent-link">Política de Cookies</a>
+          {" · "}
+          <a href="/privacidade" class="cookie-consent-link">Privacidade</a>
+        </p>
+      </div>
+
+      <div
+        class="cookie-consent-panel hidden"
+        data-cookie-panel
+        aria-label="Preferências de cookies"
+      >
+        <p class="cookie-consent-panel__label">Personalizar cookies</p>
+        <p class="cookie-consent-panel__hint">
+          Cookies opcionais começam desmarcados. Marque apenas o que deseja
+          autorizar (LGPD).
+        </p>
+        <label class="cookie-consent-option cookie-consent-option--disabled">
+          <input type="checkbox" checked disabled />
+          <span>
+            <strong>Estritamente necessários</strong>
+            <small>Sempre ativos — segurança e preferências básicas.</small>
+          </span>
+        </label>
+        <label class="cookie-consent-option">
+          <input type="checkbox" data-cookie-analytics value="analytics" />
+          <span>
+            <strong>Análise e desempenho</strong>
+            <small>Métricas de visitas e uso do conteúdo (ex.: Google Analytics).</small>
+          </span>
+        </label>
+        <label class="cookie-consent-option">
+          <input type="checkbox" data-cookie-marketing value="marketing" />
+          <span>
+            <strong>Publicidade</strong>
+            <small>Medição de conversões e remarketing (ex.: Google Ads).</small>
+          </span>
+        </label>
+        <div class="cookie-consent-panel__actions">
+          <button type="button" class="btn-secondary" data-cookie-close-panel>
+            Voltar
+          </button>
+          <button type="button" class="btn-primary" data-cookie-save>
+            Salvar preferências
+          </button>
+        </div>
+      </div>
+
+      <div class="cookie-consent-banner__actions" data-cookie-main-actions>
+        <button type="button" class="btn-secondary" data-cookie-reject>
+          Rejeitar opcionais
+        </button>
+        <button type="button" class="btn-secondary" data-cookie-customize>
+          Personalizar
+        </button>
+        <button type="button" class="btn-primary" data-cookie-accept>
+          Aceitar todos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/cookie-consent.ts";
+</script>

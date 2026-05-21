@@ -1,4 +1,6 @@
 ---
+import { LEGAL_FOOTER_LINKS } from "../lib/legal";
+
 const { siteConfig } = Astro.locals;
 const privePillarsHref = "/#pilares";
 const priveAccessHref = "/#acesso";
@@ -247,6 +249,16 @@ const socialClass = isPrive
               }
             </a>
           </li>
+          <li>
+            <a href="/quem-somos" class={`${linkClass} text-sm`}>
+              Quem Somos
+            </a>
+          </li>
+          <li>
+            <a href="/contato" class={`${linkClass} text-sm`}>
+              Contato
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -306,16 +318,25 @@ const socialClass = isPrive
       >
         © 2026 {siteConfig.name}. Todos os direitos reservados.
       </p>
-      <div
-        class="flex flex-wrap gap-6 order-1 md:order-2 md:justify-end"
+      <nav
+        class="flex flex-wrap gap-x-5 gap-y-2 order-1 md:order-2 md:justify-end"
+        aria-label="Políticas e termos legais"
       >
-        <a href="/privacidade" class={`${linkClass} text-sm`}>
-          Política de Privacidade
-        </a>
-        <a href="/termos" class={`${linkClass} text-sm`}>
-          Termos de Uso
-        </a>
-      </div>
+        {
+          LEGAL_FOOTER_LINKS.map((link) => (
+            <a href={link.href} class={`${linkClass} text-sm`}>
+              {link.label}
+            </a>
+          ))
+        }
+        <button
+          type="button"
+          class={`${linkClass} text-sm cursor-pointer bg-transparent border-0 p-0`}
+          data-cookie-settings
+        >
+          Preferências de cookies
+        </button>
+      </nav>
     </div>
   </div>
 </footer>

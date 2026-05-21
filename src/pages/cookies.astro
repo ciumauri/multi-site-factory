@@ -1,0 +1,14 @@
+---
+import LegalDocument from "../components/LegalDocument.astro";
+import { buildLegalContext, getCookieSections } from "../lib/legal";
+
+const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
+---
+
+<LegalDocument
+  title="Política de Cookies"
+  description={`Informações sobre cookies e tecnologias de rastreamento em ${siteConfig.name}.`}
+  path="/cookies"
+  sections={getCookieSections(ctx)}
+/>

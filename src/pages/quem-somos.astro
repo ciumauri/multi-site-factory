@@ -1,0 +1,14 @@
+---
+import LegalDocument from "../components/LegalDocument.astro";
+import { buildLegalContext, getAboutSections } from "../lib/legal";
+
+const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
+---
+
+<LegalDocument
+  title="Quem Somos"
+  description={`Conheça ${siteConfig.name}: missão, serviços e informações do operador.`}
+  path="/quem-somos"
+  sections={getAboutSections(ctx)}
+/>

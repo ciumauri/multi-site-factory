@@ -36,6 +36,14 @@ export interface SiteConfig {
     /** Imagem OG padrão (1200×630 em /public), ex: /og/universoprive.png */
     defaultOgImage?: string;
   };
+  /** Dados para páginas legais (Google Ads, LGPD) */
+  legal: {
+    operatorName: string;
+    businessDescription: string;
+    lastUpdated: string;
+    cnpj?: string;
+    businessHours?: string;
+  };
 }
 
 export const SITES_CONFIG: Record<string, SiteConfig> = {
@@ -73,6 +81,13 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     seo: {
       defaultOgImage: "/og/finops.png",
     },
+    legal: {
+      operatorName: "FinOps Pro",
+      businessDescription:
+        "consultoria e conteúdo educacional sobre FinOps, otimização de custos em nuvem (AWS e multi-cloud) e ferramentas de análise de ROI para equipes de tecnologia no Brasil",
+      lastUpdated: "21 de maio de 2026",
+      businessHours: "Segunda a sexta, das 9h às 18h (horário de Brasília)",
+    },
   },
   "universoprive.com.br": {
     id: "prive",
@@ -107,6 +122,13 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/universoprive.png",
+    },
+    legal: {
+      operatorName: "Universo Privê",
+      businessDescription:
+        "curadoria editorial e atendimento concierge digital de experiências premium, viagens de luxo, destinos exclusivos e estilo de vida sofisticado",
+      lastUpdated: "21 de maio de 2026",
+      businessHours: "Segunda a sexta, das 10h às 19h (horário de Brasília)",
     },
   },
   // Adicionar novos sites aqui...
@@ -143,6 +165,13 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/techcorp.png",
+    },
+    legal: {
+      operatorName: "TechCorp Solutions",
+      businessDescription:
+        "soluções tecnológicas e conteúdo especializado para empresas",
+      lastUpdated: "21 de maio de 2026",
+      businessHours: "Segunda a sexta, das 9h às 18h (horário de Brasília)",
     },
   },
 };

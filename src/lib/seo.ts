@@ -15,6 +15,19 @@ export interface SitemapUrl {
   priority?: number;
 }
 
+const LEGAL_STATIC_ROUTES: {
+  path: string;
+  priority: number;
+  changefreq?: SitemapUrl["changefreq"];
+}[] = [
+  { path: "/privacidade", priority: 0.4, changefreq: "yearly" },
+  { path: "/termos", priority: 0.4, changefreq: "yearly" },
+  { path: "/cookies", priority: 0.4, changefreq: "yearly" },
+  { path: "/quem-somos", priority: 0.5, changefreq: "yearly" },
+  { path: "/politica-comentarios", priority: 0.3, changefreq: "yearly" },
+  { path: "/contato", priority: 0.6, changefreq: "yearly" },
+];
+
 const STATIC_ROUTES: Record<
   string,
   { path: string; priority: number; changefreq?: SitemapUrl["changefreq"] }[]
@@ -24,20 +37,17 @@ const STATIC_ROUTES: Record<
     { path: "/blog", priority: 0.9, changefreq: "weekly" },
     { path: "/calculadora", priority: 0.8, changefreq: "monthly" },
     { path: "/comparar", priority: 0.8, changefreq: "weekly" },
-    { path: "/privacidade", priority: 0.3, changefreq: "yearly" },
-    { path: "/termos", priority: 0.3, changefreq: "yearly" },
+    ...LEGAL_STATIC_ROUTES,
   ],
   prive: [
     { path: "/", priority: 1.0, changefreq: "weekly" },
     { path: "/blog", priority: 0.9, changefreq: "weekly" },
-    { path: "/privacidade", priority: 0.3, changefreq: "yearly" },
-    { path: "/termos", priority: 0.3, changefreq: "yearly" },
+    ...LEGAL_STATIC_ROUTES,
   ],
   techcorp: [
     { path: "/", priority: 1.0, changefreq: "weekly" },
     { path: "/blog", priority: 0.9, changefreq: "weekly" },
-    { path: "/privacidade", priority: 0.3, changefreq: "yearly" },
-    { path: "/termos", priority: 0.3, changefreq: "yearly" },
+    ...LEGAL_STATIC_ROUTES,
   ],
 };
 

@@ -317,6 +317,173 @@
   margin-bottom: 0.5rem;
 }
 
+/* Banner de consentimento de cookies (LGPD / Google Consent Mode) */
+.cookie-consent-root {
+  position: relative;
+  z-index: 100;
+}
+
+.cookie-consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  background-color: rgb(15 23 42 / 0.97);
+  border-top: 1px solid rgb(55 65 81);
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.cookie-consent-banner--prive {
+  background-color: rgb(0 0 0 / 0.94);
+  border-top-color: color-mix(in srgb, var(--brand-primary) 35%, transparent);
+}
+
+.cookie-consent-banner.hidden {
+  display: none;
+}
+
+.cookie-consent-banner__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cookie-consent-banner--panel-open .cookie-consent-banner__inner {
+  gap: 0;
+}
+
+.cookie-consent-banner__actions.hidden,
+.cookie-consent-banner__text.hidden {
+  display: none;
+}
+
+.cookie-consent-banner__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.cookie-consent-banner__desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgb(203 213 225);
+  margin: 0;
+}
+
+.cookie-consent-link {
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookie-consent-link:hover {
+  opacity: 0.9;
+}
+
+.cookie-consent-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cookie-consent-banner__actions .btn-primary,
+.cookie-consent-banner__actions .btn-secondary {
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.875rem;
+  white-space: nowrap;
+}
+
+.cookie-consent-panel {
+  width: 100%;
+  padding: 1rem 0 0.25rem;
+}
+
+.cookie-consent-panel__hint {
+  font-size: 0.8125rem;
+  color: rgb(148 163 184);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.cookie-consent-panel.hidden {
+  display: none;
+}
+
+.cookie-consent-panel__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-primary);
+  margin-bottom: 0.75rem;
+}
+
+.cookie-consent-option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: rgb(226 232 240);
+}
+
+.cookie-consent-option--disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.cookie-consent-option strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 0.15rem;
+}
+
+.cookie-consent-option small {
+  display: block;
+  color: rgb(148 163 184);
+  line-height: 1.4;
+}
+
+.cookie-consent-option input {
+  margin-top: 0.2rem;
+  accent-color: var(--brand-primary);
+}
+
+.cookie-consent-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Páginas legais (Google Ads / LGPD) */
+.legal-doc-toc {
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(55 65 81);
+  background-color: rgb(17 24 39 / 0.5);
+}
+
+.legal-doc-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.legal-doc-list li {
+  margin-bottom: 0.5rem;
+}
+
+.legal-doc-section h2 {
+  scroll-margin-top: 6rem;
+}
+
 /* Tabelas dentro de artigos MDX (prose) */
 .article-content :where(table) {
   display: table;

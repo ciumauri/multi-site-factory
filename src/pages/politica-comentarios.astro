@@ -1,0 +1,14 @@
+---
+import LegalDocument from "../components/LegalDocument.astro";
+import { buildLegalContext, getCommentPolicySections } from "../lib/legal";
+
+const { siteConfig } = Astro.locals;
+const ctx = buildLegalContext(siteConfig);
+---
+
+<LegalDocument
+  title="Política de Comentários"
+  description={`Regras de moderação e conduta para comentários em ${siteConfig.name}.`}
+  path="/politica-comentarios"
+  sections={getCommentPolicySections(ctx)}
+/>

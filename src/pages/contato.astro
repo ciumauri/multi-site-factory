@@ -5,13 +5,12 @@ import { buildLegalContext, LEGAL_FOOTER_LINKS } from "../lib/legal";
 
 const { siteConfig } = Astro.locals;
 const ctx = buildLegalContext(siteConfig);
-const telHref = `tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`;
 const isPrive = siteConfig.id === "prive";
 ---
 
 <BaseLayout
   title="Contato"
-  description={`Fale com ${siteConfig.name}. E-mail, telefone e endereço para atendimento.`}
+  description={`Fale com ${siteConfig.name}. E-mail, LinkedIn, GitHub e endereço.`}
 >
   <div class="section">
     <div class="container-sm">
@@ -27,8 +26,8 @@ const isPrive = siteConfig.id === "prive";
         <p class="text-body max-w-2xl">
           {
             isPrive
-              ? "Entre em contato para dúvidas sobre conteúdo, privacidade, parcerias ou solicitação de acesso VIP. Respondemos em horário comercial."
-              : "Entre em contato para dúvidas sobre o blog, ferramentas, privacidade, parcerias ou materiais educativos. Respondemos em horário comercial."
+              ? "Entre em contato por e-mail ou redes profissionais para dúvidas sobre conteúdo, privacidade, parcerias ou solicitação de acesso VIP."
+              : "Entre em contato por e-mail ou redes profissionais para dúvidas sobre o blog, ferramentas, privacidade ou parcerias."
           }
         </p>
       </header>
@@ -37,7 +36,7 @@ const isPrive = siteConfig.id === "prive";
         <div class="card">
           <h2 class="heading-3 mb-4">E-mail</h2>
           <p class="text-body mb-4">
-            Canal principal para suporte, privacidade (LGPD) e assuntos comerciais.
+            Canal principal para suporte, privacidade (LGPD) e assuntos gerais.
           </p>
           <a
             href={`mailto:${ctx.email}`}
@@ -47,34 +46,55 @@ const isPrive = siteConfig.id === "prive";
           </a>
         </div>
 
-        <div class="card">
-          <h2 class="heading-3 mb-4">Telefone</h2>
-          <p class="text-body mb-4">
-            Atendimento telefônico no horário indicado abaixo.
-          </p>
-          <a
-            href={telHref}
-            class="text-brand-primary font-semibold hover:underline"
-          >
-            {ctx.phone}
-          </a>
-        </div>
+        {
+          ctx.linkedin && (
+            <div class="card">
+              <h2 class="heading-3 mb-4">LinkedIn</h2>
+              <p class="text-body mb-4">Perfil profissional do redator.</p>
+              <a
+                href={ctx.linkedin}
+                rel="noopener noreferrer me"
+                target="_blank"
+                class="text-brand-primary font-semibold hover:underline break-all"
+              >
+                linkedin.com/in/ciumauri
+              </a>
+            </div>
+          )
+        }
+
+        {
+          ctx.github && (
+            <div class="card">
+              <h2 class="heading-3 mb-4">GitHub</h2>
+              <p class="text-body mb-4">Projetos e código aberto.</p>
+              <a
+                href={ctx.github}
+                rel="noopener noreferrer me"
+                target="_blank"
+                class="text-brand-primary font-semibold hover:underline break-all"
+              >
+                github.com/ciumauri
+              </a>
+            </div>
+          )
+        }
 
         <div class="card md:col-span-2">
-          <h2 class="heading-3 mb-4">Endereço</h2>
+          <h2 class="heading-3 mb-4">Localização</h2>
           <p class="text-body mb-2">{ctx.address}</p>
           <p class="text-small">
-            <strong>Operador:</strong> {ctx.operatorName}
+            <strong>Redator:</strong>{" "}
+            <a href="/autor" class="text-brand-primary hover:underline">
+              {siteConfig.author.name}
+            </a>
+          </p>
+          <p class="text-small mt-2">
+            <strong>Operador do site:</strong> {ctx.operatorName}
             {ctx.cnpj && <> · CNPJ: {ctx.cnpj}</>}
           </p>
           <p class="text-small mt-2">
-            <strong>Horário:</strong> {ctx.businessHours}
-          </p>
-          <p class="text-small mt-2">
-            <strong>Site:</strong>{" "}
-            <a href={ctx.origin} class="text-brand-primary hover:underline">
-              {ctx.domain}
-            </a>
+            <strong>Horário de resposta:</strong> {ctx.businessHours}
           </p>
         </div>
       </div>

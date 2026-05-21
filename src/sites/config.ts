@@ -19,8 +19,10 @@ export interface SiteConfig {
   };
   contact: {
     email: string;
-    phone: string;
     address: string;
+    phone?: string;
+    linkedin?: string;
+    github?: string;
   };
   fonts: {
     primary: string;
@@ -54,6 +56,24 @@ export interface SiteConfig {
   };
 }
 
+/** Redator e canais de contato compartilhados (FinOps Pro + Universo Privê) */
+const SHARED_AUTHOR_BASE = {
+  name: "Mauricio Nascimento de Oliveira",
+  role:
+    "Full Stack Engineer | TypeScript | Node.js | NestJS | React | Next.js | Docker | Git | GitHub | Python | Django | FastAPI",
+  sameAs: [
+    "https://www.linkedin.com/in/ciumauri/",
+    "https://github.com/ciumauri",
+  ],
+};
+
+const SHARED_CONTACT = {
+  email: "ciumauri@gmail.com",
+  address: "Foz do Iguaçu, Paraná, Brasil",
+  linkedin: "https://www.linkedin.com/in/ciumauri/",
+  github: "https://github.com/ciumauri",
+} as const;
+
 export const SITES_CONFIG: Record<string, SiteConfig> = {
   "finopspro.com.br": {
     id: "finops",
@@ -72,11 +92,7 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     logo: {
       letter: "F",
     },
-    contact: {
-      email: "contato@finopspro.com",
-      phone: "+55 (11) 99999-9999",
-      address: "São Paulo, Brasil",
-    },
+    contact: { ...SHARED_CONTACT },
     fonts: {
       primary: "Inter",
     },
@@ -90,9 +106,8 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       defaultOgImage: "/og/finops.png",
     },
     author: {
-      name: "Carlos Eduardo Nogueira",
-      role: "Especialista em FinOps e otimização de custos cloud",
-      bio: "Carlos atua há mais de uma década com infraestrutura AWS e FinOps no Brasil, ajudando equipes de engenharia a reduzir desperdício em nuvem com análises práticas, comparativos de instâncias e governança de custos.",
+      ...SHARED_AUTHOR_BASE,
+      bio: "Mauricio Nascimento de Oliveira é engenheiro full stack em Foz do Iguaçu (PR). Neste blog publica análises sobre FinOps, otimização de custos em nuvem (AWS), comparativos de instâncias e ferramentas para equipes de tecnologia no Brasil.",
     },
     legal: {
       operatorName: "FinOps Pro",
@@ -119,11 +134,7 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     logo: {
       letter: "U",
     },
-    contact: {
-      email: "vip@universoprive.com",
-      phone: "+55 (11) 88888-8888", 
-      address: "São Paulo, Brasil - Atendimento Exclusivo",
-    },
+    contact: { ...SHARED_CONTACT },
     fonts: {
       primary: "Playfair Display",
     },
@@ -137,9 +148,8 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
       defaultOgImage: "/og/universoprive.png",
     },
     author: {
-      name: "Helena Valente",
-      role: "Editora e curadora de lifestyle premium",
-      bio: "Helena cura conteúdo sobre viagens de luxo, destinos exclusivos e experiências sob medida, com foco em discrição, qualidade editorial e acesso a oportunidades off-market.",
+      ...SHARED_AUTHOR_BASE,
+      bio: "Mauricio Nascimento de Oliveira é engenheiro full stack em Foz do Iguaçu (PR). Curadoria editorial sobre luxo, destinos premium, viagens e estilo de vida — com foco em qualidade de conteúdo e transparência para o leitor.",
     },
     legal: {
       operatorName: "Universo Privê",

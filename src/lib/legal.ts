@@ -17,8 +17,19 @@ export interface LegalContext {
   cnpj?: string;
   businessHours: string;
   email: string;
-  phone: string;
+  phone?: string;
   address: string;
+  linkedin?: string;
+  github?: string;
+}
+
+export function formatLegalContactChannels(ctx: LegalContext): string {
+  const parts = [`E-mail: ${ctx.email}`];
+  if (ctx.phone) parts.push(`Telefone: ${ctx.phone}`);
+  if (ctx.linkedin) parts.push(`LinkedIn: ${ctx.linkedin}`);
+  if (ctx.github) parts.push(`GitHub: ${ctx.github}`);
+  parts.push(`Endereço: ${ctx.address}`);
+  return parts.join(" · ");
 }
 
 export function buildLegalContext(site: SiteConfig): LegalContext {
@@ -35,6 +46,8 @@ export function buildLegalContext(site: SiteConfig): LegalContext {
     email: site.contact.email,
     phone: site.contact.phone,
     address: site.contact.address,
+    linkedin: site.contact.linkedin,
+    github: site.contact.github,
   };
 }
 
@@ -50,7 +63,7 @@ export function getPrivacySections(ctx: LegalContext): LegalSection[] {
       paragraphs: [
         `Esta Política de Privacidade descreve como ${ctx.operatorName} ("nós", "nosso") trata dados pessoais no site ${ctx.origin} (${ctx.siteName}).`,
         `Somos responsáveis pelo tratamento dos dados coletados por meio deste site. ${cnpjLine}`,
-        `Endereço de correspondência: ${ctx.address}. E-mail para privacidade: ${ctx.email}. Telefone: ${ctx.phone}.`,
+        `Endereço de correspondência: ${ctx.address}. Contato para privacidade: ${formatLegalContactChannels(ctx)}.`,
       ],
     },
     {
@@ -217,7 +230,7 @@ export function getTermsSections(ctx: LegalContext): LegalSection[] {
       id: "contato-termos",
       title: "9. Contato",
       paragraphs: [
-        `Dúvidas sobre estes termos: ${ctx.email} | ${ctx.phone} | ${ctx.address}.`,
+        `Dúvidas sobre estes termos: ${formatLegalContactChannels(ctx)}.`,
         `Última atualização: ${ctx.lastUpdated}.`,
       ],
     },
@@ -329,7 +342,7 @@ export function getAboutSections(ctx: LegalContext): LegalSection[] {
         ctx.cnpj ? `CNPJ: ${ctx.cnpj}.` : "",
         `Site: ${ctx.origin}`,
         `Endereço: ${ctx.address}`,
-        `E-mail: ${ctx.email} | Telefone: ${ctx.phone}`,
+        formatLegalContactChannels(ctx),
         `Horário de atendimento: ${ctx.businessHours}.`,
       ].filter(Boolean),
     },

@@ -6,7 +6,8 @@ const privePillarsHref = "/#pilares";
 const priveAccessHref = "/#acesso";
 const isPrive = siteConfig.id === "prive";
 
-const telHref = `tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`;
+const { email, address, phone, linkedin, github } = siteConfig.contact;
+const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : null;
 
 const headingClass = isPrive
   ? "font-semibold mb-4 text-amber-400 text-base tracking-wide font-[family-name:Playfair_Display,serif]"
@@ -280,18 +281,47 @@ const socialClass = isPrive
         </h3>
         <ul class="space-y-3 text-sm">
           <li>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              class={linkClass}
-            >
-              {siteConfig.contact.email}
+            <a href={`mailto:${email}`} class={linkClass}>
+              {email}
             </a>
           </li>
-          <li>
-            <a href={telHref} class={linkClass}>
-              {siteConfig.contact.phone}
-            </a>
-          </li>
+          {
+            linkedin && (
+              <li>
+                <a
+                  href={linkedin}
+                  rel="noopener noreferrer me"
+                  target="_blank"
+                  class={linkClass}
+                >
+                  LinkedIn
+                </a>
+              </li>
+            )
+          }
+          {
+            github && (
+              <li>
+                <a
+                  href={github}
+                  rel="noopener noreferrer me"
+                  target="_blank"
+                  class={linkClass}
+                >
+                  GitHub
+                </a>
+              </li>
+            )
+          }
+          {
+            telHref && phone && (
+              <li>
+                <a href={telHref} class={linkClass}>
+                  {phone}
+                </a>
+              </li>
+            )
+          }
           <li
             class:list={[
               isPrive ? "text-amber-100/90" : "",
@@ -299,7 +329,7 @@ const socialClass = isPrive
               !isPrive && siteConfig.id !== "techcorp" ? "text-gray-400" : "",
             ]}
           >
-            {siteConfig.contact.address}
+            {address}
           </li>
         </ul>
       </div>

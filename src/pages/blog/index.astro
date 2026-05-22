@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import SeoBreadcrumbs from "../../components/SeoBreadcrumbs.astro";
 import { getSitePosts } from "../../lib/content";
 import "../../styles/global.css";
@@ -232,41 +233,13 @@ const filteredPosts = posts;
           </div>
         </section>
 
-        <!-- Newsletter CTA -->
-        <section
-          class="bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-xl p-8 text-center"
-        >
-          <h2 class="text-2xl font-bold mb-4">
-            Receba {siteConfig.leadMagnet}
-          </h2>
-          <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-            Cadastre-se e receba nosso {siteConfig.leadMagnet.toLowerCase()} gratuito
-            + dicas exclusivas de {
-              siteConfig.contentFolder === "finops"
-                ? "FinOps"
-                : siteConfig.contentFolder === "devsec"
-                  ? "segurança"
-                  : siteConfig.contentFolder === "prive"
-                    ? "luxo e experiências premium"
-                    : "IA"
-            }.
-          </p>
-          <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="seu@email.com"
-              class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-brand-primary focus:border-brand-primary outline-none"
-            />
-            <button
-              type="submit"
-              class="bg-brand-secondary hover:opacity-90 text-gray-900 font-bold py-3 px-6 rounded transition-colors"
-            >
-              {siteConfig.contentFolder === "prive"
-                ? "Quero receber"
-                : "Baixar Agora"}
-            </button>
-          </form>
-        </section>
+        <NewsletterSignup
+          siteId={siteConfig.id}
+          siteName={siteConfig.name}
+          leadMagnet={siteConfig.leadMagnet}
+          interestArea={`${siteConfig.id}-blog`}
+          source="blog-index"
+        />
       </header>
     </div>
   </div>

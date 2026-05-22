@@ -48,7 +48,8 @@ export default function FinOpsCalculator() {
         },
         body: JSON.stringify({
           email,
-          interest_area: "AWS Lambda",
+          site_id: "finops",
+          interest_area: "finops:calculator",
           source_post: "como-economizar-lambda",
         }),
       });

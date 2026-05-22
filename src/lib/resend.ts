@@ -1,4 +1,6 @@
 import { Resend } from "resend";
+import type { SiteConfig } from "../sites/config";
+import { getSiteById } from "../sites/config";
 
 const resendApiKey = import.meta.env.RESEND_API_KEY || "re_placeholder_key";
 const resend = new Resend(resendApiKey);
@@ -7,10 +9,10 @@ interface EmailOptions {
   to: string;
   subject: string;
   html: string;
+  from?: string;
 }
 
-export async function sendEmail({ to, subject, html }: EmailOptions) {
-  // Se não tiver API key, apenas simula o envio
+export async function sendEmail({ to, subject, html, from }: EmailOptions) {
   if (!import.meta.env.RESEND_API_KEY) {
     console.log("📧 Email simulado:", { to, subject });
     return { success: true, data: { id: "simulated" } };
@@ -18,7 +20,7 @@ export async function sendEmail({ to, subject, html }: EmailOptions) {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: "FinOps Pro <noreply@finopspro.com>",
+      from: from ?? "FinOps Pro <noreply@finopspro.com>",
       to: [to],
       subject,
       html,
@@ -36,81 +38,91 @@ export async function sendEmail({ to, subject, html }: EmailOptions) {
   }
 }
 
-// Template para o email de boas-vindas com o lead magnet
-export function generateWelcomeEmail(interestArea: string) {
-  const subject = "Seu Script de Auditoria FinOps Está Pronto!";
+function finopsWelcomeHtml(siteName: string, leadMagnet: string): string {
+  return `
+    <p>Obrigado por se cadastrar em <strong>${siteName}</strong>.</p>
+    <p>Seu material: <strong>${leadMagnet}</strong> — script e checklist para auditar custos em AWS e aplicar boas práticas de FinOps.</p>
+    <h3>Próximos passos</h3>
+    <ol>
+      <li>Execute o script no ambiente AWS</li>
+      <li>Priorize recursos ociosos e instâncias superdimensionadas</li>
+      <li>Acompanhe a economia por 30 dias</li>
+    </ol>
+    <p>Enquanto isso, explore o blog: calculadora de ROI, comparativos EC2 e guias técnicos.</p>
+  `;
+}
+
+function priveWelcomeHtml(siteName: string, leadMagnet: string): string {
+  return `
+    <p>Obrigado pelo interesse em <strong>${siteName}</strong>.</p>
+    <p>Registramos sua solicitação: <strong>${leadMagnet}</strong>.</p>
+    <p>Nossa equipe curadora analisa cada pedido com discrição. Se houver fit, entraremos em contato pelo e-mail informado.</p>
+    <p>Enquanto isso, explore o blog com destinos, experiências e guias editoriais.</p>
+  `;
+}
+
+function defaultWelcomeHtml(siteName: string, leadMagnet: string): string {
+  return `
+    <p>Obrigado por se cadastrar em <strong>${siteName}</strong>.</p>
+    <p>Você solicitou: <strong>${leadMagnet}</strong>.</p>
+    <p>Em breve enviaremos novidades e conteúdos selecionados para você.</p>
+  `;
+}
+
+export function generateWelcomeEmail(
+  site: Pick<SiteConfig, "id" | "name" | "domain" | "leadMagnet">,
+  interestArea?: string,
+): { subject: string; html: string; from: string } {
+  const area = interestArea?.trim() || site.id;
+
+  let inner = defaultWelcomeHtml(site.name, site.leadMagnet);
+  let subject = `Bem-vindo(a) — ${site.name}`;
+
+  if (site.id === "finops" || area.includes("finops")) {
+    inner = finopsWelcomeHtml(site.name, site.leadMagnet);
+    subject = `${site.leadMagnet} — ${site.name}`;
+  } else if (site.id === "prive" || area.includes("prive")) {
+    inner = priveWelcomeHtml(site.name, site.leadMagnet);
+    subject = `Solicitação recebida — ${site.name}`;
+  }
 
   const html = `
     <!DOCTYPE html>
-    <html>
+    <html lang="pt-BR">
     <head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>FinOps Pro - Script de Auditoria</title>
+      <title>${subject}</title>
       <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0B0E14; color: #E5E7EB; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #161B22; border-radius: 12px; padding: 40px; }
-        .header { text-align: center; margin-bottom: 30px; }
-        .logo { font-size: 24px; font-weight: bold; color: #06B6D4; margin-bottom: 10px; }
-        .title { font-size: 28px; font-weight: bold; color: white; margin-bottom: 20px; }
-        .content { line-height: 1.6; margin-bottom: 30px; }
-        .button { display: inline-block; background-color: #06B6D4; color: #0B0E14; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 20px 0; }
-        .code-block { background-color: #0B0E14; border: 1px solid #374151; border-radius: 6px; padding: 20px; margin: 20px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
-        .footer { text-align: center; color: #9CA3AF; font-size: 14px; margin-top: 30px; }
+        body { font-family: Inter, system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+        .container { max-width: 560px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 32px; }
+        h3 { color: #fff; margin-top: 24px; }
+        a { color: #38bdf8; }
+        .footer { margin-top: 32px; font-size: 13px; color: #94a3b8; text-align: center; }
       </style>
     </head>
     <body>
       <div class="container">
-        <div class="header">
-          <div class="logo">FinOps Pro</div>
-          <div class="title">Seu Script de Auditoria ${interestArea}</div>
-        </div>
-        
-        <div class="content">
-          <p>Olá!</p>
-          <p>Obrigado por baixar nosso script de auditoria FinOps. Este material foi desenvolvido para ajudar você a identificar oportunidades de economia na sua infraestrutura de nuvem.</p>
-          
-          <h3>O que você recebe:</h3>
-          <ul>
-            <li>✅ Script completo de auditoria</li>
-            <li>✅ Guia de implementação passo a passo</li>
-            <li>✅ Checklist de melhores práticas</li>
-            <li>✅ Acesso a conteúdos exclusivos</li>
-          </ul>
-          
-          <p>Use o script abaixo para começar:</p>
-          
-          <div class="code-block">
-#!/bin/bash<br>
-# AWS Cost Audit Script<br>
-# Identifica recursos não utilizados e oportunidades de economia<br><br>
-aws ec2 describe-instances --query 'Reservations[?Instances[0].State.Name!=&quot;running&quot;]' --output table<br>
-aws rds describe-db-instances --query 'DBInstances[?DBInstanceStatus!=&quot;available&quot;]' --output table<br>
-aws s3api list-buckets --query 'Buckets[*].Name'<br><br>
-echo "Audit completo! Verifique os recursos acima."
-          </div>
-          
-          <p><a href="#" class="button">Baixar Script Completo</a></p>
-          
-          <h3>Próximos passos:</h3>
-          <ol>
-            <li>Execute o script em seu ambiente AWS</li>
-            <li>Analise os recursos identificados</li>
-            <li>Implemente as otimizações recomendadas</li>
-            <li>Monitore os resultados por 30 dias</li>
-          </ol>
-          
-          <p>Em breve enviaremos mais dicas exclusivas de FinOps para maximizar sua economia!</p>
-        </div>
-        
+        <p style="font-size: 20px; font-weight: 700; color: #fff;">${site.name}</p>
+        ${inner}
+        <p><a href="https://${site.domain}/blog">Visitar o blog</a></p>
         <div class="footer">
-          <p>FinOps Pro - Otimização Inteligente de Custos de Nuvem</p>
-          <p>Se não quiser mais receber nossos emails, pode cancelar a qualquer momento.</p>
+          <p>${site.name} · <a href="https://${site.domain}/privacidade">Privacidade</a></p>
         </div>
       </div>
     </body>
     </html>
   `;
 
-  return { subject, html };
+  const from =
+    site.id === "prive"
+      ? "Universo Privê <noreply@finopspro.com.br>"
+      : "FinOps Pro <noreply@finopspro.com.br>";
+
+  return { subject, html, from };
+}
+
+export function resolveSiteForEmail(siteId?: string): SiteConfig | null {
+  if (!siteId?.trim()) return getSiteById("finops");
+  return getSiteById(siteId.trim());
 }

@@ -1,0 +1,153 @@
+---
+interface Props {
+  siteId: string;
+  siteName: string;
+  leadMagnet: string;
+  /** Área de interesse salva no lead (ex.: finops-blog) */
+  interestArea?: string;
+  source?: string;
+  buttonLabel?: string;
+  class?: string;
+}
+
+const {
+  siteId,
+  siteName,
+  leadMagnet,
+  interestArea,
+  source = "blog-newsletter",
+  buttonLabel,
+  class: className = "",
+} = Astro.props;
+
+const submitLabel =
+  buttonLabel ??
+  (siteId === "prive" ? "Quero receber" : "Baixar material grátis");
+---
+
+<section
+  class:list={[
+    "newsletter-signup bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-xl p-8 text-center",
+    className,
+  ]}
+  data-newsletter-signup
+  data-site-id={siteId}
+>
+  <h2 class="text-2xl font-bold mb-4">
+    Receba {leadMagnet}
+  </h2>
+  <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
+    Cadastre-se em {siteName} e receba o material gratuito no e-mail, além de
+    novidades do blog.
+  </p>
+
+  <form
+    class="newsletter-signup__form flex flex-col md:flex-row gap-4 max-w-md mx-auto"
+    novalidate
+  >
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="seu@email.com"
+      class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-brand-primary focus:border-brand-primary outline-none"
+      aria-label="Seu e-mail"
+    />
+    <button
+      type="submit"
+      class="newsletter-signup__submit bg-brand-secondary hover:opacity-90 text-gray-900 font-bold py-3 px-6 rounded transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      {submitLabel}
+    </button>
+  </form>
+
+  <p
+    class="newsletter-signup__message text-sm mt-4 min-h-[1.25rem]"
+    role="status"
+    aria-live="polite"
+  ></p>
+
+  <p class="text-caption mt-3 max-w-lg mx-auto">
+    Ao cadastrar, você concorda em receber e-mails de {siteName}. Cancele quando
+    quiser. <a href="/privacidade" class="text-brand-primary hover:underline"
+      >Privacidade</a
+    >.
+  </p>
+</section>
+
+<script define:vars={{ siteId, interestArea: interestArea ?? siteId, source }}>
+  function initNewsletterForms() {
+    document.querySelectorAll("[data-newsletter-signup]").forEach((root) => {
+      const form = root.querySelector(".newsletter-signup__form");
+      const messageEl = root.querySelector(".newsletter-signup__message");
+      const submitBtn = root.querySelector(".newsletter-signup__submit");
+      const input = root.querySelector('input[type="email"]');
+
+      if (!form || !messageEl || !submitBtn || !input) return;
+      if (form.dataset.newsletterBound === "1") return;
+      form.dataset.newsletterBound = "1";
+
+      const site = root.dataset.siteId || siteId;
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = input.value.trim();
+        if (!email || !email.includes("@")) {
+          messageEl.textContent = "Informe um e-mail válido.";
+          messageEl.className =
+            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-amber-400";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        messageEl.textContent = "Enviando…";
+        messageEl.className =
+          "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-gray-300";
+
+        try {
+          const response = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email,
+              site_id: site,
+              interest_area: interestArea || site,
+              source_post: source,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            const msg =
+              response.status === 409
+                ? "Este e-mail já está cadastrado."
+                : data.error || "Não foi possível cadastrar.";
+            throw new Error(msg);
+          }
+
+          messageEl.textContent =
+            data.message ||
+            "Cadastro realizado! Verifique sua caixa de entrada.";
+          messageEl.className =
+            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-brand-secondary";
+          input.value = "";
+        } catch (error) {
+          messageEl.textContent =
+            error instanceof Error
+              ? error.message
+              : "Erro ao cadastrar. Tente novamente.";
+          messageEl.className =
+            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-red-400";
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    });
+  }
+
+  initNewsletterForms();
+  document.addEventListener("astro:page-load", initNewsletterForms);
+</script>

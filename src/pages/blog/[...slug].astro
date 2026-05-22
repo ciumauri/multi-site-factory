@@ -4,9 +4,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SeoBreadcrumbs from "../../components/SeoBreadcrumbs.astro";
 import { resolvePostAuthor } from "../../lib/author";
 import AuthorByline from "../../components/AuthorByline.astro";
+import PostShare from "../../components/PostShare.astro";
+import NewsletterSignup from "../../components/NewsletterSignup.astro";
+import { extractPostExcerpt } from "../../lib/share";
 import {
+  absoluteUrl,
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
+  getSiteOrigin,
 } from "../../lib/seo";
 import "../../styles/global.css";
 
@@ -31,6 +36,9 @@ if (!entry.id.includes(siteConfig.contentFolder)) {
 
 const postSlug = entry.id.split("/").pop()!;
 const postPath = `/blog/${postSlug}`;
+const shareUrl = absoluteUrl(getSiteOrigin(siteConfig), postPath);
+const postExcerpt =
+  typeof entry.body === "string" ? extractPostExcerpt(entry.body) : undefined;
 
 const relatedArticles = allEntries
   .filter(
@@ -138,6 +146,24 @@ const articleJsonLd = buildArticleJsonLd(siteConfig, {
       >
         <Content />
       </article>
+
+      <PostShare
+        url={shareUrl}
+        title={entry.data.title}
+        description={entry.data.description}
+        siteName={siteConfig.name}
+        excerpt={postExcerpt}
+        customLinkedInText={entry.data.linkedInShareText}
+      />
+
+      <NewsletterSignup
+        siteId={siteConfig.id}
+        siteName={siteConfig.name}
+        leadMagnet={siteConfig.leadMagnet}
+        interestArea={`${siteConfig.id}-blog`}
+        source={`post:${postSlug}`}
+        class="mb-16"
+      />
 
       <section class="mb-16">
         <h2 class="heading-2 text-center mb-12">Artigos Relacionados</h2>

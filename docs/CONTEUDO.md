@@ -210,9 +210,25 @@ Arquivos criados por `npm run sync-prices` ou geradores EC2 aparecem no CMS **so
 | `tags` | Filtros no blog + SEO interno |
 | `cloudProvider` | Badge FinOps (opcional no Privê) |
 | `noindex` | `true` = rascunho (fora do sitemap) |
+| `qualityChecklist` | Checklist no CMS (8 itens) antes de desmarcar rascunho |
+| `linkedInShareText` | Texto customizado para publicar no LinkedIn |
 | Corpo | Markdown/MDX (componentes React avançados exigem edição no IDE) |
 
 Template de referência: `docs/templates/blog-post.mdx`
+
+### Checklist de qualidade (CMS)
+
+No painel Decap, expanda **Checklist antes de publicar** e marque os 8 itens. Só então desative **Rascunho (não indexar)**. Isso não altera o site automaticamente — é controle editorial para engajamento e AdSense.
+
+### Newsletter no blog
+
+O formulário no final de `/blog` envia para `POST /api/subscribe`, grava o lead no Supabase e dispara e-mail de boas-vindas (Resend) conforme o site (FinOps vs Privê).
+
+Se o insert falhar por coluna ausente, rode no Supabase:
+
+```sql
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS site_id TEXT;
+```
 
 ---
 

@@ -14,6 +14,7 @@ export interface Lead {
   email: string;
   source_post?: string;
   interest_area: string;
+  site_id?: string;
   created_at?: string;
 }
 

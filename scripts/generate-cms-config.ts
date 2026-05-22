@@ -41,10 +41,11 @@ function blogFields(siteId: string, contentFolder: string): string {
   return `      - label: "Título"
         name: title
         widget: "string"
+        hint: "Promessa clara: número, %, ferramenta ou resultado (ex.: reduzir 40% em Lambda)"
       - label: "Descrição (SEO)"
         name: description
         widget: "text"
-        hint: "150–160 caracteres; aparece no Google e redes sociais"
+        hint: "150–160 caracteres; vira gancho no Google e no LinkedIn se o MDX tiver código"
       - label: "Data de publicação"
         name: pubDate
         widget: "datetime"
@@ -82,16 +83,35 @@ ${tagOptions}
         name: authorBio
         widget: "text"
         required: false
+      - label: "Texto para LinkedIn (opcional)"
+        name: linkedInShareText
+        widget: "text"
+        required: false
+        hint: "Substitui o rascunho automático (título + início + link). Deixe vazio para gerar automaticamente."
       - label: "Provedor / categoria (FinOps)"
         name: cloudProvider
         widget: "string"
         required: false
         hint: "Ex.: AWS, Multi-Cloud — deixe vazio no Privê"
+      - label: "Checklist antes de publicar"
+        name: qualityChecklist
+        widget: "object"
+        collapsed: true
+        required: false
+        fields:
+          - { label: "Título com promessa clara", name: clearTitle, widget: boolean, default: false }
+          - { label: "Descrição SEO 150–160 caracteres", name: seoDescription, widget: boolean, default: false }
+          - { label: "1º parágrafo em prosa (sem import/código)", name: proseIntro, widget: boolean, default: false }
+          - { label: "Um CTA claro no artigo", name: singleCta, widget: boolean, default: false }
+          - { label: "Conteúdo útil (~1500+ palavras)", name: minLength, widget: boolean, default: false }
+          - { label: "Imagem OG (post pilar)", name: ogImageIfPillar, widget: boolean, default: false }
+          - { label: "2–3 tags corretas", name: tagsSet, widget: boolean, default: false }
+          - { label: "LinkedIn planejado", name: linkedInPlanned, widget: boolean, default: false }
       - label: "Rascunho (não indexar)"
         name: noindex
         widget: "boolean"
-        default: false
-        hint: "Ativo = fora do sitemap até publicar"
+        default: true
+        hint: "Desmarque só com checklist completo — publicado entra no sitemap e no Google"
       - label: "Conteúdo"
         name: body
         widget: "markdown"`;

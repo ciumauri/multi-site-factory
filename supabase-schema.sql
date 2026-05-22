@@ -6,10 +6,14 @@ CREATE TABLE IF NOT EXISTS leads (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
   source_post TEXT, -- De qual post o lead veio
-  interest_area TEXT NOT NULL, -- Ex: 'AWS', 'Kubernetes', 'GCP'
+  interest_area TEXT NOT NULL, -- Ex: finops-blog, prive-blog, AWS
+  site_id TEXT, -- finops | prive | techcorp (multi-site)
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Migração se a tabela já existir sem site_id:
+-- ALTER TABLE leads ADD COLUMN IF NOT EXISTS site_id TEXT;
 
 -- Tabela de Cliques em Afiliados (Para você saber o que dá dinheiro)
 CREATE TABLE IF NOT EXISTS affiliate_clicks (
@@ -24,6 +28,7 @@ CREATE TABLE IF NOT EXISTS affiliate_clicks (
 CREATE INDEX IF NOT EXISTS idx_leads_email ON leads(email);
 CREATE INDEX IF NOT EXISTS idx_leads_interest_area ON leads(interest_area);
 CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads(created_at);
+CREATE INDEX IF NOT EXISTS idx_leads_site_id ON leads(site_id);
 CREATE INDEX IF NOT EXISTS idx_affiliate_tool_name ON affiliate_clicks(tool_name);
 
 -- Trigger para atualizar updated_at

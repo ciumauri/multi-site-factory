@@ -1,80 +1,115 @@
-import type { APIRoute } from 'astro';
-import { supabase, type Lead } from '../../lib/supabase';
-import { sendEmail, generateWelcomeEmail } from '../../lib/resend';
-
-export const POST: APIRoute = async ({ request }) => {
+import type { APIRoute } from "astro";
+import { supabase, type Lead } from "../../lib/supabase";
+import {
+  generateWelcomeEmail,
+  resolveSiteForEmail,
+  sendEmail,
+} from "../../lib/resend";
+export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    const { email, interest_area = 'general', source_post } = await request.json();
+    const body = await request.json();
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const siteIdFromBody =
+      typeof body.site_id === "string" ? body.site_id.trim() : "";
+    const interestArea =
+      typeof body.interest_area === "string"
+        ? body.interest_area.trim()
+        : "general";
+    const sourcePost =
+      typeof body.source_post === "string" ? body.source_post : undefined;
 
-    // Validação básica
-    if (!email || !email.includes('@')) {
-      return new Response(
-        JSON.stringify({ error: 'Email inválido' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
+    if (!email || !email.includes("@")) {
+      return new Response(JSON.stringify({ error: "E-mail inválido" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
-    // Salvar no Supabase
+    const site =
+      resolveSiteForEmail(siteIdFromBody) || locals.siteConfig || null;
+
+    if (!site) {
+      return new Response(JSON.stringify({ error: "Site não encontrado" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const interestWithSite = interestArea.includes(site.id)
+      ? interestArea
+      : `${site.id}:${interestArea}`;
+
     const lead: Partial<Lead> = {
       email,
-      interest_area,
-      source_post,
+      interest_area: interestWithSite,
+      source_post: sourcePost,
+      site_id: site.id,
     };
 
-    const { data, error } = await supabase
-      .from('leads')
-      .insert([lead])
-      .select();
+    let { data, error } = await supabase.from("leads").insert([lead]).select();
+
+    if (error?.message?.includes("site_id")) {
+      const { site_id: _removed, ...leadWithoutSiteId } = lead;
+      ({ data, error } = await supabase
+        .from("leads")
+        .insert([leadWithoutSiteId])
+        .select());
+    }
 
     if (error) {
-      console.error('Error saving lead:', error);
+      console.error("Error saving lead:", error);
+      const isDuplicate = error.code === "23505";
       return new Response(
-        JSON.stringify({ error: 'Erro ao salvar email' }),
-        { status: 500, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({
+          error: isDuplicate
+            ? "Este e-mail já está cadastrado."
+            : "Erro ao salvar e-mail. Tente novamente.",
+        }),
+        { status: isDuplicate ? 409 : 500, headers: { "Content-Type": "application/json" } },
       );
     }
 
-    // Enviar email com o lead magnet
-    const { subject, html } = generateWelcomeEmail(interest_area);
+    const { subject, html, from } = generateWelcomeEmail(site, interestArea);
     const emailResult = await sendEmail({
       to: email,
       subject,
       html,
+      from,
     });
 
     if (!emailResult.success) {
-      console.error('Error sending welcome email:', emailResult.error);
-      // Não falhar completamente se o email não for enviado
+      console.error("Error sending welcome email:", emailResult.error);
     }
 
-    // Registrar clique em afiliado (se houver)
-    if (interest_area === 'aws') {
-      await supabase.rpc('increment_affiliate_click', {
-        tool_name: 'AWS Calculator'
+    if (site.id === "finops" && interestArea.includes("aws")) {
+      await supabase.rpc("increment_affiliate_click", {
+        tool_name: "AWS Calculator",
       });
     }
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
+      JSON.stringify({
+        success: true,
         lead: data?.[0],
-        message: 'Email cadastrado com sucesso! Verifique sua caixa de entrada.'
+        message:
+          site.id === "prive"
+            ? "Obrigado! Analisaremos seu pedido e responderemos por e-mail."
+            : "Cadastro realizado! Verifique sua caixa de entrada (e spam).",
       }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
+      { status: 200, headers: { "Content-Type": "application/json" } },
     );
-
   } catch (error) {
-    console.error('Error in subscribe API:', error);
-    return new Response(
-      JSON.stringify({ error: 'Erro interno do servidor' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+    console.error("Error in subscribe API:", error);
+    return new Response(JSON.stringify({ error: "Erro interno do servidor" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 };
 
 export const GET: APIRoute = () => {
-  return new Response(
-    JSON.stringify({ error: 'Método não permitido' }),
-    { status: 405, headers: { 'Content-Type': 'application/json' } }
-  );
+  return new Response(JSON.stringify({ error: "Método não permitido" }), {
+    status: 405,
+    headers: { "Content-Type": "application/json" },
+  });
 };

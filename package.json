@@ -3,14 +3,14 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "npm run generate-cms && astro dev",
     "cms:proxy": "npx decap-server",
     "start": "astro dev",
     "generate-cms": "tsx scripts/generate-cms-config.ts",
-    "build": "npm run generate-cms && astro build",
+    "build": "astro build",
     "build:check": "npm run generate-cms && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -21,7 +21,6 @@
     "validate-config": "tsx -e \"import { SITES_CONFIG } from './src/sites/config'; console.log('✅ Configuração válida para', Object.keys(SITES_CONFIG).length, 'sites');\""
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
     "@astrojs/mdx": "^5.0.3",
     "@astrojs/react": "^5.0.1",
     "@astrojs/vercel": "^10.0.3",
@@ -41,6 +40,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.8",
     "tsx": "^4.21.0"
   }
 }

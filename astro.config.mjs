@@ -10,7 +10,9 @@ export default defineConfig({
     plugins: [tailwind()],
   },
   output: 'server',
-  adapter: vercel(),
+  adapter: vercel({
+    maxDuration: 60,
+  }),
   // URLs canônicas e sitemap são por domínio em src/lib/seo.ts (multi-site)
   site: 'https://universoprive.com.br',
 });

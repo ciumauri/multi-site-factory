@@ -1,0 +1,11 @@
+.git
+.cursor
+.agent-transcripts
+**/*.md
+!README.md
+src/scripts
+scripts/generate-prive-seo.ts
+scripts/generate-site.ts
+ROADMAP.md
+SYSTEM_INSTRUCTIONS.md
+docs

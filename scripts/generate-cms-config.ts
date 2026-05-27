@@ -25,10 +25,8 @@ const repo =
   process.env.GITHUB_REPOSITORY?.trim() ||
   "ciumauri/multi-site-factory";
 
-const branch =
-  process.env.CMS_GITHUB_BRANCH?.trim() ||
-  process.env.VERCEL_GIT_COMMIT_REF?.trim() ||
-  "main";
+/** Branch do conteúdo no GitHub — não usar VERCEL_GIT_COMMIT_REF (evita loop CMS/deploy em previews). */
+const branch = process.env.CMS_GITHUB_BRANCH?.trim() || "main";
 
 const oauthBaseUrl = (
   process.env.CMS_OAUTH_BASE_URL?.trim() || "https://finopspro.com.br"

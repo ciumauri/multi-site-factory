@@ -195,6 +195,11 @@ export function getGoogleSiteVerification(
   return undefined;
 }
 
+export function getAdsenseClientId(site: SiteConfig): string | undefined {
+  const id = site.seo?.adsenseClientId?.trim();
+  return id || undefined;
+}
+
 export async function collectSitemapUrls(
   site: SiteConfig,
 ): Promise<SitemapUrl[]> {

@@ -7,6 +7,7 @@ import {
   buildJsonLdGraph,
   buildWebsiteJsonLd,
   getDefaultOgImage,
+  getAdsenseClientId,
   getGoogleSiteVerification,
   getSiteOrigin,
   resolveOgImageUrl,
@@ -46,6 +47,7 @@ const siteOrigin = getSiteOrigin(siteConfig);
 const canonicalUrl = absoluteUrl(siteOrigin, Astro.url.pathname);
 const ogImageUrl = resolveOgImageUrl(siteOrigin, image);
 const googleSiteVerification = getGoogleSiteVerification(siteConfig);
+const adsenseClientId = getAdsenseClientId(siteConfig);
 
 const jsonLdScript = buildJsonLdGraph(
   buildWebsiteJsonLd(siteConfig, description),
@@ -80,6 +82,15 @@ const themeCssVars = [
         <meta
           name="google-site-verification"
           content={googleSiteVerification}
+        />
+      )
+    }
+    {
+      adsenseClientId && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+          crossorigin="anonymous"
         />
       )
     }

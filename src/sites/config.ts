@@ -37,6 +37,8 @@ export interface SiteConfig {
     googleSiteVerification?: string;
     /** Imagem OG padrão (1200×630 em /public), ex: /og/universoprive.png */
     defaultOgImage?: string;
+    /** Publisher ID do Google AdSense (ex.: ca-pub-7230313630665330) */
+    adsenseClientId?: string;
   };
   /** Redator padrão do blog (Google AdSense / E-E-A-T) */
   author: {
@@ -146,6 +148,7 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/universoprive.png",
+      adsenseClientId: "ca-pub-7230313630665330",
     },
     author: {
       ...SHARED_AUTHOR_BASE,

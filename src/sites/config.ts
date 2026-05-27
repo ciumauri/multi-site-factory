@@ -76,6 +76,9 @@ const SHARED_CONTACT = {
   github: "https://github.com/ciumauri",
 } as const;
 
+/** Conta AdSense compartilhada — cada site ativa em `seo.adsenseClientId` */
+const ADSENSE_PUBLISHER_ID = "ca-pub-7230313630665330";
+
 export const SITES_CONFIG: Record<string, SiteConfig> = {
   "finopspro.com.br": {
     id: "finops",
@@ -106,6 +109,7 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/finops.png",
+      adsenseClientId: ADSENSE_PUBLISHER_ID,
     },
     author: {
       ...SHARED_AUTHOR_BASE,
@@ -148,7 +152,7 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     },
     seo: {
       defaultOgImage: "/og/universoprive.png",
-      adsenseClientId: "ca-pub-7230313630665330",
+      adsenseClientId: ADSENSE_PUBLISHER_ID,
     },
     author: {
       ...SHARED_AUTHOR_BASE,

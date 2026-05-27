@@ -3,6 +3,25 @@ import { getSiteByDomain } from "./sites/config";
 import type { SiteConfig } from "./sites/config";
 import { isRouteAllowedForSite } from "./lib/seo";
 
+/** Host inválido (ex.: placeholder `{host}` no Vercel) não deve sobrescrever o Host real. */
+function resolveRequestHostname(
+  forwardedHost: string,
+  requestHostname: string,
+): string {
+  const candidates = [
+    forwardedHost.split(",")[0]?.trim() ?? "",
+    requestHostname.trim(),
+  ];
+
+  for (const raw of candidates) {
+    const host = raw.split(":")[0]?.toLowerCase() ?? "";
+    if (!host || host.includes("{") || host.includes("}")) continue;
+    if (host.includes(".")) return host;
+  }
+
+  return requestHostname.toLowerCase();
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   // Para Vercel, usar x-forwarded-host primeiro
   const hostHeader =
@@ -11,10 +30,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     "";
 
   const url = new URL(context.request.url);
-  // x-forwarded-host pode ter vários hosts separados por vírgula; usar o primeiro
-  const firstHost = hostHeader.split(",")[0]?.trim() || "";
-  const hostname =
-    firstHost.split(":")[0]?.toLowerCase() || url.hostname.toLowerCase();
+  const hostname = resolveRequestHostname(hostHeader, url.hostname);
 
   // Para desenvolvimento local, usa FinOps Pro (ou defina PUBLIC_DEV_SITE_DOMAIN)
   const devSite =

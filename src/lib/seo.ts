@@ -200,6 +200,21 @@ export function getAdsenseClientId(site: SiteConfig): string | undefined {
   return id || undefined;
 }
 
+/** ID no formato ads.txt (pub-XXXXXXXX), a partir de ca-pub-XXXXXXXX. */
+export function getAdsensePubId(site: SiteConfig): string | undefined {
+  const clientId = getAdsenseClientId(site);
+  if (!clientId) return undefined;
+  if (/^pub-/i.test(clientId)) return clientId;
+  if (/^ca-pub-/i.test(clientId)) return clientId.replace(/^ca-/i, "");
+  return `pub-${clientId}`;
+}
+
+export function buildAdsTxt(site: SiteConfig): string | null {
+  const pubId = getAdsensePubId(site);
+  if (!pubId) return null;
+  return `google.com, ${pubId}, DIRECT, f08c47fec0942fa0`;
+}
+
 export async function collectSitemapUrls(
   site: SiteConfig,
 ): Promise<SitemapUrl[]> {
@@ -295,6 +310,12 @@ export function buildRobotsTxt(origin: string): string {
     "Allow: /",
     "Disallow: /api/",
     "Disallow: /admin/",
+    "",
+    "User-agent: Mediapartners-Google",
+    "Allow: /",
+    "",
+    "User-agent: Google-Display-Ads-Bot",
+    "Allow: /",
     "",
     `Sitemap: ${absoluteUrl(origin, "/sitemap.xml")}`,
   ].join("\n");

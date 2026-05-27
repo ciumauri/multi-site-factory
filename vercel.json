@@ -7,15 +7,6 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "x-forwarded-host",
-          "value": "{host}"
-        }
-      ]
-    },
-    {
       "source": "/admin",
       "headers": [
         {

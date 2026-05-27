@@ -4,7 +4,7 @@ import {
   COOKIE_CONSENT_STORAGE_KEY,
   COOKIE_CONSENT_VERSION,
   type CookieConsentState,
-} from "../lib/cookie-consent";
+} from "./cookie-consent";
 
 declare global {
   interface Window {
@@ -160,7 +160,6 @@ function getElements(root: HTMLElement) {
   };
 }
 
-/** LGPD: opcionais desmarcados por padrão na primeira escolha. */
 function setOptionalCheckboxes(
   el: ReturnType<typeof getElements>,
   useSavedPreferences: boolean,

@@ -3,7 +3,8 @@
 .agent-transcripts
 **/*.md
 !README.md
-src/scripts
+src/scripts/fetch-aws-prices.ts
+src/scripts/generate-p-seo.ts
 scripts/generate-prive-seo.ts
 scripts/generate-site.ts
 ROADMAP.md

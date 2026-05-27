@@ -2,6 +2,7 @@
 import CookieConsent from "../components/CookieConsent.astro";
 import DynamicHeader from "../components/DynamicHeader.astro";
 import DynamicFooter from "../components/DynamicFooter.astro";
+import { getSiteBrandAssets } from "../lib/brand";
 import {
   absoluteUrl,
   buildJsonLdGraph,
@@ -48,6 +49,7 @@ const canonicalUrl = absoluteUrl(siteOrigin, Astro.url.pathname);
 const ogImageUrl = resolveOgImageUrl(siteOrigin, image);
 const googleSiteVerification = getGoogleSiteVerification(siteConfig);
 const adsenseClientId = getAdsenseClientId(siteConfig);
+const brand = getSiteBrandAssets(siteConfig);
 
 const jsonLdScript = buildJsonLdGraph(
   buildWebsiteJsonLd(siteConfig, description),
@@ -80,7 +82,20 @@ const themeCssVars = [
         </>
       )
     }
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      brand.favicons.map((icon) => (
+        <link
+          rel={icon.rel}
+          href={icon.href}
+          {...(icon.type ? { type: icon.type } : {})}
+          {...(icon.sizes ? { sizes: icon.sizes } : {})}
+        />
+      ))
+    }
+    {brand.manifest && <link rel="manifest" href={brand.manifest} />}
+    {brand.themeColor && (
+      <meta name="theme-color" content={brand.themeColor} />
+    )}
     <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} — Blog`} href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

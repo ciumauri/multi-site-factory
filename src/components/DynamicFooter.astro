@@ -1,5 +1,6 @@
 ---
 import { LEGAL_FOOTER_LINKS } from "../lib/legal";
+import SiteLogo from "./SiteLogo.astro";
 
 const { siteConfig } = Astro.locals;
 const privePillarsHref = "/#pilares";
@@ -51,34 +52,9 @@ const socialClass = isPrive
     >
       <!-- Marca -->
       <div class:list={[isPrive ? "" : "md:col-span-2"]}>
-        <div class="flex items-center gap-2.5 mb-4">
-          <div
-            class:list={[
-              "rounded-lg flex items-center justify-center shrink-0",
-              isPrive ? "h-9 w-9 bg-linear-to-br from-amber-500 to-amber-600 ring-1 ring-amber-400/25" : "",
-              siteConfig.id === "techcorp"
-                ? "h-8 w-8 bg-linear-to-r from-purple-500 to-purple-600"
-                : "",
-              !isPrive && siteConfig.id !== "techcorp"
-                ? "h-8 w-8 bg-linear-to-r from-cyan-500 to-emerald-500"
-                : "",
-            ]}
-          >
-            <span class="text-gray-900 font-bold text-lg leading-none">
-              {siteConfig.logo.letter}
-            </span>
-          </div>
-          <span
-            class:list={[
-              "font-bold tracking-tight text-xl",
-              isPrive ? "text-amber-300 font-[family-name:Playfair_Display,serif]" : "",
-              siteConfig.id === "techcorp" ? "text-purple-400" : "",
-              !isPrive && siteConfig.id !== "techcorp" ? "text-white" : "",
-            ]}
-          >
-            {siteConfig.name}
-          </span>
-        </div>
+        <a href="/" class="flex items-center gap-2.5 mb-4 w-fit">
+          <SiteLogo variant="footer" />
+        </a>
         <p class:list={["mb-6 max-w-sm", bodyTextClass]}>
           {
             isPrive

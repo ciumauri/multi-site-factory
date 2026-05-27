@@ -1,4 +1,6 @@
 ---
+import SiteLogo from "./SiteLogo.astro";
+
 const { siteConfig } = Astro.locals;
 const privePillarsHref = "/#pilares";
 const priveAccessHref = "/#acesso";
@@ -18,38 +20,7 @@ const isPrive = siteConfig.id === "prive";
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-[1.125rem]">
     <div class="flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 shrink-0 min-w-0">
-        <div
-          class:list={[
-            "flex items-center justify-center rounded-lg shadow-sm shrink-0",
-            isPrive ? "h-9 w-9 md:h-10 md:w-10" : "h-8 w-8",
-            isPrive
-              ? "bg-linear-to-br from-amber-500 to-amber-600 ring-1 ring-amber-400/25"
-              : siteConfig.id === "techcorp"
-                ? "bg-linear-to-r from-purple-500 to-purple-600"
-                : "bg-linear-to-r from-cyan-500 to-emerald-500",
-          ]}
-        >
-          <span
-            class:list={[
-              "font-bold text-gray-900 leading-none",
-              isPrive ? "text-lg md:text-xl" : "text-lg",
-            ]}
-          >
-            {siteConfig.logo.letter}
-          </span>
-        </div>
-        <span
-          class:list={[
-            "font-bold tracking-tight truncate",
-            isPrive
-              ? "text-lg md:text-xl text-amber-300"
-              : siteConfig.id === "techcorp"
-                ? "text-xl text-purple-400"
-                : "text-xl text-white",
-          ]}
-        >
-          {siteConfig.name}
-        </span>
+        <SiteLogo variant="header" />
       </a>
 
       <div

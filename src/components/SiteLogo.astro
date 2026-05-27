@@ -1,0 +1,67 @@
+---
+import { getLogoSrc } from "../lib/brand";
+
+interface Props {
+  /** header = barra compacta; footer = mesma altura com mais largura */
+  variant?: "header" | "footer";
+}
+
+const { siteConfig } = Astro.locals;
+const { variant = "header" } = Astro.props;
+
+const logoSrc = getLogoSrc(siteConfig);
+const logoAlt = siteConfig.logo.alt ?? siteConfig.name;
+const isPrive = siteConfig.id === "prive";
+const isTechcorp = siteConfig.id === "techcorp";
+const imageClass =
+  variant === "header"
+    ? "h-11 md:h-14 w-auto max-w-[min(100%,15rem)] md:max-w-[18rem] object-contain object-left"
+    : "h-12 md:h-14 w-auto max-w-[min(100%,16rem)] md:max-w-[20rem] object-contain object-left";
+---
+
+{
+  logoSrc ? (
+    <img
+      src={logoSrc}
+      alt={logoAlt}
+      width={variant === "header" ? 240 : 260}
+      height={variant === "header" ? 56 : 56}
+      class={imageClass}
+      loading={variant === "header" ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : (
+    <>
+      <div
+        class:list={[
+          "flex items-center justify-center rounded-lg shadow-sm shrink-0",
+          variant === "header" && isPrive ? "h-9 w-9 md:h-10 md:w-10" : "h-8 w-8",
+          isPrive &&
+            "bg-linear-to-br from-amber-500 to-amber-600 ring-1 ring-amber-400/25",
+          isTechcorp && "bg-linear-to-r from-purple-500 to-purple-600",
+          !isPrive && !isTechcorp && "bg-linear-to-r from-cyan-500 to-emerald-500",
+        ]}
+      >
+        <span
+          class:list={[
+            "font-bold text-gray-900 leading-none",
+            isPrive && variant === "header" ? "text-lg md:text-xl" : "text-lg",
+          ]}
+        >
+          {siteConfig.logo.letter}
+        </span>
+      </div>
+      <span
+        class:list={[
+          "font-bold tracking-tight truncate",
+          isPrive && "text-lg md:text-xl text-amber-300",
+          isTechcorp && "text-xl text-purple-400",
+          !isPrive && !isTechcorp && "text-xl text-white",
+          isPrive && variant === "footer" && "font-[family-name:Playfair_Display,serif]",
+        ]}
+      >
+        {siteConfig.name}
+      </span>
+    </>
+  )
+}

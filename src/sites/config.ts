@@ -15,6 +15,9 @@ export interface SiteConfig {
   calculatorType: string;
   logo: {
     letter: string;
+    /** Logo completo em /public (ex.: /brand/finops/logo.png) */
+    src?: string;
+    alt?: string;
     icon?: string;
   };
   contact: {
@@ -96,6 +99,9 @@ export const SITES_CONFIG: Record<string, SiteConfig> = {
     calculatorType: "aws",
     logo: {
       letter: "F",
+      src: "/brand/finops/logo.png",
+      alt: "FinOps Pro — Cloud Financial Optimization",
+      icon: "/brand/finops/favicon-32x32.png",
     },
     contact: { ...SHARED_CONTACT },
     fonts: {

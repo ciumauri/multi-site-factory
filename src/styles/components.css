@@ -569,6 +569,212 @@
   border-color: rgb(75 85 99);
 }
 
+/* Newsletter / lead magnet (blog) */
+.newsletter-signup {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(55 65 81);
+}
+
+.newsletter-signup__inner {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid rgb(55 65 81);
+  border-radius: 1rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand-primary) 8%, rgb(17 24 39)),
+    color-mix(in srgb, var(--brand-secondary) 6%, rgb(15 23 42))
+  );
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .newsletter-signup__inner {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.newsletter-signup__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.newsletter-signup__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .newsletter-signup__title {
+    font-size: 1.625rem;
+  }
+}
+
+.newsletter-signup__desc {
+  margin: 0 auto 1.5rem;
+  max-width: 28rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(203 213 225);
+}
+
+.newsletter-signup__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .newsletter-signup__form {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+}
+
+.newsletter-signup__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+
+.newsletter-signup__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid rgb(75 85 99);
+  border-radius: 0.5rem;
+  background-color: rgb(15 23 42);
+  color: #f8fafc;
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.newsletter-signup__input::placeholder {
+  color: rgb(100 116 139);
+}
+
+.newsletter-signup__input:hover {
+  border-color: rgb(100 116 139);
+}
+
+.newsletter-signup__input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 25%, transparent);
+}
+
+.newsletter-signup__submit {
+  flex-shrink: 0;
+  min-height: 3rem;
+  width: 100%;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: none;
+}
+
+@media (min-width: 640px) {
+  .newsletter-signup__submit {
+    width: auto;
+    min-width: 11.5rem;
+  }
+}
+
+.newsletter-signup__submit:hover {
+  transform: none;
+}
+
+.newsletter-signup__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.newsletter-signup__message {
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.newsletter-signup__message[hidden] {
+  display: none;
+}
+
+.newsletter-signup__message--pending {
+  color: rgb(203 213 225);
+}
+
+.newsletter-signup__message--success {
+  color: var(--brand-secondary);
+}
+
+.newsletter-signup__message--warn {
+  color: rgb(251 191 36);
+}
+
+.newsletter-signup__message--error {
+  color: rgb(248 113 113);
+}
+
+.newsletter-signup__legal {
+  margin: 1rem auto 0;
+  max-width: 26rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: rgb(100 116 139);
+}
+
+.newsletter-signup__legal a {
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.newsletter-signup__legal a:hover {
+  color: var(--brand-secondary);
+}
+
+.site-prive .newsletter-signup__inner {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand-primary) 10%, rgb(10 10 10)),
+    rgb(10 10 10)
+  );
+  border-color: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+
+.site-prive .newsletter-signup__eyebrow {
+  color: var(--brand-primary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Autor / redator (AdSense, E-E-A-T) */
 .author-byline {
   margin-top: 1.5rem;

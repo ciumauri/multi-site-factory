@@ -11,20 +11,20 @@ const siteContent = {
   finops: {
     title: "FinOps Pro - Otimização de Custos de Nuvem",
     description:
-      "Guia completo para reduzir custos de AWS, Azure e GCP com estratégias de FinOps testadas por especialistas.",
+      "Guias práticos de FinOps e AWS para times no Brasil: auditoria de custos, EC2, Lambda e governança cloud.",
     heroTitle: "FinOps Pro",
     heroSubtitle:
-      "Reduza custos de nuvem em até 60% com estratégias técnicas que funcionam",
-    featuredTitle: "Como Economizar até 70% em Instâncias Lambda",
+      "Conteúdo técnico para reduzir desperdício na AWS com método — não só promessas",
+    featuredTitle: "Guia FinOps para AWS no Brasil",
     featuredDesc:
-      "Descubra estratégias práticas para reduzir custos em funções serverless sem comprometer performance. Guia completo com exemplos reais.",
+      "Plano de 30 dias para visibilidade, quick wins, Savings Plans e governança leve. Escrito por quem opera cloud no dia a dia.",
     calculatorTitle: "Calculadora de Economia Cloud",
     calculatorDesc:
-      "Nossa calculadora profissional analisa seu ambiente AWS e mostra exatamente quanto você pode economizar com estratégias de FinOps comprovadas.",
-    ctaTitle: "Pronto para Economizar?",
+      "Simule cenários On-Demand, Spot e uso parcial com preços de referência AWS antes de mudar produção.",
+    ctaTitle: "Quer o checklist completo?",
     ctaDesc:
-      "Baixe nosso script de auditoria gratuita e comece a identificar oportunidades de economia hoje mesmo.",
-    buttonText: "Baixar Script",
+      "Baixe o roteiro de auditoria de 30 dias e acompanhe artigos novos sobre FinOps no blog.",
+    buttonText: "Ver guias no blog",
   },
   prive: {
     title: "Universo Privê — O inventário invisível",
@@ -80,20 +80,20 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
           <section class="mb-12 md:mb-16">
             <div class="card-featured">
               <div class="flex items-center gap-3 mb-4">
-                <span class="badge-primary">AWS</span>
-                <span class="badge-secondary">EC2</span>
+                <span class="badge-primary">FinOps</span>
+                <span class="badge-secondary">AWS</span>
               </div>
               <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
                 {content.featuredTitle}
               </h2>
               <p class="text-gray-300 mb-6">{content.featuredDesc}</p>
               <div class="flex gap-2 flex-wrap mb-6">
-                <span class="badge-outline">Lambda</span>
                 <span class="badge-outline">Cost Optimization</span>
-                <span class="badge-outline">Serverless</span>
+                <span class="badge-outline">Governança</span>
+                <span class="badge-outline">Brasil</span>
               </div>
-              <a href="/blog/como-economizar-lambda" class="btn-primary">
-                Ler Artigo Completo
+              <a href="/blog/guia-finops-aws-brasil" class="btn-primary">
+                Ler guia completo
               </a>
             </div>
           </section>
@@ -181,7 +181,7 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                   </div>
                   <h4 class="text-lg font-bold tracking-tight mb-2">ROI Comprovado</h4>
                   <p class="text-gray-400 text-sm">
-                    Até 40% de redução de custos garantida
+                    Estimativas com preços públicos AWS — valide no seu ambiente
                   </p>
                 </div>
               </div>
@@ -199,25 +199,44 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
         </section>
 
         <section class="mb-12 md:mb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8">
+            Artigos e ferramentas
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="/blog/como-escolher-instancia-ec2-finops" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Escolher instância EC2</h3>
+              <p class="text-gray-400 text-sm">Framework de dimensionamento e modelos de compra.</p>
+            </a>
+            <a href="/comparar" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Comparador de preços EC2</h3>
+              <p class="text-gray-400 text-sm">Preços On-Demand por região, em tempo real no site.</p>
+            </a>
+            <a href="/blog/checklist-auditoria-custos-aws-30-dias" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Checklist de auditoria (30 dias)</h3>
+              <p class="text-gray-400 text-sm">Lista executável para encontrar desperdício na conta.</p>
+            </a>
+            <a href="/blog/como-economizar-lambda" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Otimizar AWS Lambda</h3>
+              <p class="text-gray-400 text-sm">Memória, Graviton, cold start e Provisioned Concurrency.</p>
+            </a>
+          </div>
+        </section>
+
+        <section class="mb-12 md:mb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-2xl p-6 md:p-10">
             <div class="text-center">
               <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">
                 {content.ctaTitle}
               </h2>
               <p class="text-gray-300 mb-8 max-w-2xl mx-auto">{content.ctaDesc}</p>
-              <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-                <input
-                  type="email"
-                  placeholder="seu@email.com"
-                  class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-primary focus:border-brand-primary outline-none transition-colors"
-                />
-                <button
-                  type="submit"
-                  class="bg-brand-secondary hover:bg-brand-secondary/80 text-gray-900 font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer !important"
-                >
+              <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/blog/checklist-auditoria-custos-aws-30-dias" class="btn-primary">
                   {content.buttonText}
-                </button>
-              </form>
+                </a>
+                <a href="/autor" class="btn-outline">
+                  Sobre o autor
+                </a>
+              </div>
             </div>
           </div>
         </section>

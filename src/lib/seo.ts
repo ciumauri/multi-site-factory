@@ -249,23 +249,8 @@ export async function collectSitemapUrls(
   }
 
   if (site.id === "finops") {
-    const pricesData = await import("../data/aws-prices.json");
-    const instanceTypes = [
-      ...new Set(
-        pricesData.default.instances.map(
-          (instance: { instanceType: string }) => instance.instanceType,
-        ),
-      ),
-    ];
-
-    for (const instanceType of instanceTypes) {
-      const param = instanceType.replace(".", "_");
-      urls.push({
-        loc: absoluteUrl(origin, `/comparar/${param}`),
-        changefreq: "monthly",
-        priority: 0.6,
-      });
-    }
+    // Páginas /comparar/{tipo} são ferramenta interativa; só indexamos o hub /comparar
+    // (evita centenas de URLs finas no sitemap — política AdSense / thin content).
   }
 
   return urls;

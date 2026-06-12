@@ -52,6 +52,7 @@ const hourlyForCalculator = usEastInstance
 <BaseLayout
   title={`Comparar Preços ${instanceType} - FinOps Pro`}
   description={`Análise completa de preços da instância ${instanceType} em todas as regiões AWS. Economize até ${Math.round(((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour) * 100)}% escolhendo a região certa.`}
+  noindex={true}
 >
   <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">

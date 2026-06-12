@@ -22,67 +22,73 @@ const {
 
 const submitLabel =
   buttonLabel ??
-  (siteId === "prive" ? "Quero receber" : "Baixar material grátis");
+  (siteId === "prive" ? "Quero receber" : "Receber material grátis");
 ---
 
 <section
-  class:list={[
-    "newsletter-signup bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 rounded-xl p-8 text-center",
-    className,
-  ]}
+  class:list={["newsletter-signup", className]}
   data-newsletter-signup
   data-site-id={siteId}
+  aria-labelledby="newsletter-signup-title"
 >
-  <h2 class="text-2xl font-bold mb-4">
-    Receba {leadMagnet}
-  </h2>
-  <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-    Cadastre-se em {siteName} e receba o material gratuito no e-mail, além de
-    novidades do blog.
-  </p>
+  <div class="newsletter-signup__inner">
+    <p class="newsletter-signup__eyebrow">Material gratuito</p>
+    <h2 id="newsletter-signup-title" class="newsletter-signup__title">
+      Receba {leadMagnet}
+    </h2>
+    <p class="newsletter-signup__desc">
+      Cadastre-se em {siteName} e receba o material no e-mail, além de novidades
+      do blog.
+    </p>
 
-  <form
-    class="newsletter-signup__form flex flex-col md:flex-row gap-4 max-w-md mx-auto"
-    novalidate
-  >
-    <input
-      type="email"
-      name="email"
-      required
-      autocomplete="email"
-      placeholder="seu@email.com"
-      class="flex-1 bg-gray-800 border border-gray-700 rounded px-4 py-3 text-brand-primary focus:border-brand-primary outline-none"
-      aria-label="Seu e-mail"
-    />
-    <button
-      type="submit"
-      class="newsletter-signup__submit bg-brand-secondary hover:opacity-90 text-gray-900 font-bold py-3 px-6 rounded transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-    >
-      {submitLabel}
-    </button>
-  </form>
+    <form class="newsletter-signup__form" novalidate>
+      <label class="newsletter-signup__field">
+        <span class="sr-only">Seu e-mail</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          inputmode="email"
+          placeholder="seu@email.com"
+          class="newsletter-signup__input"
+        />
+      </label>
+      <button type="submit" class="newsletter-signup__submit btn-primary">
+        {submitLabel}
+      </button>
+    </form>
 
-  <p
-    class="newsletter-signup__message text-sm mt-4 min-h-[1.25rem]"
-    role="status"
-    aria-live="polite"
-  ></p>
+    <p
+      class="newsletter-signup__message"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
 
-  <p class="text-caption mt-3 max-w-lg mx-auto">
-    Ao cadastrar, você concorda em receber e-mails de {siteName}. Cancele quando
-    quiser. <a href="/privacidade" class="text-brand-primary hover:underline"
-      >Privacidade</a
-    >.
-  </p>
+    <p class="newsletter-signup__legal">
+      Ao cadastrar, você concorda em receber e-mails de {siteName}. Cancele quando
+      quiser.
+      <a href="/privacidade">Privacidade</a>.
+    </p>
+  </div>
 </section>
 
 <script define:vars={{ siteId, interestArea: interestArea ?? siteId, source }}>
+  const MESSAGE_BASE = "newsletter-signup__message";
+
+  function setMessage(el, text, tone) {
+    el.textContent = text;
+    el.hidden = !text;
+    el.className = `${MESSAGE_BASE} newsletter-signup__message--${tone}`;
+  }
+
   function initNewsletterForms() {
     document.querySelectorAll("[data-newsletter-signup]").forEach((root) => {
       const form = root.querySelector(".newsletter-signup__form");
       const messageEl = root.querySelector(".newsletter-signup__message");
       const submitBtn = root.querySelector(".newsletter-signup__submit");
-      const input = root.querySelector('input[type="email"]');
+      const input = root.querySelector(".newsletter-signup__input");
 
       if (!form || !messageEl || !submitBtn || !input) return;
       if (form.dataset.newsletterBound === "1") return;
@@ -95,16 +101,13 @@ const submitLabel =
 
         const email = input.value.trim();
         if (!email || !email.includes("@")) {
-          messageEl.textContent = "Informe um e-mail válido.";
-          messageEl.className =
-            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-amber-400";
+          setMessage(messageEl, "Informe um e-mail válido.", "warn");
+          input.focus();
           return;
         }
 
         submitBtn.disabled = true;
-        messageEl.textContent = "Enviando…";
-        messageEl.className =
-          "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-gray-300";
+        setMessage(messageEl, "Enviando…", "pending");
 
         try {
           const response = await fetch("/api/subscribe", {
@@ -128,19 +131,21 @@ const submitLabel =
             throw new Error(msg);
           }
 
-          messageEl.textContent =
+          setMessage(
+            messageEl,
             data.message ||
-            "Cadastro realizado! Verifique sua caixa de entrada.";
-          messageEl.className =
-            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-brand-secondary";
+              "Cadastro realizado! Verifique sua caixa de entrada.",
+            "success",
+          );
           input.value = "";
         } catch (error) {
-          messageEl.textContent =
+          setMessage(
+            messageEl,
             error instanceof Error
               ? error.message
-              : "Erro ao cadastrar. Tente novamente.";
-          messageEl.className =
-            "newsletter-signup__message text-sm mt-4 min-h-[1.25rem] text-red-400";
+              : "Erro ao cadastrar. Tente novamente.",
+            "error",
+          );
         } finally {
           submitBtn.disabled = false;
         }

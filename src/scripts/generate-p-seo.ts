@@ -1,6 +1,6 @@
 /**
  * Gera posts MDX de SEO (uma instância = um artigo) a partir de aws-prices.json.
- * Saída: src/content/blog/{tipo}-cost-analysis.mdx (coleção `blog` em content.config.ts)
+ * Saída: src/content/blog/finops/{tipo}-cost-analysis.mdx (noindex por padrão — use /comparar no ar)
  *
  * Uso:
  *   npx tsx src/scripts/generate-p-seo.ts           → gera até 5 tipos (us-east-1)
@@ -10,7 +10,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 
-const BLOG_DIR = path.join(process.cwd(), 'src/content/blog');
+const BLOG_DIR = path.join(process.cwd(), 'src/content/blog/finops');
 const REGION = 'us-east-1';
 
 interface AwsPriceRow {
@@ -60,6 +60,7 @@ title: ${escapeYamlString(title)}
 description: ${escapeYamlString(description)}
 pubDate: ${pubDate}
 cloudProvider: "AWS"
+noindex: true
 tags: ["AWS Prices", "EC2", "Cost Optimization", "${instance.instanceType}"]
 heroImage: "/images/aws-${slug}.png"
 savingsPotential: " até 70%"

@@ -15,7 +15,7 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
 
 <BaseLayout
   title="Comparar Preços AWS EC2 - FinOps Pro"
-  description="Compare preços de todas as instâncias AWS EC2 em todas as regiões. Encontre a melhor opção para sua workload e economize até 75% com nossas recomendações FinOps."
+  description="Compare preços On-Demand de instâncias AWS EC2 em várias regiões. Ferramenta educacional com dados públicos — use junto com os guias FinOps do blog."
 >
   <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto">
@@ -26,9 +26,18 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
         >
           Comparador de Preços AWS EC2
         </h1>
-        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
-          Análise completa de {allInstances.length} instâncias em 4 regiões AWS. Economize
-          até 75% escolhendo a configuração ideal.
+        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-6">
+          Referência de {allInstances.length} configurações em 4 regiões AWS
+          (preços On-Demand). Use para comparar famílias e regiões antes de
+          dimensionar — não substitui medição na sua conta.
+        </p>
+        <p class="text-sm text-gray-500 max-w-2xl mx-auto mb-8">
+          Páginas por tipo de instância são ferramentas auxiliares (não indexadas
+          em busca). Para método completo, leia{" "}
+          <a href="/blog/como-escolher-instancia-ec2-finops" class="text-brand-cyan hover:underline">
+            como escolher instância EC2
+          </a>
+          .
         </p>
 
         <!-- Quick Stats -->
@@ -64,7 +73,7 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
                 )
               }%
             </div>
-            <div class="text-sm text-gray-400">Economia Máxima</div>
+            <div class="text-sm text-gray-400">Variação no catálogo</div>
           </div>
           <div
             class="bg-brand-surface border border-gray-700 rounded-xl p-5 md:p-6 shadow-sm hover:shadow-lg hover:border-brand-cyan/40 transition-all duration-200"
@@ -401,25 +410,21 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(allInstances);
         class="bg-linear-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-2xl p-6 md:p-10 text-center"
       >
         <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-          Precisa de Ajuda para Escolher?
+          Quer ir além do comparador?
         </h2>
         <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-          Nossos especialistas FinOps podem analisar sua workload e recomendar a
-          arquitetura ideal para economizar até 60% em custos AWS.
+          No blog publicamos guias passo a passo, checklists e análises de custo
+          para times no Brasil. Dúvidas sobre o conteúdo: página de{" "}
+          <a href="/contato" class="text-brand-cyan hover:underline">contato</a>.
         </p>
-        <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-          <input
-            type="email"
-            placeholder="seu@email.com"
-            class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none transition-colors"
-          />
-          <button
-            type="submit"
-            class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
-          >
-            Falar com Especialista
-          </button>
-        </form>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/blog/guia-finops-aws-brasil" class="finops-button-secondary inline-block">
+            Guia FinOps 30 dias
+          </a>
+          <a href="/blog" class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-200">
+            Ver todos os artigos
+          </a>
+        </div>
       </section>
     </div>
   </div>

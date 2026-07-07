@@ -1,0 +1,132 @@
+---
+title: "Governança FinOps para times pequenos: processo sem burocracia"
+description: "Como estabelecer revisão de custos, políticas de ambiente e aprovação de gastos em startups e squads enxutas — sem departamento de FinOps dedicado."
+pubDate: 2026-07-12
+updatedDate: 2026-07-12
+cloudProvider: "AWS"
+tags: ["FinOps", "Governança", "AWS"]
+authorName: "Mauricio Nascimento de Oliveira"
+---
+
+Você não precisa de um “FinOps team” para não ser surpreendido pela fatura. Precisa de **ritmo**, **donos** e **regras simples** que engenharia aceite. Este artigo descreve o pacote mínimo que funciona em times de 5–30 pessoas no Brasil.
+
+## O que é governança FinOps (sem corporativês)
+
+Governança aqui significa:
+
+1. **Alguém vê** a fatura regularmente
+2. **Alguém aprova** mudanças que aumentam custo fixo (RI, multi-AZ extra, GPU)
+3. **Todos sabem** onde documentar exceções
+
+Não é comitê de 2 horas. É 30 minutos quinzenais com pauta.
+
+## Os três documentos que bastam
+
+### 1. Política de ambientes
+
+Escreva em uma página:
+
+| Ambiente | Pode ficar 24/7? | NAT? | Tamanho máximo default |
+| --- | --- | --- | --- |
+| prod | Sim | Sim (justificado) | Definido por SLO |
+| staging | Não (auto-stop 20h–8h) | Opcional | Menor que prod |
+| dev/sandbox | Não | Evitar | t3/t4g small |
+
+Inclua **TTL** para sandboxes (7 dias sem deploy → delete automático se possível).
+
+### 2. Definition of Done (infra)
+
+Todo serviço novo precisa antes de ir a prod:
+
+- Tags `Environment`, `Team`, `Product`
+- Budget ou alarme de custo no serviço/conta
+- Runbook de escala (quando subir tamanho)
+
+### 3. Log de decisões de custo
+
+Tabela simples:
+
+```
+Data | Decisão | Quem aprovou | Economia esperada | Revisar em
+```
+
+Evita repetir o mesmo debate todo trimestre.
+
+## Rituais que funcionam
+
+### Reunião quinzenal (30 min)
+
+Pauta fixa no [guia de 30 dias](/blog/guia-finops-aws-brasil). Sem slide deck — só Cost Explorer compartilhado.
+
+### Slack / e-mail de budget
+
+Quando budget bate 80%, **thread** com: qual serviço subiu, quem investiga, prazo 48h.
+
+### “Custo da feature”
+
+No planning, pergunta opcional: “Isso adiciona infra fixa ou só variável?” GPU, Redis cluster dedicado e multi-region custam além do sprint.
+
+## Aprovações: o que exige segundo par de olhos
+
+| Mudança | Por quê |
+| --- | --- |
+| Savings Plan / RI 1–3 anos | Compromisso financeiro |
+| Nova VPC com NAT por AZ | Custo recorrente alto |
+| Instância GPU ou bare metal | Caro e ociosa rápido |
+| Retenção de log > 90 dias | Storage composto |
+| Réplica cross-region | Compute + transfer |
+
+Tudo mais pode seguir code review normal com checklist de tags.
+
+## Cultura: evitar os dois extremos
+
+**Extremo 1 — “cloud é gratuito”**  
+Deploy sem limite; dev esquecido ligado; ninguém olha billing.
+
+**Extremo 2 — “cada centavo”**  
+Bloquear experimento; downsize que derruba SLO; FinOps como polícia.
+
+O meio: **transparência** (tags + showback) e **autonomia com accountability** (time vê seu número e corrige).
+
+## Métricas simples para leadership
+
+- Custo total m/m (USD)
+- Custo por cliente ou transação (se tiver dado)
+- % untagged
+- Utilização de SP/RI
+- Incidentes de custo (anomalia não investigada)
+
+Não precisa dashboard bonito no ano 1 — planilha atualizada mensalmente serve.
+
+## Ferramentas gratuitas AWS
+
+- Cost Explorer + Budgets + Anomaly Detection
+- [Cost Explorer e CUR — guia](/blog/cost-explorer-cur-aws-guia-pratico)
+- Compute Optimizer (se elegível)
+
+## Quando contratar ajuda externa
+
+Considere consultoria pontual se:
+
+- Fatura > US$ 15k/mês sem visibilidade por produto
+- Múltiplas contas sem Organizations
+- Compliance exige chargeback formal
+
+O conteúdo deste site é **educacional** — você implementa com seu time ou fornecedor escolhido.
+
+## Checklist de governança mínima
+
+- [ ] Política de ambientes publicada
+- [ ] Reunião quinzenal no calendário
+- [ ] Tags ativas ([guia de tags](/blog/tags-alocacao-custo-aws-finops))
+- [ ] Budget com alerta
+- [ ] Log de decisões iniciado
+
+## Leitura relacionada
+
+- [Checklist auditoria 30 dias](/blog/checklist-auditoria-custos-aws-30-dias)
+- [Reserved vs Savings Plans](/blog/reserved-instances-vs-savings-plans-aws)
+
+---
+
+*Por [Mauricio Nascimento de Oliveira](/autor).*

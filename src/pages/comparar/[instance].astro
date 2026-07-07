@@ -51,7 +51,7 @@ const hourlyForCalculator = usEastInstance
 
 <BaseLayout
   title={`Comparar Preços ${instanceType} - FinOps Pro`}
-  description={`Análise completa de preços da instância ${instanceType} em todas as regiões AWS. Economize até ${Math.round(((mostExpensiveRegion.pricePerHour - cheapestRegion.pricePerHour) / mostExpensiveRegion.pricePerHour) * 100)}% escolhendo a região certa.`}
+  description={`Preços On-Demand da instância ${instanceType} em várias regiões AWS. Ferramenta educacional do FinOps Pro — compare valores antes de dimensionar.`}
   noindex={true}
 >
   <div class="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-8">
@@ -78,16 +78,12 @@ const hourlyForCalculator = usEastInstance
         </h1>
 
         <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
-          Economize até <span class="text-brand-cyan font-bold"
-            >{
-              Math.round(
-                ((mostExpensiveRegion.pricePerHour -
-                  cheapestRegion.pricePerHour) /
-                  mostExpensiveRegion.pricePerHour) *
-                  100,
-              )
-            }%</span
-          > escolhendo a região ideal para sua instância
+          Preços On-Demand por região. A região mais barata neste catálogo é{" "}
+          <span class="text-brand-cyan font-bold">{cheapestRegion.region}</span>
+          {" "}(
+          ${cheapestRegion.pricePerHour.toFixed(4)}/h); a mais cara é{" "}
+          {mostExpensiveRegion.region} (${mostExpensiveRegion.pricePerHour.toFixed(4)}/h).
+          Valide latência, egress e compliance antes de migrar.
         </p>
 
         <!-- Stats Cards -->
@@ -452,8 +448,11 @@ const hourlyForCalculator = usEastInstance
                   Use Reserved Instances para workloads previsíveis e Spot
                   Instances para workloads tolerantes a interrupções.
                 </p>
-                <div class="text-sm font-mono text-brand-emerald">
-                  Até 75% de economia
+                <div class="text-sm text-gray-400">
+                  Veja o{" "}
+                  <a href="/blog/spot-instances-aws-guia-pratico" class="text-brand-cyan hover:underline">
+                    guia de Spot
+                  </a>
                 </div>
               </div>
             </div>
@@ -464,25 +463,26 @@ const hourlyForCalculator = usEastInstance
             class="bg-linear-to-r from-brand-cyan/10 to-brand-emerald/10 rounded-2xl p-6 md:p-10 text-center"
           >
             <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-              Quer Otimizar Seus Custos AWS?
+              Continuar lendo
             </h2>
             <p class="text-gray-300 mb-6 max-w-lg mx-auto">
-              Nossa equipe de especialistas FinOps pode ajudar você a economizar
-              até 60% em sua conta AWS com estratégias comprovadas.
+              Preço por região é só um pedaço do custo total. Confira rede,
+              storage e modelo de compra nos artigos do blog.
             </p>
-            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
-              <input
-                type="email"
-                placeholder="seu@email.com"
-                class="flex-1 bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-brand-cyan focus:border-brand-cyan outline-none transition-colors"
-              />
-              <button
-                type="submit"
-                class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="/blog/como-escolher-instancia-ec2-finops"
+                class="bg-brand-emerald hover:bg-emerald-500 text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-200"
               >
-                Falar com Especialista
-              </button>
-            </form>
+                Framework EC2
+              </a>
+              <a
+                href="/comparar"
+                class="bg-brand-dark border border-gray-700 hover:border-brand-cyan text-brand-cyan font-semibold px-6 py-3 rounded-lg transition-all duration-200"
+              >
+                Voltar ao comparador
+              </a>
+            </div>
           </section>
         </div>
       </section>

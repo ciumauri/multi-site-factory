@@ -72,7 +72,7 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                 Ver Artigos
               </a>
               <a href="/calculadora" class="btn-outline">
-                Calcular Economia
+                Simular custos
               </a>
             </div>
           </section>
@@ -99,20 +99,24 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
           </section>
 
           <section class="mb-12 md:mb-16 bg-gray-800/50 rounded-2xl p-8 md:p-12">
-            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8 md:mb-12">
-              Como Funciona
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-center mb-4">
+              O que você encontra aqui
             </h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-8 md:mb-12 text-sm">
+              Site editorial e ferramentas educacionais — não somos consultoria
+              contratada. Você aplica os roteiros no seu time com seus dados.
+            </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               <div class="text-center">
                 <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span class="text-2xl font-bold text-brand-primary">1</span>
                 </div>
                 <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-                  Análise Técnica
+                  Guias no blog
                 </h3>
                 <p class="text-gray-400 text-sm">
-                  Identificamos gargalos de custos com scripts de auditoria
-                  automatizados
+                  Artigos sobre FinOps, EC2, Lambda, RDS, rede e governança —
+                  escritos por quem opera cloud no dia a dia.
                 </p>
               </div>
               <div class="text-center">
@@ -120,10 +124,11 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                   <span class="text-2xl font-bold text-brand-secondary">2</span>
                 </div>
                 <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-                  Otimização
+                  Ferramentas
                 </h3>
                 <p class="text-gray-400 text-sm">
-                  Implementamos estratégias de right-sizing, arm64 e serverless
+                  Comparador e calculadora com preços públicos AWS para simular
+                  cenários antes de mudar produção.
                 </p>
               </div>
               <div class="text-center">
@@ -131,10 +136,11 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                   <span class="text-2xl font-bold text-brand-primary">3</span>
                 </div>
                 <h3 class="text-lg md:text-xl font-bold tracking-tight mb-3">
-                  Monitoramento
+                  Checklists
                 </h3>
                 <p class="text-gray-400 text-sm">
-                  Acompanhamos os resultados com dashboards em tempo real
+                  Roteiros executáveis de auditoria para seu time marcar progresso
+                  semana a semana.
                 </p>
               </div>
             </div>
@@ -149,7 +155,7 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
             <div class="card-featured">
               <div class="text-center mb-8">
                 <h3 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
-                  Descubra Seu Potencial de Economia
+                  Simule cenários de custo
                 </h3>
                 <p class="text-gray-300 mb-6">{content.calculatorDesc}</p>
               </div>
@@ -159,9 +165,9 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                   <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span class="text-2xl font-bold text-brand-primary">📊</span>
                   </div>
-                  <h4 class="text-lg font-bold tracking-tight mb-2">Análise Real</h4>
+                  <h4 class="text-lg font-bold tracking-tight mb-2">Preços públicos</h4>
                   <p class="text-gray-400 text-sm">
-                    Cálculos baseados nos preços oficiais da AWS
+                    Referência On-Demand e cenários ilustrativos (Spot, RI/SP)
                   </p>
                 </div>
                 <div class="text-center">
@@ -169,29 +175,29 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
                     <span class="text-2xl font-bold text-brand-secondary">💰</span>
                   </div>
                   <h4 class="text-lg font-bold tracking-tight mb-2">
-                    Economia Imediata
+                    Antes de migrar
                   </h4>
                   <p class="text-gray-400 text-sm">
-                    Veja quanto pode economizar em segundos
+                    Compare hipóteses no papel — valide no Cost Explorer da sua conta
                   </p>
                 </div>
                 <div class="text-center">
                   <div class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span class="text-2xl font-bold text-brand-primary">📈</span>
                   </div>
-                  <h4 class="text-lg font-bold tracking-tight mb-2">ROI Comprovado</h4>
+                  <h4 class="text-lg font-bold tracking-tight mb-2">Sem garantia</h4>
                   <p class="text-gray-400 text-sm">
-                    Estimativas com preços públicos AWS — valide no seu ambiente
+                    Resultados variam por workload, região e modelo de compra real
                   </p>
                 </div>
               </div>
 
               <div class="text-center">
                 <a href="/calculadora" class="btn-primary">
-                  🚀 Usar Calculadora Agora
+                  Abrir calculadora
                 </a>
                 <p class="text-gray-400 text-sm mt-3">
-                  Análise gratuita e sem compromisso
+                  Ferramenta gratuita · conteúdo educacional
                 </p>
               </div>
             </div>
@@ -203,23 +209,36 @@ const pageDescription = isPrive ? siteContent.prive.description : content.descri
             Artigos e ferramentas
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="/blog/guia-finops-aws-brasil" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Guia FinOps 30 dias</h3>
+              <p class="text-gray-400 text-sm">Plano completo para visibilidade, quick wins e governança.</p>
+            </a>
             <a href="/blog/como-escolher-instancia-ec2-finops" class="card hover:border-brand-primary/40 transition-colors">
               <h3 class="text-lg font-bold mb-2">Escolher instância EC2</h3>
               <p class="text-gray-400 text-sm">Framework de dimensionamento e modelos de compra.</p>
             </a>
-            <a href="/comparar" class="card hover:border-brand-primary/40 transition-colors">
-              <h3 class="text-lg font-bold mb-2">Comparador de preços EC2</h3>
-              <p class="text-gray-400 text-sm">Preços On-Demand por região, em tempo real no site.</p>
+            <a href="/blog/tags-alocacao-custo-aws-finops" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Tags de alocação de custo</h3>
+              <p class="text-gray-400 text-sm">Showback por time e produto no Cost Explorer.</p>
+            </a>
+            <a href="/blog/cost-explorer-cur-aws-guia-pratico" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">Cost Explorer e CUR</h3>
+              <p class="text-gray-400 text-sm">Como ler a fatura e exportar relatórios detalhados.</p>
             </a>
             <a href="/blog/checklist-auditoria-custos-aws-30-dias" class="card hover:border-brand-primary/40 transition-colors">
               <h3 class="text-lg font-bold mb-2">Checklist de auditoria (30 dias)</h3>
               <p class="text-gray-400 text-sm">Lista executável para encontrar desperdício na conta.</p>
             </a>
-            <a href="/blog/como-economizar-lambda" class="card hover:border-brand-primary/40 transition-colors">
-              <h3 class="text-lg font-bold mb-2">Otimizar AWS Lambda</h3>
-              <p class="text-gray-400 text-sm">Memória, Graviton, cold start e Provisioned Concurrency.</p>
+            <a href="/blog/nat-gateway-data-transfer-custos-ocultos" class="card hover:border-brand-primary/40 transition-colors">
+              <h3 class="text-lg font-bold mb-2">NAT e data transfer</h3>
+              <p class="text-gray-400 text-sm">Custos de rede que costumam pesar mais que EC2.</p>
             </a>
           </div>
+          <p class="text-center mt-6">
+            <a href="/blog" class="text-brand-primary hover:underline text-sm">
+              Ver todos os artigos →
+            </a>
+          </p>
         </section>
 
         <section class="mb-12 md:mb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

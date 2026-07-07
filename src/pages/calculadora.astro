@@ -8,12 +8,39 @@ const ec2InstanceOptions = listUsEastOnDemandOptions(pricesData.default.instance
 const ec2Demo = pricesData.default.bestValue.memory;
 ---
 
-<BaseLayout title="Calculadora FinOps">
+<BaseLayout
+  title="Calculadora FinOps — simulação de custos AWS"
+  description="Simule custos EC2 e Lambda com preços públicos AWS. Ferramenta educacional do FinOps Pro — resultados ilustrativos, não substituem o Cost Explorer da sua conta."
+>
   <div class="section">
     <div class="container-sm">
-      <!-- Header -->
-      <div class="mb-12 text-center">
-        <h1 class="heading-1">Calculadora de Economia Cloud</h1>
+      <div class="mb-10 max-w-3xl mx-auto">
+        <h1 class="heading-1 text-center mb-4">Calculadora de custos cloud</h1>
+        <p class="text-body mb-4">
+          Esta página ajuda a <strong>estimar</strong> gastos com EC2 e Lambda
+          usando tabelas de preço On-Demand e cenários hipotéticos (uso parcial,
+          Savings Plan, Spot). É material de apoio aos artigos do blog — não é
+          auditoria da sua conta nem promessa de economia.
+        </p>
+        <p class="text-caption text-gray-500">
+          Para decisões em produção, use o{" "}
+          <a
+            href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
+            class="text-brand-primary hover:underline"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            AWS Cost Explorer
+          </a>{" "}
+          e o CUR. Leia também o{" "}
+          <a href="/blog/guia-finops-aws-brasil" class="text-brand-primary hover:underline">
+            guia FinOps de 30 dias
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="mb-8 text-center">
         <p class="text-body mx-auto max-w-3xl mb-2">
           Escolha <strong>uma</strong> calculadora conforme o tipo de recurso:
           máquina virtual (EC2) ou execuções serverless (Lambda).
@@ -31,24 +58,54 @@ const ec2Demo = pricesData.default.bestValue.memory;
         ec2Region="us-east-1"
       />
 
-      <!-- Benefits -->
-      <div class="grid-3 mt-8">
-        <div class="card text-center">
-          <div class="mb-3 text-3xl">🚀</div>
-          <h3 class="heading-3 mb-2">Resultados Rápidos</h3>
-          <p class="text-small">Economia em até 30 dias</p>
+      <section class="mt-12 max-w-3xl mx-auto">
+        <h2 class="heading-3 mb-4">Como interpretar os números</h2>
+        <ul class="text-body space-y-3 list-disc pl-5">
+          <li>
+            <strong>On-Demand</strong> — preço de lista por hora/mês, sem
+            compromisso. Bom para cargas novas ou imprevisíveis.
+          </li>
+          <li>
+            <strong>Cenários com desconto</strong> — ilustram ordens de grandeza
+            (ex.: Spot ou Savings Plan). O valor real depende da sua utilização e
+            região.
+          </li>
+          <li>
+            <strong>Lambda</strong> — depende de memória, duração e número de
+            invocações. Otimize código antes de mudar só o tamanho.
+          </li>
+        </ul>
+      </section>
+
+      <section class="grid-3 mt-8">
+        <div class="card">
+          <h3 class="heading-3 mb-2">Artigos relacionados</h3>
+          <p class="text-small mb-3">
+            Método e contexto para usar a calculadora com critério.
+          </p>
+          <a href="/blog/como-escolher-instancia-ec2-finops" class="text-brand-primary text-sm hover:underline">
+            Escolher instância EC2 →
+          </a>
         </div>
-        <div class="card text-center">
-          <div class="mb-3 text-3xl">📈</div>
-          <h3 class="heading-3 mb-2">ROI Comprovado</h3>
-          <p class="text-small">Até 40% de economia</p>
+        <div class="card">
+          <h3 class="heading-3 mb-2">Comparador EC2</h3>
+          <p class="text-small mb-3">
+            Preços por família e região, lado a lado.
+          </p>
+          <a href="/comparar" class="text-brand-primary text-sm hover:underline">
+            Abrir comparador →
+          </a>
         </div>
-        <div class="card text-center">
-          <div class="mb-3 text-3xl">🎯</div>
-          <h3 class="heading-3 mb-2">Especialistas</h3>
-          <p class="text-small">Análise profissional</p>
+        <div class="card">
+          <h3 class="heading-3 mb-2">Checklist de auditoria</h3>
+          <p class="text-small mb-3">
+            Roteiro de 30 dias para achar desperdício na conta.
+          </p>
+          <a href="/blog/checklist-auditoria-custos-aws-30-dias" class="text-brand-primary text-sm hover:underline">
+            Ver checklist →
+          </a>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </BaseLayout>

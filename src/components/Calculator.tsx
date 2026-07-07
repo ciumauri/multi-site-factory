@@ -129,7 +129,7 @@ export default function FinOpsCalculator() {
 
         <div className="bg-gray-900/50 p-6 rounded-lg border border-emerald-500/10 flex flex-col justify-center items-center">
           <p className="text-gray-400 font-mono text-sm uppercase tracking-wider">
-            Economia Estimada
+            Cenário ilustrativo (30 dias)
           </p>
           <div className="mt-2 flex items-center gap-2">
             <TrendingDown className="text-emerald-400" size={32} aria-hidden />

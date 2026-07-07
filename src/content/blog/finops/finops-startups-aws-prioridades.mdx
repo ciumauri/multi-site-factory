@@ -1,0 +1,118 @@
+---
+title: "FinOps para startups na AWS: prioridades quando a fatura ainda é pequena"
+description: "Ordem prática de otimização para startups e scale-ups: o que fazer com fatura de US$ 500, US$ 2k e US$ 10k/mês — sem travar o produto."
+pubDate: 2026-07-18
+updatedDate: 2026-07-18
+cloudProvider: "AWS"
+tags: ["FinOps", "Startup", "AWS"]
+authorName: "Mauricio Nascimento de Oliveira"
+---
+
+“Somos pequenos, FinOps não é para nós” — até o runway sente US$ 800/mês de desperdício. O segredo em startup não é Reserved Instance no mês 1; é **não criar hábitos caros** e saber **em que ordem** otimizar quando a fatura dobra.
+
+Este artigo assume time enxuto no Brasil, conta AWS única ou poucas contas, produto em crescimento.
+
+## Três faixas de fatura (mentalidade diferente)
+
+### ~US$ 300–800/mês — “não vire refém de legado”
+
+Prioridade: **higiene**, não compromisso de 3 anos.
+
+1. Tags básicas (`Environment`, `Team`) — [guia de tags](/blog/tags-alocacao-custo-aws-finops)
+2. Budget com alerta em 80%
+3. Desligar dev/staging à noite (manual ou Lambda)
+4. Caçar órfãos: EBS, EIP, LBs sem target
+5. Log retention 7 dias em dev
+
+**Não faça ainda:** Savings Plan de 3 anos, cluster EKS “padrão enterprise”, multi-AZ em tudo.
+
+### ~US$ 2k–5k/mês — “visibilidade vira obrigatória”
+
+1. Cost Explorer semanal por serviço e tag
+2. [Checklist de 30 dias](/blog/checklist-auditoria-custos-aws-30-dias) completo
+3. Right-sizing EC2/RDS com métricas 14 dias
+4. Revisar NAT, S3, CloudWatch ([artigos dedicados](/blog/nat-gateway-data-transfer-custos-ocultos))
+5. Reunião quinzenal de 30 min ([governança leve](/blog/governanca-finops-times-pequenos))
+
+**Considere:** CUR export se untagged ainda for alto.
+
+### ~US$ 10k+/mês — “unit economics e compromissos”
+
+1. Custo por cliente/transação no board
+2. Savings Plan para baseline estável ([RI vs SP](/blog/reserved-instances-vs-savings-plans-aws))
+3. Spot para batch/CI ([guia Spot](/blog/spot-instances-aws-guia-pratico))
+4. FinOps ou platform engineer com % do tempo dedicado
+5. Política formal de aprovação para GPU, multi-region, RI
+
+## Os 5 desperdiçadores em startups brasileiras
+
+1. **Ambiente dev 24/7** igual a prod
+2. **Banco oversized** “para quando crescermos”
+3. **NAT + logs + snapshots** ignorados na planilha
+4. **Kubernetes cedo demais** sem equipe para operar
+5. **Sem owner de custo** — cada um deploya, ninguém paga a conta
+
+## Build vs buy (cloud)
+
+| Decisão | Pergunta |
+| --- | --- |
+| RDS vs self-managed Postgres | Time tem SRE para patches e backup? |
+| EKS vs ECS/Fargate | Precisa de K8s ou é moda? |
+| Multi-AZ em staging | Vale 2× o compute? |
+| sa-east-1 vs us-east-1 | Latência vs câmbio + transfer |
+
+Startup ganha **simplicidade** — cada componente a mais é dívida operacional.
+
+## Crescimento de receita vs crescimento de cloud
+
+Meta saudável (varia por margem):
+
+- Custo cloud deve crescer **mais devagar** que receita ou uso ativo
+- Se MAU dobra e fatura triplica, investigue arquitetura antes de fundraising
+
+Métricas simples no Notion:
+
+- `AWS USD / MAU`
+- `AWS USD / pedido pago`
+- `AWS USD / R$ receita` (com câmbio explícito)
+
+## Créditos AWS Activate
+
+Créditos mascaram desperdício. **Antes de acabar:**
+
+- Estabeleça baseline real (últimos 3 meses sem crédito se possível)
+- Não normalize arquitetura cara “porque está grátis”
+- Use o fim dos créditos como deadline do [guia 30 dias](/blog/guia-finops-aws-brasil)
+
+## Quando dizer não a otimização
+
+- Pré-product-market-fit: foco em velocidade, só evite buracos óbvios (NAT em dev, logs infinitos)
+- Incidente em andamento: não downsize no meio do postmortem
+- Feature com deadline fixo: tag `temporary-cost` e revisão em 30 dias
+
+FinOps em startup é **priorização**, não perfeição.
+
+## Stack mínimo de ferramentas (grátis)
+
+- Cost Explorer + Budgets + Anomaly Detection
+- [Cost Explorer e CUR — guia](/blog/cost-explorer-cur-aws-guia-pratico)
+- [Calculadora](/calculadora) e [comparador](/comparar) deste site (educacional)
+- Terraform/Pulumi com tags default
+
+## Roteiro dos primeiros 90 dias (resumo)
+
+| Mês | Foco |
+| --- | --- |
+| 1 | Tags, budget, órfãos, retention de logs |
+| 2 | Right-sizing, NAT/S3, reunião quinzenal |
+| 3 | SP/RI se estável, Spot para batch, unit economics |
+
+## Leitura relacionada
+
+- [Guia FinOps AWS Brasil](/blog/guia-finops-aws-brasil)
+- [Como escolher EC2](/blog/como-escolher-instancia-ec2-finops)
+- [Otimizar Lambda](/blog/como-economizar-lambda)
+
+---
+
+*Por [Mauricio Nascimento de Oliveira](/autor). Conteúdo educacional; cada startup tem contexto único — valide com seus números.*

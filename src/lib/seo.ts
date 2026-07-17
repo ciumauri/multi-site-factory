@@ -131,6 +131,10 @@ export function buildArticleJsonLd(
     updatedDate?: Date;
     image?: string;
     author: ResolvedAuthor;
+    /** Total de palavras do corpo (schema wordCount) */
+    wordCount?: number;
+    /** Categoria principal (schema articleSection), ex.: primeira tag */
+    section?: string;
   },
 ): JsonLd {
   const origin = getSiteOrigin(site);
@@ -143,6 +147,8 @@ export function buildArticleJsonLd(
     description: article.description,
     url: pageUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+    ...(article.section ? { articleSection: article.section } : {}),
     datePublished: article.pubDate.toISOString(),
     dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
     image: resolveOgImageUrl(origin, imagePath),

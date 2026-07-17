@@ -1,0 +1,63 @@
+[
+  {
+    "keyword": "Amazon EFS custos e boas práticas",
+    "title": "Amazon EFS: Guia Prático de Uso, Custos e Boas Práticas",
+    "angle": "Quando EFS faz sentido vs EBS/S3, classes de armazenamento, throughput e como a fatura cresce sem perceber",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "EFS",
+      "Storage"
+    ],
+    "status": "done",
+    "slug": "amazon-efs-custos-e-boas-praticas"
+  },
+  {
+    "keyword": "AWS CloudTrail auditoria e custos",
+    "title": "CloudTrail na Prática: Auditoria, Segurança e Controle de Custos",
+    "angle": "Trilhas multi-região, eventos de dados que explodem a fatura e consultas úteis para investigação",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "CloudTrail",
+      "Governança"
+    ],
+    "status": "pending"
+  },
+  {
+    "keyword": "Amazon DynamoDB modelo de cobrança",
+    "title": "DynamoDB: Guia Completo de Cobrança, Capacidade e Otimização",
+    "angle": "On-demand vs provisioned, single-table design e como estimar custo antes de migrar",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "DynamoDB",
+      "Serverless"
+    ],
+    "status": "pending"
+  },
+  {
+    "keyword": "AWS Compute Optimizer right-sizing",
+    "title": "AWS Compute Optimizer: Right-Sizing com Dados Reais",
+    "angle": "Como interpretar as recomendações, quando confiar e integração com o ciclo FinOps mensal",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "EC2",
+      "Right-Sizing"
+    ],
+    "status": "pending"
+  },
+  {
+    "keyword": "Amazon CloudFront custos e otimização",
+    "title": "CloudFront: Guia Prático de Custos, Cache e Otimização",
+    "angle": "Classes de preço, cache hit ratio, origem S3 vs ALB e quando CDN reduz (ou aumenta) a fatura",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "CloudFront",
+      "CDN"
+    ],
+    "status": "pending"
+  }
+]

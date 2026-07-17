@@ -16,6 +16,7 @@
     "astro": "astro",
     "sync-prices": "tsx src/scripts/fetch-aws-prices.ts",
     "generate-prive": "tsx src/scripts/generate-prive-seo.ts",
+    "generate-article": "tsx scripts/generate-article.ts",
     "generate-site": "tsx scripts/generate-site.ts",
     "list-sites": "tsx -e \"import { getAllSites } from './src/sites/config'; console.log('Sites disponíveis:'); getAllSites().forEach(site => console.log(`- ${site.name} (${site.domain})`));\"",
     "validate-config": "tsx -e \"import { SITES_CONFIG } from './src/sites/config'; console.log('✅ Configuração válida para', Object.keys(SITES_CONFIG).length, 'sites');\""

@@ -37,14 +37,16 @@ collections:
     editor:
       preview: false
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate"]
+    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     view_filters:
+      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
+      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
       - label: Rascunhos
         field: noindex
-        pattern: true
+        pattern: "true"
       - label: Publicados
         field: noindex
-        pattern: false
+        pattern: "false"
     fields:
       - label: "Título"
         name: title
@@ -75,18 +77,13 @@ collections:
       - label: "Tags"
         name: tags
         widget: "list"
+        allow_add: true
         default: ["AWS"]
         field:
           label: "Tag"
           name: tag
-          widget: "select"
-          options:
-          - "AWS"
-          - "EC2"
-          - "Cost Optimization"
-          - "Lambda"
-          - "AWS Prices"
-          - "FinOps"
+          widget: "string"
+          hint: "Texto livre (ex.: EFS, CloudWatch, Storage)"
       - label: "Nome do autor (opcional)"
         name: authorName
         widget: "string"
@@ -141,14 +138,16 @@ collections:
     editor:
       preview: false
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate"]
+    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     view_filters:
+      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
+      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
       - label: Rascunhos
         field: noindex
-        pattern: true
+        pattern: "true"
       - label: Publicados
         field: noindex
-        pattern: false
+        pattern: "false"
     fields:
       - label: "Título"
         name: title
@@ -179,17 +178,13 @@ collections:
       - label: "Tags"
         name: tags
         widget: "list"
+        allow_add: true
         default: ["Luxo"]
         field:
           label: "Tag"
           name: tag
-          widget: "select"
-          options:
-          - "Luxo"
-          - "Destinos"
-          - "Viagens"
-          - "Experiências"
-          - "Lifestyle"
+          widget: "string"
+          hint: "Texto livre (ex.: EFS, CloudWatch, Storage)"
       - label: "Nome do autor (opcional)"
         name: authorName
         widget: "string"
@@ -244,14 +239,16 @@ collections:
     editor:
       preview: false
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate"]
+    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     view_filters:
+      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
+      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
       - label: Rascunhos
         field: noindex
-        pattern: true
+        pattern: "true"
       - label: Publicados
         field: noindex
-        pattern: false
+        pattern: "false"
     fields:
       - label: "Título"
         name: title
@@ -282,16 +279,13 @@ collections:
       - label: "Tags"
         name: tags
         widget: "list"
+        allow_add: true
         default: ["Tecnologia"]
         field:
           label: "Tag"
           name: tag
-          widget: "select"
-          options:
-          - "Tecnologia"
-          - "Cloud"
-          - "DevOps"
-          - "Segurança"
+          widget: "string"
+          hint: "Texto livre (ex.: EFS, CloudWatch, Storage)"
       - label: "Nome do autor (opcional)"
         name: authorName
         widget: "string"

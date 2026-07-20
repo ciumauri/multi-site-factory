@@ -7,17 +7,13 @@ import fs from "fs";
 import path from "path";
 import { getAllSites } from "../src/sites/config";
 
-const TAGS_BY_SITE: Record<string, string[]> = {
-  finops: [
-    "AWS",
-    "EC2",
-    "Cost Optimization",
-    "Lambda",
-    "AWS Prices",
-    "FinOps",
-  ],
-  prive: ["Luxo", "Destinos", "Viagens", "Experiências", "Lifestyle"],
-  techcorp: ["Tecnologia", "Cloud", "DevOps", "Segurança"],
+/** Tags padrão (sugestão no CMS). O widget aceita texto livre — select fixo
+ *  rejeitava entradas com tags novas (EFS, Storage, CloudWatch…) e o filtro
+ *  "Rascunhos" ficava vazio. */
+const DEFAULT_TAGS_BY_SITE: Record<string, string[]> = {
+  finops: ["AWS", "FinOps", "Cost Optimization"],
+  prive: ["Luxo", "Destinos", "Lifestyle"],
+  techcorp: ["Tecnologia", "Cloud", "DevOps"],
 };
 
 const repo =
@@ -33,8 +29,7 @@ const oauthBaseUrl = (
 ).replace(/\/$/, "");
 
 function blogFields(siteId: string, contentFolder: string): string {
-  const tags = TAGS_BY_SITE[siteId] ?? ["Geral"];
-  const tagOptions = tags.map((t) => `          - "${t}"`).join("\n");
+  const tags = DEFAULT_TAGS_BY_SITE[siteId] ?? ["Geral"];
 
   return `      - label: "Título"
         name: title
@@ -65,13 +60,13 @@ function blogFields(siteId: string, contentFolder: string): string {
       - label: "Tags"
         name: tags
         widget: "list"
+        allow_add: true
         default: ["${tags[0]}"]
         field:
           label: "Tag"
           name: tag
-          widget: "select"
-          options:
-${tagOptions}
+          widget: "string"
+          hint: "Texto livre (ex.: EFS, CloudWatch, Storage)"
       - label: "Nome do autor (opcional)"
         name: authorName
         widget: "string"
@@ -134,14 +129,16 @@ function buildConfig(): string {
     editor:
       preview: false
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate"]
+    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     view_filters:
+      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
+      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
       - label: Rascunhos
         field: noindex
-        pattern: true
+        pattern: "true"
       - label: Publicados
         field: noindex
-        pattern: false
+        pattern: "false"
     fields:
 ${blogFields(site.id, site.contentFolder)}`;
     })

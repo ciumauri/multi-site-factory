@@ -27,7 +27,7 @@ collections:
   - name: "blog-finops"
     label: "FinOps Pro"
     label_singular: "Post — FinOps Pro"
-    description: "Blog em finopspro.com.br"
+    description: "Blog em finopspro.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
     folder: "src/content/blog/finops"
     path: "{slug}"
     create: true
@@ -36,17 +36,10 @@ collections:
     format: "frontmatter"
     editor:
       preview: false
+    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
+    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
     sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
-    view_filters:
-      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
-      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
-      - label: Rascunhos
-        field: noindex
-        pattern: "true"
-      - label: Publicados
-        field: noindex
-        pattern: "false"
     fields:
       - label: "Título"
         name: title
@@ -128,7 +121,7 @@ collections:
   - name: "blog-prive"
     label: "Universo Privê"
     label_singular: "Post — Universo Privê"
-    description: "Blog em universoprive.com.br"
+    description: "Blog em universoprive.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
     folder: "src/content/blog/prive"
     path: "{slug}"
     create: true
@@ -137,17 +130,10 @@ collections:
     format: "frontmatter"
     editor:
       preview: false
+    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
+    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
     sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
-    view_filters:
-      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
-      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
-      - label: Rascunhos
-        field: noindex
-        pattern: "true"
-      - label: Publicados
-        field: noindex
-        pattern: "false"
     fields:
       - label: "Título"
         name: title
@@ -229,7 +215,7 @@ collections:
   - name: "blog-techcorp"
     label: "TechCorp Solutions"
     label_singular: "Post — TechCorp Solutions"
-    description: "Blog em techcorp.com.br"
+    description: "Blog em techcorp.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
     folder: "src/content/blog/techcorp"
     path: "{slug}"
     create: true
@@ -238,17 +224,10 @@ collections:
     format: "frontmatter"
     editor:
       preview: false
+    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
+    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
     sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
-    view_filters:
-      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
-      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
-      - label: Rascunhos
-        field: noindex
-        pattern: "true"
-      - label: Publicados
-        field: noindex
-        pattern: "false"
     fields:
       - label: "Título"
         name: title

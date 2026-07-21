@@ -119,7 +119,7 @@ function buildConfig(): string {
       return `  - name: "blog-${site.id}"
     label: "${site.name}"
     label_singular: "Post — ${site.name}"
-    description: "Blog em ${site.domain}"
+    description: "Blog em ${site.domain}. Rascunho = checkbox «Rascunho (não indexar)» no post."
     folder: "${folder}"
     path: "{slug}"
     create: true
@@ -128,17 +128,10 @@ function buildConfig(): string {
     format: "frontmatter"
     editor:
       preview: false
+    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
+    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
     sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
-    view_filters:
-      # pattern como string: o Decap aplica RegExp(String(pattern)); boolean
-      # puro falhava em alguns casos e o filtro "Rascunhos" ficava vazio.
-      - label: Rascunhos
-        field: noindex
-        pattern: "true"
-      - label: Publicados
-        field: noindex
-        pattern: "false"
     fields:
 ${blogFields(site.id, site.contentFolder)}`;
     })

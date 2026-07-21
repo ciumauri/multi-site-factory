@@ -14,25 +14,24 @@ export const GET: APIRoute = async ({ request }) => {
     );
   }
 
-  const requestUrl = new URL(request.url);
-  const isRedirect = requestUrl.searchParams.get("flow") === "redirect";
   const oauthBase = getCmsOAuthBaseUrl();
   const redirectUri = `${oauthBase}/api/cms-callback`;
 
+  // Sempre fluxo mesma-aba (state=redirect). O Decap também chama este
+  // endpoint sem ?flow=redirect — antes isso gerava state=URL e o callback
+  // rejeitava o login.
   const params = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirectUri,
     scope: "repo",
-    state: isRedirect ? "redirect" : oauthBase,
+    state: "redirect",
   });
-
-  const cookies = isRedirect ? buildOAuthFlowCookie("redirect") : "";
 
   return new Response(null, {
     status: 302,
     headers: {
       Location: `https://github.com/login/oauth/authorize?${params.toString()}`,
-      ...(cookies ? { "Set-Cookie": cookies } : {}),
+      "Set-Cookie": buildOAuthFlowCookie("redirect"),
     },
   });
 };

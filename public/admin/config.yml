@@ -27,19 +27,15 @@ collections:
   - name: "blog-finops"
     label: "FinOps Pro"
     label_singular: "Post — FinOps Pro"
-    description: "Blog em finopspro.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
+    description: "Blog em finopspro.com.br. Rascunho = checkbox no post."
     folder: "src/content/blog/finops"
-    path: "{slug}"
     create: true
     slug: "{{slug}}"
     extension: "mdx"
     format: "frontmatter"
     editor:
       preview: false
-    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
-    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     fields:
       - label: "Título"
         name: title
@@ -121,19 +117,15 @@ collections:
   - name: "blog-prive"
     label: "Universo Privê"
     label_singular: "Post — Universo Privê"
-    description: "Blog em universoprive.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
+    description: "Blog em universoprive.com.br. Rascunho = checkbox no post."
     folder: "src/content/blog/prive"
-    path: "{slug}"
     create: true
     slug: "{{slug}}"
     extension: "mdx"
     format: "frontmatter"
     editor:
       preview: false
-    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
-    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     fields:
       - label: "Título"
         name: title
@@ -215,19 +207,15 @@ collections:
   - name: "blog-techcorp"
     label: "TechCorp Solutions"
     label_singular: "Post — TechCorp Solutions"
-    description: "Blog em techcorp.com.br. Rascunho = checkbox «Rascunho (não indexar)» no post."
+    description: "Blog em techcorp.com.br. Rascunho = checkbox no post."
     folder: "src/content/blog/techcorp"
-    path: "{slug}"
     create: true
     slug: "{{slug}}"
     extension: "mdx"
     format: "frontmatter"
     editor:
       preview: false
-    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
-    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     fields:
       - label: "Título"
         name: title

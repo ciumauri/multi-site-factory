@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Multi-Site Factory — CMS</title>
-    <link href="/admin/config.yml?v=20260722" type="text/yaml" rel="cms-config-url" />
     <meta http-equiv="Cache-Control" content="no-store" />
+    <title>Multi-Site Factory — CMS</title>
+    <!-- ?v= busta cache do YAML; path/sortable quebrados foram removidos do config -->
+    <link href="/admin/config.yml?v=20260722b" type="text/yaml" rel="cms-config-url" />
     <style>
       body {
         margin: 0;
@@ -51,6 +52,20 @@
       .login-card a:hover {
         background: #32383f;
       }
+      .login-card button.reset {
+        margin-top: 1rem;
+        background: transparent;
+        border: 1px solid #444;
+        color: #a3a3a3;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .login-card button.reset:hover {
+        color: #fff;
+        border-color: #888;
+      }
     </style>
   </head>
   <body>
@@ -58,11 +73,35 @@
       <h1>Multi-Site Factory</h1>
       <p>Gerencie o blog de todos os sites (FinOps Pro, Universo Privê, …) com login GitHub.</p>
       <a href="/api/cms-auth?flow=redirect">Entrar com GitHub</a>
+      <button type="button" class="reset" id="reset-cms">
+        Limpar cache do CMS (se a lista estiver vazia)
+      </button>
     </div>
 
     <script>
       (function () {
         var USER_KEY = "decap-cms-user";
+
+        function clearCmsCache() {
+          try {
+            var keep = {};
+            keep[USER_KEY] = localStorage.getItem(USER_KEY);
+            keep["netlify-cms-user"] = localStorage.getItem("netlify-cms-user");
+            localStorage.clear();
+            if (keep[USER_KEY]) localStorage.setItem(USER_KEY, keep[USER_KEY]);
+            if (keep["netlify-cms-user"])
+              localStorage.setItem("netlify-cms-user", keep["netlify-cms-user"]);
+          } catch (e) {}
+          try {
+            if (window.indexedDB && indexedDB.databases) {
+              indexedDB.databases().then(function (dbs) {
+                (dbs || []).forEach(function (db) {
+                  if (db && db.name) indexedDB.deleteDatabase(db.name);
+                });
+              });
+            }
+          } catch (e) {}
+        }
 
         function hasSession() {
           try {
@@ -79,18 +118,34 @@
 
         function showLogin() {
           document.getElementById("root").hidden = false;
+          var btn = document.getElementById("reset-cms");
+          if (btn) {
+            btn.onclick = function () {
+              clearCmsCache();
+              alert("Cache limpo. Faça login de novo.");
+              window.location.href = "/admin/";
+            };
+          }
         }
 
         function loadCms() {
-          // Limpa estado antigo de filtros (Rascunhos/Publicados) que esvaziam a lista
+          // Uma vez por versão: limpa sort/filter persistidos que zeravam a lista
+          var FLAG = "msf-cms-reset-20260722b";
           try {
-            Object.keys(localStorage).forEach(function (k) {
-              if (/filter|viewFilter/i.test(k)) localStorage.removeItem(k);
-            });
+            if (!localStorage.getItem(FLAG)) {
+              clearCmsCache();
+              localStorage.setItem(FLAG, "1");
+            }
           } catch (e) {}
+
           var script = document.createElement("script");
+          // Versão fixa — ^3.8.0 puxava 3.14 e quebrava path/sort
           script.src =
-            "https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js";
+            "https://unpkg.com/decap-cms@3.8.4/dist/decap-cms.js";
+          script.onerror = function () {
+            document.body.innerHTML =
+              "<p style='color:#fff;padding:2rem'>Falha ao carregar Decap CMS. Recarregue a página.</p>";
+          };
           document.body.appendChild(script);
         }
 

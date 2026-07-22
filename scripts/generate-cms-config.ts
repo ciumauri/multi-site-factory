@@ -116,22 +116,21 @@ function buildConfig(): string {
   const collections = sites
     .map((site) => {
       const folder = `src/content/blog/${site.contentFolder}`;
+      // Coleção plana (sem path): path:"{slug}" no Decap 3.14 filtrava tudo
+      // e a lista ficava "Nenhuma Entrada". sortable_fields custom com
+      // boolean (noindex) também quebrava a ordenação.
       return `  - name: "blog-${site.id}"
     label: "${site.name}"
     label_singular: "Post — ${site.name}"
-    description: "Blog em ${site.domain}. Rascunho = checkbox «Rascunho (não indexar)» no post."
+    description: "Blog em ${site.domain}. Rascunho = checkbox no post."
     folder: "${folder}"
-    path: "{slug}"
     create: true
     slug: "{{slug}}"
     extension: "mdx"
     format: "frontmatter"
     editor:
       preview: false
-    # Sem view_filters: o Decap aplica RegExp em boolean e os filtros
-    # Rascunhos/Publicados esvaziam a lista. Rascunho = checkbox "noindex" no post.
     summary: "{{title}} — {{pubDate}}"
-    sortable_fields: ["pubDate", "title", "updatedDate", "noindex"]
     fields:
 ${blogFields(site.id, site.contentFolder)}`;
     })

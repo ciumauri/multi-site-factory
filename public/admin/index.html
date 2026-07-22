@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Multi-Site Factory — CMS</title>
-    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <link href="/admin/config.yml?v=20260722" type="text/yaml" rel="cms-config-url" />
+    <meta http-equiv="Cache-Control" content="no-store" />
     <style>
       body {
         margin: 0;
@@ -81,6 +82,12 @@
         }
 
         function loadCms() {
+          // Limpa estado antigo de filtros (Rascunhos/Publicados) que esvaziam a lista
+          try {
+            Object.keys(localStorage).forEach(function (k) {
+              if (/filter|viewFilter/i.test(k)) localStorage.removeItem(k);
+            });
+          } catch (e) {}
           var script = document.createElement("script");
           script.src =
             "https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js";

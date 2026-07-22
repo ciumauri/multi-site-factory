@@ -22,7 +22,8 @@
       "CloudTrail",
       "Governança"
     ],
-    "status": "pending"
+    "status": "done",
+    "slug": "cloudtrail-na-pratica-auditoria-seguranca-e-controle-de-custos"
   },
   {
     "keyword": "Amazon DynamoDB modelo de cobrança",
@@ -34,7 +35,8 @@
       "DynamoDB",
       "Serverless"
     ],
-    "status": "pending"
+    "status": "done",
+    "slug": "dynamodb-guia-completo-de-cobranca"
   },
   {
     "keyword": "AWS Compute Optimizer right-sizing",
@@ -46,7 +48,8 @@
       "EC2",
       "Right-Sizing"
     ],
-    "status": "pending"
+    "status": "done",
+    "slug": "aws-compute-optimizer-right-sizing-com-dados-reais"
   },
   {
     "keyword": "Amazon CloudFront custos e otimização",
@@ -58,6 +61,7 @@
       "CloudFront",
       "CDN"
     ],
-    "status": "pending"
+    "status": "done",
+    "slug": "cloudfront-guia-pratico-de-custos-cache-e-otimizacao"
   }
 ]

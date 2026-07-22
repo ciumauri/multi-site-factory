@@ -361,6 +361,7 @@ async function generateArticle(
   const existing = listExistingPosts(site.contentFolder);
   const outline = await generateOutline(site, topic, sectionsCount);
   if (topic.tags?.length) outline.tags = topic.tags;
+  if (topic.title?.trim()) outline.title = topic.title.trim();
   console.log(`  título: ${outline.title}`);
   console.log(`  slug:   ${outline.slug} | ${outline.sections.length} seções`);
 

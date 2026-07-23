@@ -85,7 +85,7 @@ Em geral, o S3 é uma boa opção para conteúdo estático, enquanto o ALB é ma
 A CDN pode reduzir a fatura em várias situações, como:
 * Redução da transferência de dados: ao armazenar o conteúdo em locais próximos aos usuários, a CDN pode reduzir a quantidade de dados que precisam ser transferidos, resultando em economia de custos.
 * Redução do uso de recursos: ao distribuir o conteúdo em vários locais, a CDN pode reduzir a carga nos servidores de origem, resultando em economia de custos com recursos.
-Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo [CloudWatch e logs na AWS: como parar de pagar por observability esquecida](/blog/cloudwatch-logs-custos-aws-finops) no meu blog.
+Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo CloudWatch e logs na AWS: como parar de pagar por observability esquecida no meu blog.
 
 ## Quando a CDN aumenta a fatura
 A CDN pode aumentar a fatura em várias situações, como:
@@ -141,7 +141,7 @@ Ao configurar o CloudFront, é comum cometer erros que podem afetar o desempenho
 Eu me lembro de um projeto em que configurei o CloudFront para uma aplicação web, mas esqueci de configurar o certificado SSL. Isso causou problemas de segurança e afetou a confiabilidade do aplicativo. Para resolver o problema, eu tive que criar um certificado SSL e configurá-lo no CloudFront. Apreendi que a segurança é fundamental ao configurar o CloudFront e que é importante testar e validar a configuração para evitar erros. Agora, eu sempre verifico se o certificado SSL está configurado corretamente antes de implantar o CloudFront.
 
 ## Contexto brasileiro: como o CloudFront impacta os custos no Brasil
-No Brasil, o CloudFront pode impactar significativamente os custos de uma empresa. Com a região sa-east-1 localizada em São Paulo, as empresas brasileiras podem reduzir os custos de transferência de dados e melhorar o desempenho do aplicativo. Além disso, o CloudFront oferece preços competitivos em comparação com outros serviços de CDN. Para saber mais sobre como otimizar custos na AWS, eu recomendo ler o [Guia FinOps para AWS no Brasil: por onde começar em 30 dias](/blog/guia-finops-aws-brasil).
+No Brasil, o CloudFront pode impactar significativamente os custos de uma empresa. Com a região sa-east-1 localizada em São Paulo, as empresas brasileiras podem reduzir os custos de transferência de dados e melhorar o desempenho do aplicativo. Além disso, o CloudFront oferece preços competitivos em comparação com outros serviços de CDN. Para saber mais sobre como otimizar custos na AWS, eu recomendo ler o Guia FinOps para AWS no Brasil: por onde começar em 30 dias.
 
 ## Região sa-east-1: vantagens e desvantagens
 A região sa-east-1 oferece várias vantagens, incluindo:
@@ -206,7 +206,7 @@ Para proteger seus dados no CloudFront, é importante configurar as opções de 
 * Configurar o SSL/TLS para criptografar o tráfego de dados
 * Definir firewalls e regras de segurança para controlar o acesso
 * Utilizar a autenticação e autorização para restringir o acesso aos recursos
-* Ler o artigo [S3, lifecycle e Intelligent-Tiering: FinOps para storage que só cresce](/blog/s3-lifecycle-intelligent-tiering-finops) para aprender mais sobre como proteger seus dados no S3.
+* Ler o artigo S3, lifecycle e Intelligent-Tiering: FinOps para storage que só cresce para aprender mais sobre como proteger seus dados no S3.
 
 ## Monitoramento do CloudFront: como fazer
 Monitorar o CloudFront é essencial para entender o desempenho, a segurança e os custos da sua distribuição. Minha ferramenta principal para isso é o CloudWatch. Lá, eu sempre olho as métricas de `Requests`, `BytesDownloaded`, `CacheHitRate`, `OriginLatency` e `ErrorRate`. Configurar alarmes para `CacheHitRate` abaixo de um certo percentual (tipo, menos de 80% é sinal de alerta) ou para picos de `ErrorRate` é uma prática que me salvou algumas vezes.
@@ -241,7 +241,7 @@ A fatura do CloudFront pode ser traiçoeira se você não souber onde olhar. O p
 
 Outra estratégia é usar a compressão. Se o conteúdo é comprimido, menos bytes são transferidos, o que reduz o custo de Data Transfer Out. E não subestime o custo de invalidações! Invalidar o cache tem um custo por cada path invalidado, e fazer isso em excesso pode ser bem caro. Eu já vi um cliente que invalidava o cache de *todos* os arquivos a cada deploy, gastando uma fortuna desnecessária. A maioria das distribuições se beneficia de um bom controle de versão dos arquivos (ex: `main.css?v=123`) e um longo TTL, em vez de invalidações.
 
-Por fim, entenda as classes de preço. Para a maioria das aplicações no Brasil, a "Price Class 100" (que inclui apenas as regiões de Edge mais baratas, incluindo a América do Sul) já é suficiente e pode gerar uma economia. Se seus usuários estão majoritariamente no Brasil, talvez você não precise de Edge Locations na Ásia ou na Europa. Faço essa análise frequentemente como parte do [Checklist de auditoria de custos AWS em 30 dias](/blog/checklist-auditoria-custos-aws-30-dias).
+Por fim, entenda as classes de preço. Para a maioria das aplicações no Brasil, a "Price Class 100" (que inclui apenas as regiões de Edge mais baratas, incluindo a América do Sul) já é suficiente e pode gerar uma economia. Se seus usuários estão majoritariamente no Brasil, talvez você não precise de Edge Locations na Ásia ou na Europa. Faço essa análise frequentemente como parte do Checklist de auditoria de custos AWS em 30 dias.
 
 ## Exemplo de caso de sucesso com o CloudFront
 Uma vez, ajudei uma empresa de e-commerce de médio porte aqui do sul do Brasil que estava com problemas de performance no site, especialmente em horários de pico. O site era hospedado em um conjunto de instâncias EC2 com um ALB na frente, e servia muitos arquivos estáticos (CSS, JS, imagens de produtos). A latência para usuários de outras regiões do Brasil era alta, e o ALB ficava sobrecarregado.
@@ -307,7 +307,7 @@ Para quem quer se aprofundar ainda mais no CloudFront, a própria AWS oferece um
 
 Outra fonte excelente são as palestras do AWS re:Invent e outros eventos da AWS. Muitas delas abordam casos de uso reais, otimizações de custos e melhores práticas para o CloudFront. Você consegue encontrar esses vídeos no YouTube.
 
-Para entender como o CloudFront se encaixa na sua fatura e como analisar os custos, é fundamental ter uma boa base em gerenciamento de custos na AWS. Sugiro dar uma olhada no meu artigo sobre [AWS Cost Explorer e CUR: como ler a fatura sem se perder](/blog/cost-explorer-cur-aws-guia-pratico). Entender as categorias de cobrança do CloudFront dentro do contexto geral da sua fatura vai te dar uma visão muito mais clara de onde o dinheiro está indo e como você pode economizar. Existem também muitos blogs de engenheiros e consultores que compartilham experiências práticas e soluções para problemas comuns. Fique atento às comunidades online, como fóruns e grupos de FinOps, onde a troca de conhecimento é constante e valiosa.
+Para entender como o CloudFront se encaixa na sua fatura e como analisar os custos, é fundamental ter uma boa base em gerenciamento de custos na AWS. Sugiro dar uma olhada no meu artigo sobre AWS Cost Explorer e CUR: como ler a fatura sem se perder. Entender as categorias de cobrança do CloudFront dentro do contexto geral da sua fatura vai te dar uma visão muito mais clara de onde o dinheiro está indo e como você pode economizar. Existem também muitos blogs de engenheiros e consultores que compartilham experiências práticas e soluções para problemas comuns. Fique atento às comunidades online, como fóruns e grupos de FinOps, onde a troca de conhecimento é constante e valiosa.
 
 ## Muito além do CloudFront: outras tecnologias de CDN
 
@@ -340,7 +340,7 @@ Também sou grato à comunidade FinOps no Brasil. As discussões em grupos, os m
 
 Se você chegou até aqui, já entendeu que o CloudFront não é apenas um luxo para grandes empresas, mas uma ferramenta estratégica essencial para qualquer negócio que busca performance, segurança e otimização de custos na nuvem. Meu conselho é: não espere mais. Comece pequeno, experimente. Configure uma distribuição simples para seus arquivos estáticos no S3 e veja a diferença na latência e no custo de transferência de dados.
 
-O medo de adicionar complexidade ou custo é comum, mas garanto que os benefícios superam em muito os desafios iniciais. Use o que aprendeu sobre cache hit ratio, sobre as classes de preço e as estratégias de otimização. Monitore os resultados, ajuste as políticas de cache e veja sua fatura diminuir, ao mesmo tempo em que a experiência do seu usuário melhora. Se a otimização de custos é uma prioridade para você, e sei que é para muitos no Brasil, o CloudFront deve estar no seu radar. Para uma visão mais ampla de como iniciar uma cultura de otimização, sugiro dar uma olhada no meu artigo sobre [Guia FinOps para AWS no Brasil: por onde começar em 30 dias](/blog/guia-finops-aws-brasil). Comece hoje e sinta o impacto.
+O medo de adicionar complexidade ou custo é comum, mas garanto que os benefícios superam em muito os desafios iniciais. Use o que aprendeu sobre cache hit ratio, sobre as classes de preço e as estratégias de otimização. Monitore os resultados, ajuste as políticas de cache e veja sua fatura diminuir, ao mesmo tempo em que a experiência do seu usuário melhora. Se a otimização de custos é uma prioridade para você, e sei que é para muitos no Brasil, o CloudFront deve estar no seu radar. Para uma visão mais ampla de como iniciar uma cultura de otimização, sugiro dar uma olhada no meu artigo sobre Guia FinOps para AWS no Brasil: por onde começar em 30 dias. Comece hoje e sinta o impacto.
 
 ## Conclusão
 

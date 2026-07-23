@@ -45,7 +45,7 @@ A arquitetura do CloudTrail é bem robusta e pensada para ser global e resilient
 
 Os eventos capturados são então entregues a um bucket S3 que você especifica na configuração da sua trilha. O S3 é o destino padrão e recomendado por ser seguro, escalável e com baixo custo de armazenamento. Os arquivos de log são formatados em JSON e entregues regularmente, geralmente a cada 5-10 minutos, mas isso pode variar.
 
-Além de entregar para o S3, você pode configurar sua trilha para enviar os eventos também para o Amazon CloudWatch Logs. Isso é super útil para monitoramento em tempo real, criação de alarmes e integração com outras ferramentas de SIEM. É aqui que o bicho pega para muitos clientes que não otimizam o CloudWatch Logs e acabam com a fatura alta, um ponto que já abordei em [CloudWatch e logs na AWS: como parar de pagar por observability esquecida](/blog/cloudwatch-logs-custos-aws-finops). Para buscas mais avançadas e análises históricas, o Amazon Athena pode ser usado diretamente nos logs do S3.
+Além de entregar para o S3, você pode configurar sua trilha para enviar os eventos também para o Amazon CloudWatch Logs. Isso é super útil para monitoramento em tempo real, criação de alarmes e integração com outras ferramentas de SIEM. É aqui que o bicho pega para muitos clientes que não otimizam o CloudWatch Logs e acabam com a fatura alta, um ponto que já abordei em CloudWatch e logs na AWS: como parar de pagar por observability esquecida. Para buscas mais avançadas e análises históricas, o Amazon Athena pode ser usado diretamente nos logs do S3.
 
 ## Como o AWS CloudTrail ajuda na auditoria e conformidade
 
@@ -165,7 +165,7 @@ O CloudTrail não é só para quando "o bicho pega"; ele é uma ferramenta de us
 
 3.  **Resolução de Problemas Operacionais:** Quantas vezes você já ouviu "quem apagou isso?" ou "quem mudou a configuração daquele serviço?" O CloudTrail responde a essas perguntas. Ele me ajuda a identificar rapidamente qual usuário ou serviço fez uma alteração que causou uma interrupção ou um comportamento inesperado.
 
-4.  **Otimização de Custos (FinOps):** Parece contraintuitivo, mas o CloudTrail pode ajudar a otimizar custos. Ao analisar os eventos de dados, consigo identificar serviços ou usuários que estão gerando um volume excessivo de chamadas de API desnecessárias, especialmente para S3 ou Lambda. Isso me permite ajustar permissões ou configurações para reduzir o tráfego e, consequentemente, a fatura. Para aprofundar nessa análise, o [AWS Cost Explorer e CUR](/blog/cost-explorer-cur-aws-guia-pratico) são parceiros ideais.
+4.  **Otimização de Custos (FinOps):** Parece contraintuitivo, mas o CloudTrail pode ajudar a otimizar custos. Ao analisar os eventos de dados, consigo identificar serviços ou usuários que estão gerando um volume excessivo de chamadas de API desnecessárias, especialmente para S3 ou Lambda. Isso me permite ajustar permissões ou configurações para reduzir o tráfego e, consequentemente, a fatura. Para aprofundar nessa análise, o AWS Cost Explorer e CUR são parceiros ideais.
 
 ## Exemplo prático de como o AWS CloudTrail ajudou a resolver um problema de segurança
 
@@ -219,7 +219,7 @@ Com o CloudTrail, eu consigo rastrear ações como: "Quem lançou aquela instân
 
 Agora que sabemos o papel do CloudTrail na identificação, vamos à prática: como ele ajuda a *reduzir* os custos. A chave é a visibilidade. Quando você tem visibilidade sobre as ações que impactam o custo, pode agir. Por exemplo, já usei o CloudTrail para identificar um script de CI/CD que estava criando volumes EBS e não os deletava após o uso. Os volumes ficavam lá, parados, gerando custo. Com o log do CloudTrail, conseguimos identificar o script, corrigir o erro e evitar o desperdício.
 
-Outro cenário comum é a detecção de recursos ociosos. Se uma instância EC2 foi parada, mas não terminada, ela ainda pode estar gerando custo de EBS. O CloudTrail pode mostrar quem parou a instância e quem *não* a terminou. Podemos criar alertas para ações específicas que geram custos, como a criação de um NAT Gateway em uma VPC que já possui um, ou a criação de um recurso de alta capacidade fora das políticas da empresa. Essencialmente, o CloudTrail transforma o "quem" e "o quê" em "como podemos otimizar". Para mais dicas sobre como isso se encaixa numa estratégia maior, recomendo dar uma olhada no meu [Guia FinOps para AWS no Brasil: por onde começar em 30 dias](/blog/guia-finops-aws-brasil).
+Outro cenário comum é a detecção de recursos ociosos. Se uma instância EC2 foi parada, mas não terminada, ela ainda pode estar gerando custo de EBS. O CloudTrail pode mostrar quem parou a instância e quem *não* a terminou. Podemos criar alertas para ações específicas que geram custos, como a criação de um NAT Gateway em uma VPC que já possui um, ou a criação de um recurso de alta capacidade fora das políticas da empresa. Essencialmente, o CloudTrail transforma o "quem" e "o quê" em "como podemos otimizar". Para mais dicas sobre como isso se encaixa numa estratégia maior, recomendo dar uma olhada no meu Guia FinOps para AWS no Brasil: por onde começar em 30 dias.
 
 ## Análise de custos do AWS CloudTrail
 
@@ -254,7 +254,7 @@ Lidar com eventos de dados em larga escala no CloudTrail é um desafio real, esp
 
 Primeiro, configure os *data events* com muito cuidado. Não habilite para todos os buckets S3 ou todas as funções Lambda se não for estritamente necessário. Use filtros para incluir ou excluir buckets específicos, ou até mesmo prefixos de objetos em buckets. Por exemplo, se você só precisa monitorar acesso a dados sensíveis, filtre por `s3:ObjectCreated:*` e `s3:ObjectDeleted` em pastas específicas, e não `s3:GetObject` para tudo.
 
-Para os logs que são gerados, eu sempre configuro políticas de ciclo de vida no S3 para mover os arquivos para [S3, lifecycle e Intelligent-Tiering: FinOps para storage que só cresce](/blog/s3-lifecycle-intelligent-tiering-finops) depois de 30 ou 60 dias, e depois arquivar no Glacier Deep Archive se a conformidade exigir retenção de longo prazo. Isso reduz o custo de armazenamento.
+Para os logs que são gerados, eu sempre configuro políticas de ciclo de vida no S3 para mover os arquivos para S3, lifecycle e Intelligent-Tiering: FinOps para storage que só cresce depois de 30 ou 60 dias, e depois arquivar no Glacier Deep Archive se a conformidade exigir retenção de longo prazo. Isso reduz o custo de armazenamento.
 
 Se você precisa de análise em tempo real para um volume gigantesco, pode integrar o CloudTrail com o Amazon Kinesis Data Firehose para transmitir os logs para um destino como o Amazon OpenSearch Service, onde a indexação e busca são mais rápidas do que no S3/Athena para cenários de alta frequência. Mas para a maioria dos casos de auditoria, S3 e Athena são suficientes, desde que você filtre bem.
 
@@ -331,7 +331,7 @@ Quando começo a trabalhar com um cliente, a primeira coisa que faço é desmist
 
 A gente senta, eu abro o console e mostro um evento simples, tipo um `RunInstances`. A gente vê o usuário, o `eventName`, os parâmetros. Depois, a gente passa para algo mais complexo, como a criação de um `IAMUser` e a anexação de uma política. Eu sempre enfatizo a importância de entender o `userIdentity` para saber a origem da ação (usuário IAM, role, root user).
 
-Em um segundo momento, mostro como usar o CloudWatch Logs para criar alarmes sobre eventos críticos e como usar o Athena para consultas mais profundas e para investigação. É crucial que eles entendam que o CloudTrail não só protege, mas também ajuda a otimizar. Ao saber quem está criando recursos, por exemplo, fica mais fácil identificar gargalos e responsabilidades de custo. Inclusive, é uma parte essencial do que abordo no [Checklist de auditoria de custos AWS em 30 dias](/blog/checklist-auditoria-custos-aws-30-dias). A chave é empoderar a equipe a usar a ferramenta no dia a dia, não só quando o bicho pega.
+Em um segundo momento, mostro como usar o CloudWatch Logs para criar alarmes sobre eventos críticos e como usar o Athena para consultas mais profundas e para investigação. É crucial que eles entendam que o CloudTrail não só protege, mas também ajuda a otimizar. Ao saber quem está criando recursos, por exemplo, fica mais fácil identificar gargalos e responsabilidades de custo. Inclusive, é uma parte essencial do que abordo no Checklist de auditoria de custos AWS em 30 dias. A chave é empoderar a equipe a usar a ferramenta no dia a dia, não só quando o bicho pega.
 
 ## Dicas para a implementação do AWS CloudTrail em empresas de diferentes tamanhos
 
@@ -412,7 +412,7 @@ Implementar o CloudTrail é crucial, mas não é um mar de rosas. No dia a dia, 
 
 *   **Visibilidade Total:** A maior vantagem. Você sabe quem fez o quê, quando e onde. Não tem preço para segurança e compliance.
 *   **Detecção Proativa de Ameaças:** Integrado com GuardDuty e Security Hub, o CloudTrail permite identificar atividades suspeitas antes que se tornem um problema.
-*   **Otimização de Custos:** Ao auditar a criação e uso de recursos, é possível identificar recursos ociosos ou mal configurados, contribuindo para a redução da fatura. Para startups, isso é ainda mais crítico, como discuto em [FinOps para startups na AWS: prioridades quando a fatura ainda é pequena](/blog/finops-startups-aws-prioridades).
+*   **Otimização de Custos:** Ao auditar a criação e uso de recursos, é possível identificar recursos ociosos ou mal configurados, contribuindo para a redução da fatura. Para startups, isso é ainda mais crítico, como discuto em FinOps para startups na AWS: prioridades quando a fatura ainda é pequena.
 *   **Base para Conformidade:** É a prova auditável que regulamentações como LGPD, PCI DSS e HIPAA exigem.
 
 ## A importância da documentação ao usar o AWS CloudTrail
@@ -465,7 +465,7 @@ Ele ajuda a gerenciar riscos de várias formas:
 *   **Monitoramento de alterações críticas:** Mudanças em Security Groups, IAM Policies, ou configurações de rede são riscos altos. O CloudTrail te dá visibilidade imediata.
 *   **Resposta a incidentes:** Quando algo dá errado, o CloudTrail é a primeira ferramenta que eu uso para investigar. Ele acelera a identificação da causa raiz, minimizando o impacto do incidente.
 
-Ter uma boa governança FinOps também passa por ter controle sobre quem acessa o quê. O CloudTrail é uma ferramenta essencial para isso, garantindo que as políticas de segurança e acesso estejam sendo cumpridas. Se você quer entender mais sobre como governar seu ambiente, dá uma olhada no artigo sobre [Governança FinOps para times pequenos: processo sem burocracia](/blog/governanca-finops-times-pequenos).
+Ter uma boa governança FinOps também passa por ter controle sobre quem acessa o quê. O CloudTrail é uma ferramenta essencial para isso, garantindo que as políticas de segurança e acesso estejam sendo cumpridas. Se você quer entender mais sobre como governar seu ambiente, dá uma olhada no artigo sobre Governança FinOps para times pequenos: processo sem burocracia.
 
 ## Como o AWS CloudTrail pode ser usado para detectar e prevenir ataques cibernéticos
 
@@ -521,7 +521,7 @@ Com o CloudTrail, essa visibilidade muda.
 
 *   **Segurança e Desenvolvimento:** A equipe de segurança consegue auditar as ações dos desenvolvedores nas contas da AWS. Isso não é para punir, mas para identificar padrões de uso que podem ser arriscados, ou para garantir que as políticas de IAM estão sendo seguidas. Se um dev tentar algo que não deveria, o CloudTrail registra, e a equipe de segurança pode usar isso para educar e reforçar as boas práticas, sem aquela conversa de "quem foi que fez isso?" que ninguém sabe responder.
 *   **Operações e Desenvolvimento:** Quando algo quebra ou um recurso para de funcionar, a primeira pergunta é "o que mudou?". Em vez de cada um ficar investigando sua parte, um `aws cloudtrail lookup-events` bem direcionado pode mostrar exatamente quem fez a última alteração relevante. Isso economiza horas de troubleshooting e evita o famoso "jogo da culpa". Eu já vi isso acontecer várias vezes: um desenvolvedor altera uma regra de Security Group, o acesso é bloqueado, e a equipe de operações gasta um tempão até descobrir o que aconteceu. Com o CloudTrail, a linha do tempo é clara.
-*   **FinOps e Engenharia:** Se a fatura da AWS explode e ninguém sabe por quê, o CloudTrail pode ser o primeiro lugar para procurar. Ele não vai te dar o custo direto, mas vai te mostrar quais serviços foram provisionados, alterados ou deletados. Combinado com [Tags de alocação de custo na AWS: showback sem planilha infinita](/blog/tags-alocacao-custo-aws-finops), você tem uma imagem completa de quem fez o quê e o impacto financeiro. Isso promove uma cultura de responsabilidade fiscal na nuvem.
+*   **FinOps e Engenharia:** Se a fatura da AWS explode e ninguém sabe por quê, o CloudTrail pode ser o primeiro lugar para procurar. Ele não vai te dar o custo direto, mas vai te mostrar quais serviços foram provisionados, alterados ou deletados. Combinado com Tags de alocação de custo na AWS: showback sem planilha infinita, você tem uma imagem completa de quem fez o quê e o impacto financeiro. Isso promove uma cultura de responsabilidade fiscal na nuvem.
 
 Essa transparência facilita a vida de todo mundo. Em vez de suposições, temos fatos registrados. Isso gera confiança e agilidade na resolução de problemas, porque a informação está lá, acessível e auditável.
 

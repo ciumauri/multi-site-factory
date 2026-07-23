@@ -1,10 +1,14 @@
 ---
 title: "AWS Compute Optimizer: Right-Sizing com Dados Reais"
-description: "Otimize os recursos de computação na AWS com o Compute Optimizer, aprenda a interpretar recomendações e a integrar com o ciclo FinOps mensal."
-pubDate: 2026-07-22
-image: "/images/finops/posts/aws-compute-optimizer-right-sizing-com-dados-reais-cover.png"
-tags: ["FinOps", "AWS", "EC2", "Right-Sizing"]
-noindex: false
+description: Otimize os recursos de computação na AWS com o Compute Optimizer,
+  aprenda a interpretar recomendações e a integrar com o ciclo FinOps mensal.
+pubDate: 2026-07-23
+image: /images/finops/posts/aws-compute-optimizer-right-sizing-com-dados-reais-cover.png
+tags:
+  - FinOps
+  - AWS
+  - EC2
+  - Right-Sizing
 qualityChecklist:
   clearTitle: true
   seoDescription: true
@@ -14,8 +18,8 @@ qualityChecklist:
   ogImageIfPillar: true
   tagsSet: true
   linkedInPlanned: false
+noindex: false
 ---
-
 Já trabalhei em projetos onde o dimensionamento inadequado de instâncias na AWS resultou em desperdício de recursos e aumento desnecessário dos custos. Isso é um problema comum que encontro em contas reais.
 
 Neste guia, você vai aprender a utilizar o **AWS Compute Optimizer** para realizar o right-sizing correto das instâncias, aproveitando dados reais para otimizar os custos e melhorar a eficiência dos recursos na nuvem.
@@ -38,17 +42,17 @@ O que ele otimiza? Instâncias EC2, Auto Scaling groups, volumes EBS, funções 
 
 Para entender o Compute Optimizer, é fundamental ter clareza nos conceitos de right-sizing. No meu dia a dia, eu divido em três cenários principais:
 
-*   **Over-provisioning (Superdimensionamento):** É o erro mais comum. Você aloca mais recursos do que a sua aplicação realmente precisa. Pense em uma instância `m5.large` rodando um microserviço que mal usa um `t3.small`. Isso acontece por precaução, por falta de tempo para otimizar ou por não saber exatamente qual o perfil de carga. O impacto é direto no bolso: você paga por recursos ociosos.
-*   **Under-provisioning (Subdimensionamento):** O oposto. Sua aplicação não tem recursos suficientes para rodar bem. Uma instância `t3.micro` tentando rodar um banco de dados de produção, por exemplo. Isso leva a gargalos de CPU, memória, I/O, latência alta e uma experiência ruim para o usuário. O custo aqui não é financeiro direto, mas indireto: perda de clientes, retrabalho, lentidão.
-*   **Right-Sizing (Dimensionamento correto):** É o ponto de equilíbrio. Usar a instância EC2, o volume EBS ou a função Lambda com a configuração ideal (CPU, memória, tipo de armazenamento) para a sua carga de trabalho. O objetivo é maximizar a eficiência, garantindo a performance necessária com o menor custo possível. É um processo contínuo, não um evento único, porque as cargas de trabalho mudam.
+* **Over-provisioning (Superdimensionamento):** É o erro mais comum. Você aloca mais recursos do que a sua aplicação realmente precisa. Pense em uma instância `m5.large` rodando um microserviço que mal usa um `t3.small`. Isso acontece por precaução, por falta de tempo para otimizar ou por não saber exatamente qual o perfil de carga. O impacto é direto no bolso: você paga por recursos ociosos.
+* **Under-provisioning (Subdimensionamento):** O oposto. Sua aplicação não tem recursos suficientes para rodar bem. Uma instância `t3.micro` tentando rodar um banco de dados de produção, por exemplo. Isso leva a gargalos de CPU, memória, I/O, latência alta e uma experiência ruim para o usuário. O custo aqui não é financeiro direto, mas indireto: perda de clientes, retrabalho, lentidão.
+* **Right-Sizing (Dimensionamento correto):** É o ponto de equilíbrio. Usar a instância EC2, o volume EBS ou a função Lambda com a configuração ideal (CPU, memória, tipo de armazenamento) para a sua carga de trabalho. O objetivo é maximizar a eficiência, garantindo a performance necessária com o menor custo possível. É um processo contínuo, não um evento único, porque as cargas de trabalho mudam.
 
 Em resumo, o Compute Optimizer te ajuda a sair do over ou under-provisioning e chegar ao right-sizing.
 
-| Cenário          | Descrição                                                                         | Impacto no Custo         | Impacto na Performance |
-| :--------------- | :-------------------------------------------------------------------------------- | :----------------------- | :--------------------- |
-| Over-provisioning | Mais recursos do que o necessário.                                                | Alto (desperdício)       | OK (mas ineficiente)   |
-| Under-provisioning | Menos recursos do que o necessário.                                               | Baixo (mas alto indireto) | Ruim                    |
-| Right-Sizing     | Recursos ideais para a carga de trabalho, sem desperdício e com performance ótima. | Otimizado                | Ótima                   |
+| Cenário            | Descrição                                                                          | Impacto no Custo          | Impacto na Performance |
+| ------------------ | ---------------------------------------------------------------------------------- | ------------------------- | ---------------------- |
+| Over-provisioning  | Mais recursos do que o necessário.                                                 | Alto (desperdício)        | OK (mas ineficiente)   |
+| Under-provisioning | Menos recursos do que o necessário.                                                | Baixo (mas alto indireto) | Ruim                   |
+| Right-Sizing       | Recursos ideais para a carga de trabalho, sem desperdício e com performance ótima. | Otimizado                 | Ótima                  |
 
 ## Arquitetura do AWS Compute Optimizer
 
@@ -96,9 +100,9 @@ Outra configuração importante é a preferência de otimização. O Compute Opt
 
 Uma vez que as recomendações começam a aparecer, o segredo é saber interpretá-las. O Compute Optimizer categoriza os recursos em três tipos de "finding":
 
-*   **Overprovisioned (Superdimensionado):** O recurso está subutilizado, e uma instância menor ou com menos capacidade seria suficiente, gerando economia. É o cenário mais comum que vejo, especialmente em ambientes de desenvolvimento.
-*   **Underprovisioned (Subdimensionado):** O recurso está sofrendo com alta utilização e pode estar impactando o desempenho da aplicação. Ele sugere uma instância maior ou com mais capacidade para resolver gargalos.
-*   **Optimized (Otimizado):** O recurso está usando a capacidade de forma eficiente e não há uma recomendação de mudança.
+* **Overprovisioned (Superdimensionado):** O recurso está subutilizado, e uma instância menor ou com menos capacidade seria suficiente, gerando economia. É o cenário mais comum que vejo, especialmente em ambientes de desenvolvimento.
+* **Underprovisioned (Subdimensionado):** O recurso está sofrendo com alta utilização e pode estar impactando o desempenho da aplicação. Ele sugere uma instância maior ou com mais capacidade para resolver gargalos.
+* **Optimized (Otimizado):** O recurso está usando a capacidade de forma eficiente e não há uma recomendação de mudança.
 
 Cada recomendação vem com detalhes como a instância atual, a instância recomendada, o percentual de economia ou ganho de desempenho esperado e um "Performance risk". Esse risco é importante: ele indica a probabilidade de a mudança impactar negativamente a performance. Recomendações com baixo risco são mais fáceis de aceitar, mas as de alto risco exigem mais testes e validação. Eu sempre olho as métricas de CPU, memória (se o CloudWatch Agent estiver configurado), e rede para entender o porquê da recomendação.
 
@@ -106,11 +110,11 @@ Cada recomendação vem com detalhes como a instância atual, a instância recom
 
 No meu trabalho, vejo o Compute Optimizer sendo um divisor de águas em várias situações. Os casos mais comuns incluem:
 
-*   **Ambientes de Desenvolvimento e Homologação:** É o campeão de recursos superdimensionados. Muitas vezes, os desenvolvedores provisionam instâncias maiores "para garantir", e elas ficam ociosas 80% do tempo. O CO aponta essas oportunidades de economia na hora.
-*   **Sistemas Legados Migrados:** Aplicações antigas que foram "lift-and-shift" para a nuvem sem um planejamento adequado de right-sizing. Elas acabam rodando em instâncias que replicam o hardware on-premise, que geralmente era superdimensionado.
-*   **Cargas de Trabalho "Spiky":** Aplicações com picos de uso esporádicos que, para evitar problemas, ficam em instâncias grandes o tempo todo. O CO pode sugerir instâncias menores com Burst Capacity (como as famílias T) ou ajudar a refinar as configurações de auto scaling.
-*   **Bancos de Dados em EC2:** Embora o RDS seja a recomendação para muitos, ainda há muitos bancos de dados rodando em instâncias EC2. O CO ajuda a garantir que essas máquinas não estejam nem sub nem superdimensionadas, otimizando tanto performance quanto custo.
-*   **Novos Projetos com Estimativas Conservadoras:** No início de um projeto, é comum superestimar a demanda. O CO serve como um "segundo par de olhos" para ajustar o provisionamento à medida que o uso real se estabiliza.
+* **Ambientes de Desenvolvimento e Homologação:** É o campeão de recursos superdimensionados. Muitas vezes, os desenvolvedores provisionam instâncias maiores "para garantir", e elas ficam ociosas 80% do tempo. O CO aponta essas oportunidades de economia na hora.
+* **Sistemas Legados Migrados:** Aplicações antigas que foram "lift-and-shift" para a nuvem sem um planejamento adequado de right-sizing. Elas acabam rodando em instâncias que replicam o hardware on-premise, que geralmente era superdimensionado.
+* **Cargas de Trabalho "Spiky":** Aplicações com picos de uso esporádicos que, para evitar problemas, ficam em instâncias grandes o tempo todo. O CO pode sugerir instâncias menores com Burst Capacity (como as famílias T) ou ajudar a refinar as configurações de auto scaling.
+* **Bancos de Dados em EC2:** Embora o RDS seja a recomendação para muitos, ainda há muitos bancos de dados rodando em instâncias EC2. O CO ajuda a garantir que essas máquinas não estejam nem sub nem superdimensionadas, otimizando tanto performance quanto custo.
+* **Novos Projetos com Estimativas Conservadoras:** No início de um projeto, é comum superestimar a demanda. O CO serve como um "segundo par de olhos" para ajustar o provisionamento à medida que o uso real se estabiliza.
 
 ## Exemplo prático de Right-Sizing com o Compute Optimizer
 
@@ -120,11 +124,11 @@ Ao analisar a recomendação no console, vi que a utilização média de CPU rar
 
 O processo foi simples:
 
-1.  Avisar o time que faria a mudança e escolher uma janela de baixo uso.
-2.  Parar a instância `m5.large`.
-3.  Alterar o tipo de instância para `t3.medium` no console da EC2.
-4.  Iniciar a instância.
-5.  Monitorar as métricas de CPU e memória por algumas horas e fazer alguns testes de homologação.
+1. Avisar o time que faria a mudança e escolher uma janela de baixo uso.
+2. Parar a instância `m5.large`.
+3. Alterar o tipo de instância para `t3.medium` no console da EC2.
+4. Iniciar a instância.
+5. Monitorar as métricas de CPU e memória por algumas horas e fazer alguns testes de homologação.
 
 Tudo funcionou perfeitamente. A aplicação continuou rodando sem problemas, e eu consegui uma economia significativa. Se você quer se aprofundar mais em como escolher instâncias EC2, dá uma olhada no meu artigo sobre [Como escolher instância EC2 sem estourar o orçamento](/blog/como-escolher-instancia-ec2-finops).
 
@@ -132,10 +136,10 @@ Tudo funcionou perfeitamente. A aplicação continuou rodando sem problemas, e e
 
 Vamos quantificar isso. Pegando o exemplo da `m5.large` para `t3.medium` na região `sa-east-1` (São Paulo), os custos de On-Demand (Linux) são:
 
-| Instância | Custo por hora (aprox.) | Custo mensal (730h) |
-| :-------- | :---------------------- | :------------------ |
-| `m5.large` | R$ 0,48                 | R$ 350,40           |
-| `t3.medium`| R$ 0,21                 | R$ 153,30           |
+| Instância   | Custo por hora (aprox.) | Custo mensal (730h) |
+| ----------- | ----------------------- | ------------------- |
+| `m5.large`  | R$ 0,48                 | R$ 350,40           |
+| `t3.medium` | R$ 0,21                 | R$ 153,30           |
 
 *Preços aproximados de On-Demand em `sa-east-1` em fevereiro/2024, considerando um câmbio de R$5,00/USD.*
 
@@ -162,9 +166,10 @@ Com os dados do CO em mãos, mostrei que a instância `t3.medium` já estava est
 A integração do Compute Optimizer com o nosso ciclo FinOps mensal é fundamental. Todo mês, na nossa reunião de FinOps, as recomendações do CO são um dos primeiros itens da pauta. Eu gero um relatório consolidado das contas, focando nas recomendações de otimização de custo e performance. Não é só uma olhada rápida; é uma análise profunda.
 
 Nós olhamos para:
-*   **Recursos subutilizados:** Instâncias que podem ser diminuídas ou desligadas.
-*   **Recursos com gargalo:** Instâncias que precisam de um upgrade para melhorar a performance.
-*   **Recomendações de compra:** Se o CO sugere instâncias que podem ser cobertas por Reserved Instances ou Savings Plans.
+
+* **Recursos subutilizados:** Instâncias que podem ser diminuídas ou desligadas.
+* **Recursos com gargalo:** Instâncias que precisam de um upgrade para melhorar a performance.
+* **Recomendações de compra:** Se o CO sugere instâncias que podem ser cobertas por Reserved Instances ou Savings Plans.
 
 Esse relatório é compartilhado com os líderes de engenharia e os times de desenvolvimento. Discutimos cada recomendação relevante, entendendo o contexto da aplicação. Muitas vezes, uma recomendação de "downgrade" precisa ser validada com o time de dev para garantir que não haverá impacto em um pico não capturado pelo CO. É um processo colaborativo que garante que as otimizações não comprometam a operação. É o que eu chamo de inteligência de custos com sabedoria operacional, algo que detalho mais no nosso [Guia FinOps para AWS no Brasil: por onde começar em 30 dias](/blog/guia-finops-aws-brasil).
 
@@ -173,9 +178,11 @@ Esse relatório é compartilhado com os líderes de engenharia e os times de des
 Pra mim, o Compute Optimizer não é uma ferramenta isolada, mas uma parte integrante do meu fluxo de trabalho diário e semanal. Eu começo a semana com uma verificação rápida no console do AWS Compute Optimizer para identificar "low-hanging fruits" — aquelas recomendações fáceis de implementar que trazem um retorno rápido. Isso geralmente envolve instâncias EC2 que estão claramente superprovisionadas.
 
 Para uma análise mais profunda e automatizada, eu uso a AWS CLI para extrair as recomendações. Por exemplo, para pegar um resumo das recomendações de EC2:
+
 ```bash
 aws compute-optimizer get-recommendation-summaries --region sa-east-1
 ```
+
 Isso me dá uma visão de alto nível. Depois, eu mergulho nas recomendações de instâncias específicas para entender os detalhes. Se vejo algo interessante, abro um item no nosso sistema de tickets (Jira, geralmente) e marco o time responsável. A ideia é que o CO me dê a direção, mas a execução e a validação são sempre feitas em conjunto com os engenheiros de cada time. Ele serve como um "primeiro filtro" de otimização, direcionando minha atenção para onde os dados indicam que há maior potencial de ganho, seja em custo ou em performance.
 
 ## Pequena história de um erro que ensina
@@ -188,67 +195,78 @@ O problema é que essa aplicação tinha um processamento batch pesado que rodav
 
 O Compute Optimizer é uma ferramenta poderosa, mas não é bala de prata. Cometi alguns erros e vi outros times cometerem. Aqui estão os mais comuns:
 
-*   **Aceitar recomendações cegamente:** O CO usa um histórico de 14 dias (ou mais, se configurado), mas não conhece eventos futuros, picos sazonais ou workloads de baixa frequência. Aplicar sem validação pode gerar problemas de performance.
-*   **Ignorar o contexto da aplicação:** Uma recomendação de downgrade pode fazer sentido para a instância isoladamente, mas não para a aplicação se ela depende de uma latência mínima ou tem requisitos de CPU que não se manifestam nos 14 dias de histórico.
-*   **Focar apenas no custo:** Otimização não é só cortar custos. Às vezes, um upgrade de instância (que aumenta o custo) é necessário para melhorar a performance e, consequentemente, a experiência do usuário ou a capacidade de processamento.
-*   **Não considerar grupos de Auto Scaling:** O CO pode recomendar uma instância menor, mas se ela faz parte de um grupo de ASG com uma configuração mínima, a mudança pode não ter o efeito desejado ou ser revertida.
-*   **Não ter dados suficientes:** Para instâncias recém-lançadas ou com histórico de uso muito curto, as recomendações podem ser imprecisas. O CO precisa de um tempo para coletar dados relevantes.
-*   **Esquecer outros componentes:** O CO otimiza EC2, EBS, Lambda, ECS/EKS. Focar apenas em EC2 e esquecer EBS (que pode estar superprovisionado) é um erro comum.
+* **Aceitar recomendações cegamente:** O CO usa um histórico de 14 dias (ou mais, se configurado), mas não conhece eventos futuros, picos sazonais ou workloads de baixa frequência. Aplicar sem validação pode gerar problemas de performance.
+* **Ignorar o contexto da aplicação:** Uma recomendação de downgrade pode fazer sentido para a instância isoladamente, mas não para a aplicação se ela depende de uma latência mínima ou tem requisitos de CPU que não se manifestam nos 14 dias de histórico.
+* **Focar apenas no custo:** Otimização não é só cortar custos. Às vezes, um upgrade de instância (que aumenta o custo) é necessário para melhorar a performance e, consequentemente, a experiência do usuário ou a capacidade de processamento.
+* **Não considerar grupos de Auto Scaling:** O CO pode recomendar uma instância menor, mas se ela faz parte de um grupo de ASG com uma configuração mínima, a mudança pode não ter o efeito desejado ou ser revertida.
+* **Não ter dados suficientes:** Para instâncias recém-lançadas ou com histórico de uso muito curto, as recomendações podem ser imprecisas. O CO precisa de um tempo para coletar dados relevantes.
+* **Esquecer outros componentes:** O CO otimiza EC2, EBS, Lambda, ECS/EKS. Focar apenas em EC2 e esquecer EBS (que pode estar superprovisionado) é um erro comum.
 
 ## Dicas para evitar erros comuns
 
 Para não cair nas armadilhas do Compute Optimizer e tirar o máximo proveito dele, minhas dicas são bem práticas:
 
-*   **Valide sempre com os times de desenvolvimento:** Antes de qualquer alteração, converse com quem conhece a aplicação. Pergunte sobre picos, eventos sazonais, ou requisitos específicos que o CO talvez não capture.
-*   **Entenda o padrão de uso:** Não olhe apenas para a média. Verifique os percentis 90 e 99 da utilização de CPU e memória. Um pico de 100% por 5 minutos pode ser crucial para uma aplicação.
-*   **Comece pequeno:** Não saia otimizando tudo de uma vez. Escolha algumas instâncias menos críticas para testar as recomendações e observar o impacto.
-*   **Monitore após a mudança:** Depois de aplicar uma recomendação, monitore de perto a instância por alguns dias. Use o CloudWatch para CPU, memória (se estiver coletando) e métricas da aplicação.
-*   **Considere as métricas de memória:** O CO não coleta métricas de memória por padrão em EC2 (precisa do CloudWatch Agent). Sem esses dados, a recomendação pode ser incompleta.
-*   **Use tags para contexto:** Taggear suas instâncias por ambiente, aplicação e owner ajuda a contextualizar as recomendações e a atribuir responsabilidades.
+* **Valide sempre com os times de desenvolvimento:** Antes de qualquer alteração, converse com quem conhece a aplicação. Pergunte sobre picos, eventos sazonais, ou requisitos específicos que o CO talvez não capture.
+* **Entenda o padrão de uso:** Não olhe apenas para a média. Verifique os percentis 90 e 99 da utilização de CPU e memória. Um pico de 100% por 5 minutos pode ser crucial para uma aplicação.
+* **Comece pequeno:** Não saia otimizando tudo de uma vez. Escolha algumas instâncias menos críticas para testar as recomendações e observar o impacto.
+* **Monitore após a mudança:** Depois de aplicar uma recomendação, monitore de perto a instância por alguns dias. Use o CloudWatch para CPU, memória (se estiver coletando) e métricas da aplicação.
+* **Considere as métricas de memória:** O CO não coleta métricas de memória por padrão em EC2 (precisa do CloudWatch Agent). Sem esses dados, a recomendação pode ser incompleta.
+* **Use tags para contexto:** Taggear suas instâncias por ambiente, aplicação e owner ajuda a contextualizar as recomendações e a atribuir responsabilidades.
 
 Aqui está uma tabela para resumir alguns pontos:
 
-| Erro Comum                                | Como Evitar                                                                 |
-| :--------------------------------------- | :-------------------------------------------------------------------------- |
-| Aceitar recomendações cegamente          | Valide com o time de dev e o contexto da aplicação.                         |
-| Focar apenas no custo                    | Considere performance e experiência do usuário junto com o custo.           |
-| Ignorar Auto Scaling Groups              | Verifique as configurações do ASG antes de aplicar recomendações de instâncias. |
-| Não ter dados suficientes               | Espere pelo menos 14 dias de dados para novas instâncias.                   |
-| Não monitorar após a mudança             | Use CloudWatch e métricas da aplicação para validar os resultados.          |
+| Erro Comum                      | Como Evitar                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| Aceitar recomendações cegamente | Valide com o time de dev e o contexto da aplicação.                             |
+| Focar apenas no custo           | Considere performance e experiência do usuário junto com o custo.               |
+| Ignorar Auto Scaling Groups     | Verifique as configurações do ASG antes de aplicar recomendações de instâncias. |
+| Não ter dados suficientes       | Espere pelo menos 14 dias de dados para novas instâncias.                       |
+| Não monitorar após a mudança    | Use CloudWatch e métricas da aplicação para validar os resultados.              |
 
 ## Desempenho e escalabilidade com o Compute Optimizer
+
 Ao trabalhar com o Compute Optimizer, é fundamental considerar o desempenho e a escalabilidade das instâncias. Em meu dia a dia, verifico se as recomendações de right-sizing estão alinhadas com as necessidades da aplicação. Isso inclui verificar as métricas de CPU, memória e EBS, garantindo que as instâncias sejam capazes de lidar com o tráfego esperado. Além disso, é importante considerar a escalabilidade, garantindo que as instâncias possam ser facilmente escaladas para cima ou para baixo conforme necessário. Isso pode ser feito utilizando Auto Scaling Groups e monitorando as métricas de desempenho com o CloudWatch.
 
 ## Custos e benefícios do uso do Compute Optimizer
+
 O uso do Compute Optimizer pode trazer significativos benefícios em termos de custos. Ao right-sizer as instâncias, é possível reduzir os gastos com recursos não utilizados. Além disso, o Compute Optimizer também ajuda a identificar oportunidades para otimizar os custos, como a utilização de Reserved Instances ou Savings Plans. No entanto, é importante considerar os custos associados ao uso do Compute Optimizer, como o tempo necessário para configurar e monitorar as recomendações. Em meu caso, o uso do Compute Optimizer tem sido benéfico, pois ajuda a manter os custos sob controle e a garantir que as instâncias estejam otimizadas para o desempenho.
 
 ## Análise de custos e ROI do Compute Optimizer
+
 Para analisar os custos e o ROI do Compute Optimizer, é importante considerar os seguintes fatores:
+
 * Custo de utilização do Compute Optimizer
 * Economia de custos com right-sizing
 * Economia de custos com Reserved Instances ou Savings Plans
 * Tempo necessário para configurar e monitorar as recomendações
-Em meu caso, o ROI do Compute Optimizer tem sido positivo, pois as economias de custos com right-sizing e a utilização de Reserved Instances ou Savings Plans superam os custos associados ao uso do Compute Optimizer. Para mais informações sobre como otimizar custos de RDS e Aurora, recomendo verificar o post [Como otimizar custos de RDS e Aurora na AWS sem derrubar o banco](/blog/otimizar-custos-rds-aurora-aws).
+  Em meu caso, o ROI do Compute Optimizer tem sido positivo, pois as economias de custos com right-sizing e a utilização de Reserved Instances ou Savings Plans superam os custos associados ao uso do Compute Optimizer. Para mais informações sobre como otimizar custos de RDS e Aurora, recomendo verificar o post [Como otimizar custos de RDS e Aurora na AWS sem derrubar o banco](/blog/otimizar-custos-rds-aurora-aws).
 
 ## Contexto brasileiro: como o câmbio afeta os custos na AWS
+
 O câmbio é um fator importante a considerar ao trabalhar com a AWS no Brasil. Com a flutuação do dólar, os custos com a AWS podem variar significativamente. Em meu caso, é importante monitorar os custos e ajustar as configurações de acordo com as mudanças no câmbio. Além disso, é fundamental considerar a utilização de serviços que possam ajudar a reduzir os custos, como o uso de regiões mais baratas ou a utilização de serviços de caching.
 
 ## Região sa-east-1: como otimizar os recursos na região brasileira
+
 A região sa-east-1 é a região da AWS mais próxima do Brasil e, por isso, é a mais utilizada por empresas brasileiras. Para otimizar os recursos nessa região, é importante considerar os seguintes fatores:
+
 * Utilização de instâncias otimizadas para a região
 * Utilização de serviços de caching e Content Delivery Network (CDN)
 * Utilização de Auto Scaling Groups para garantir a escalabilidade
 * Monitoramento constante dos custos e desempenho
 
 ## Empresas locais que utilizam o Compute Optimizer
+
 Algumas empresas locais que utilizam o Compute Optimizer incluem:
+
 * Empresas de tecnologia
 * Empresas de e-commerce
 * Empresas de serviços financeiros
-Essas empresas utilizam o Compute Optimizer para otimizar os custos e o desempenho das suas aplicações na AWS. Além disso, muitas empresas brasileiras também utilizam o Compute Optimizer para garantir a escalabilidade e a confiabilidade das suas aplicações.
+  Essas empresas utilizam o Compute Optimizer para otimizar os custos e o desempenho das suas aplicações na AWS. Além disso, muitas empresas brasileiras também utilizam o Compute Optimizer para garantir a escalabilidade e a confiabilidade das suas aplicações.
 
 ## Checklist para implementar o Compute Optimizer
+
 Para implementar o Compute Optimizer, é importante seguir um checklist para garantir que todos os passos sejam executados corretamente. Aqui está um exemplo de checklist:
+
 * Verificar se a conta AWS está habilitada para o Compute Optimizer
 * Configurar as permissões necessárias para o Compute Optimizer
 * Selecionar as instâncias que devem ser otimizadas
@@ -256,28 +274,34 @@ Para implementar o Compute Optimizer, é importante seguir um checklist para gar
 * Executar o Compute Optimizer e analisar as recomendações
 * Implementar as recomendações do Compute Optimizer
 * Monitorar os resultados e ajustar as configurações conforme necessário
-Essa lista pode variar dependendo das necessidades específicas da sua empresa, mas é importante ter um plano claro para implementar o Compute Optimizer.
+  Essa lista pode variar dependendo das necessidades específicas da sua empresa, mas é importante ter um plano claro para implementar o Compute Optimizer.
 
 ## Checklist para monitorar e ajustar as recomendações do Compute Optimizer
+
 Para monitorar e ajustar as recomendações do Compute Optimizer, é importante ter um plano de ação claro. Aqui está um exemplo de checklist:
+
 * Verificar as recomendações do Compute Optimizer regularmente
 * Analisar os resultados das recomendações implementadas
 * Ajustar as configurações do Compute Optimizer conforme necessário
 * Monitorar os custos e o desempenho das instâncias otimizadas
 * Realizar ajustes adicionais conforme necessário
 * Documentar as mudanças e os resultados para futura referência
-Essa lista pode variar dependendo das necessidades específicas da sua empresa, mas é importante ter um plano claro para monitorar e ajustar as recomendações do Compute Optimizer.
+  Essa lista pode variar dependendo das necessidades específicas da sua empresa, mas é importante ter um plano claro para monitorar e ajustar as recomendações do Compute Optimizer.
 
 ## Como eu ensino meus colegas de trabalho a usar o Compute Optimizer
+
 Eu ensino meus colegas de trabalho a usar o Compute Optimizer começando com os conceitos básicos de otimização de instâncias e como o Compute Optimizer pode ajudar a reduzir os custos e melhorar o desempenho. Em seguida, eu mostro como configurar e executar o Compute Optimizer, e como analisar as recomendações. Eu também compartilho meus próprios exemplos de como usei o Compute Optimizer em projetos anteriores e como ele ajudou a resolver problemas de desempenho e custo. Além disso, eu direciono meus colegas para o post [Spot Instances na AWS: guia prático de FinOps para quem não pode cair](/blog/spot-instances-aws-guia-pratico) para que eles possam aprender mais sobre como otimizar os custos na AWS.
 
 ## Maturidade do Compute Optimizer em relação a outros produtos da AWS
+
 O Compute Optimizer é um produto maduro da AWS, com recursos avançados de otimização de instâncias e suporte a várias regiões. Em comparação com outros produtos da AWS, como o AWS CloudWatch e o AWS CloudFormation, o Compute Optimizer é mais especializado em otimização de instâncias e oferece recursos mais avançados para esse propósito. No entanto, é importante notar que o Compute Optimizer pode ser usado em conjunto com outros produtos da AWS para obter resultados mais completos.
 
 ## Maturidade do Compute Optimizer em relação a produtos de outras empresas
+
 O Compute Optimizer é um produto maduro em relação a produtos de outras empresas, com recursos avançados de otimização de instâncias e suporte a várias regiões. No entanto, é importante notar que existem outros produtos no mercado que oferecem recursos semelhantes, e é importante avaliar as opções antes de tomar uma decisão.
 
 ## Comparativo com outros produtos de otimização de recursos
+
 Aqui está uma tabela comparativa com outros produtos de otimização de recursos:
 | Produto | Recursos | Suporte a regiões |
 | --- | --- | --- |
@@ -288,39 +312,50 @@ Aqui está uma tabela comparativa com outros produtos de otimização de recurso
 Essa tabela ilustra as principais diferenças entre os produtos, e é importante avaliar as opções antes de tomar uma decisão.
 
 ## Vantagens e desvantagens do uso do Compute Optimizer
+
 Eu posso afirmar que o Compute Optimizer é uma ferramenta poderosa para otimizar os recursos de computação na AWS. As principais vantagens incluem:
+
 * Otimização automática de instâncias EC2
 * Recomendações personalizadas com base nos padrões de utilização
 * Integração com outros serviços da AWS, como o CloudWatch e o CloudFormation
-No entanto, também há algumas desvantagens, como:
+  No entanto, também há algumas desvantagens, como:
 * Requer configuração e monitoramento contínuo
 * Pode não ser eficaz em ambientes com cargas de trabalho variáveis
 * Pode ter custos adicionais para utilizar todos os recursos
 
 ## Limitações do Compute Optimizer
+
 Uma das principais limitações do Compute Optimizer é que ele não pode otimizar todos os tipos de recursos da AWS. Por exemplo, ele não pode otimizar recursos de armazenamento, como o S3 ou o EBS. Além disso, o Compute Optimizer também pode ter limitações em termos de escalabilidade e desempenho em ambientes muito grandes ou complexos. É importante considerar essas limitações ao utilizar o Compute Optimizer.
 
 ## Futuro do Compute Optimizer e tendências
+
 Eu acredito que o Compute Optimizer terá um papel importante no futuro da otimização de recursos na AWS. Com a crescente adoção de tecnologias de nuvem, a necessidade de otimizar os recursos será cada vez mais importante. Além disso, o Compute Optimizer pode ser integrado com outras ferramentas de otimização, como o [CloudWatch](/blog/cloudwatch-logs-custos-aws-finops), para proporcionar uma visão mais completa da utilização dos recursos.
 
 ## O que esperar das próximas atualizações do Compute Optimizer
+
 Eu espero que as próximas atualizações do Compute Optimizer incluam melhorias na otimização de recursos de armazenamento e na escalabilidade e desempenho em ambientes grandes ou complexos. Além disso, seria útil ter mais opções de personalização e integração com outras ferramentas de otimização.
 
 ## Como o Compute Optimizer pode ser usado em conjunto com outros serviços da AWS
+
 O Compute Optimizer pode ser usado em conjunto com outros serviços da AWS, como o CloudFormation e o CloudWatch, para proporcionar uma visão mais completa da utilização dos recursos. Por exemplo, o CloudFormation pode ser usado para criar e gerenciar recursos da AWS, enquanto o Compute Optimizer pode ser usado para otimizar a utilização desses recursos.
 
 ## Exemplo de como o Compute Optimizer pode ser usado com o AWS CloudFormation
+
 Um exemplo de como o Compute Optimizer pode ser usado com o AWS CloudFormation é criar um template de CloudFormation que inclua a configuração do Compute Optimizer. Isso permite que o Compute Optimizer seja ativado automaticamente quando os recursos são criados, garantindo que os recursos sejam otimizados desde o início. Por exemplo:
-- Crie um template de CloudFormation que inclua a configuração do Compute Optimizer
-- Utilize o Compute Optimizer para otimizar a utilização dos recursos
-- Monitore a utilização dos recursos com o CloudWatch
-Essa abordagem pode ajudar a garantir que os recursos sejam otimizados e que os custos sejam minimizados.
+
+* Crie um template de CloudFormation que inclua a configuração do Compute Optimizer
+* Utilize o Compute Optimizer para otimizar a utilização dos recursos
+* Monitore a utilização dos recursos com o CloudWatch
+  Essa abordagem pode ajudar a garantir que os recursos sejam otimizados e que os custos sejam minimizados.
 
 ## Exemplo de como o Compute Optimizer pode ser usado com o AWS CloudWatch
+
 Eu uso o Compute Optimizer em conjunto com o AWS CloudWatch para monitorar a utilização dos recursos e otimizar os custos. Por exemplo, posso criar um alarme no CloudWatch que dispara quando a utilização da CPU de uma instância EC2 ultrapassa 80%. Em seguida, posso usar o Compute Optimizer para identificar a melhor instância para essa carga de trabalho e realizar a troca automática. Isso garante que os recursos sejam otimizados e que os custos sejam minimizados. Além disso, posso usar o CloudWatch para monitorar a utilização dos recursos e ajustar as recomendações do Compute Optimizer conforme necessário.
 
 ## Melhores práticas para o uso do Compute Optimizer
+
 As melhores práticas para o uso do Compute Optimizer incluem:
+
 * Monitorar a utilização dos recursos regularmente
 * Ajustar as recomendações do Compute Optimizer conforme necessário
 * Utilizar o Compute Optimizer em conjunto com outros serviços da AWS, como o CloudWatch e o CloudFormation
@@ -328,7 +363,9 @@ As melhores práticas para o uso do Compute Optimizer incluem:
 * Manter a documentação atualizada sobre as configurações e as recomendações do Compute Optimizer.
 
 ## Recomendações para a implementação do Compute Optimizer
+
 Para implementar o Compute Optimizer, eu recomendo:
+
 * Começar com uma avaliação das necessidades de otimização dos recursos
 * Configurar o Compute Optimizer para monitorar a utilização dos recursos
 * Ajustar as recomendações do Compute Optimizer conforme necessário
@@ -336,7 +373,9 @@ Para implementar o Compute Optimizer, eu recomendo:
 * Realizar testes e validações antes de implementar as recomendações do Compute Optimizer.
 
 ## Recomendações para a monitoração e ajuste do Compute Optimizer
+
 Para monitorar e ajustar o Compute Optimizer, eu recomendo:
+
 * Monitorar a utilização dos recursos regularmente
 * Ajustar as recomendações do Compute Optimizer conforme necessário
 * Utilizar o CloudWatch para monitorar a utilização dos recursos
@@ -344,9 +383,11 @@ Para monitorar e ajustar o Compute Optimizer, eu recomendo:
 * Manter a documentação atualizada sobre as configurações e as recomendações do Compute Optimizer. Leia mais sobre como monitorar os custos no [AWS Cost Explorer e CUR: como ler a fatura sem se perder](/blog/cost-explorer-cur-aws-guia-pratico).
 
 ## Revisão e ajuste das recomendações do Compute Optimizer
+
 A revisão e ajuste das recomendações do Compute Optimizer são fundamentais para garantir que os recursos sejam otimizados e que os custos sejam minimizados. Eu reviso as recomendações do Compute Optimizer regularmente e ajusto-as conforme necessário. Além disso, eu uso o CloudWatch para monitorar a utilização dos recursos e ajustar as recomendações do Compute Optimizer conforme necessário.
 
 ## Documentação e recursos adicionais para o Compute Optimizer
+
 A documentação e os recursos adicionais para o Compute Optimizer incluem:
 | Recurso | Descrição |
 | --- | --- |
@@ -356,27 +397,36 @@ A documentação e os recursos adicionais para o Compute Optimizer incluem:
 | Treinamento do Compute Optimizer | Treinamento oficial para o uso do Compute Optimizer.
 
 ## Communidade e suporte para o Compute Optimizer
+
 Eu tenho encontrado um grande apoio na comunidade do Compute Optimizer, com muitos recursos disponíveis para ajudar a resolver problemas e melhorar a utilização do serviço. Alguns dos recursos que eu uso regularmente incluem:
+
 * Fórum do Compute Optimizer, onde posso encontrar respostas para perguntas comuns e compartilhar minhas próprias experiências
 * Documentação oficial do Compute Optimizer, que fornece detalhes sobre como usar o serviço e como resolver problemas comuns
 * Comunidade de desenvolvedores da AWS, que é muito ativa e sempre disposta a ajudar
-Eu também gosto de compartilhar minhas próprias experiências e conhecimentos com a comunidade, como fiz em meu post [Governança FinOps para times pequenos: processo sem burocracia](/blog/governanca-finops-times-pequenos), onde discuto como implementar processos de governança FinOps em times pequenos.
+  Eu também gosto de compartilhar minhas próprias experiências e conhecimentos com a comunidade, como fiz em meu post [Governança FinOps para times pequenos: processo sem burocracia](/blog/governanca-finops-times-pequenos), onde discuto como implementar processos de governança FinOps em times pequenos.
 
 ## Conclusão
+
 Em resumo, o AWS Compute Optimizer é uma ferramenta poderosa que pode ajudar a reduzir os custos e melhorar o desempenho dos recursos da AWS. Com a capacidade de analisar a utilização dos recursos e fornecer recomendações personalizadas, o Compute Optimizer é uma ferramenta essencial para qualquer equipe que queira otimizar seus recursos da AWS. Eu uso o Compute Optimizer regularmente e posso atestar sua eficácia em reduzir os custos e melhorar o desempenho dos meus recursos. Se você está procurando uma forma de otimizar seus recursos da AWS, eu recomendo dar uma olhada no Compute Optimizer e explorar como ele pode ajudar a sua equipe a alcançar seus objetivos. Com o Compute Optimizer, você pode ter certeza de que está utilizando os recursos da AWS de forma eficiente e eficaz.
 
 ## Perguntas frequentes
+
 ### O que é o AWS Compute Optimizer e como ele funciona?
+
 O AWS Compute Optimizer é um serviço que analisa uso de recursos e fornece recomendações para otimizar instâncias.
 
 ### Como posso começar a usar o AWS Compute Optimizer?
+
 Basta acessar o console da AWS e habilitar o serviço para começar a otimizar instâncias.
 
 ### Quais são os benefícios do uso do AWS Compute Optimizer?
+
 Benefícios incluem redução de custos, melhoria do desempenho e otimização de recursos.
 
 ### Como o AWS Compute Optimizer pode ajudar a reduzir custos?
+
 Ele ajuda a identificar instâncias subutilizadas ou superdimensionadas, permitindo ajustes para reduzir gastos.
 
 ### Posso usar o AWS Compute Optimizer em conjunto com outros serviços da AWS?
+
 Sim, pode ser usado em conjunto com outros serviços, como o AWS CloudWatch, para uma visão completa da infraestrutura.

@@ -1,10 +1,14 @@
 ---
 title: "CloudFront: Guia Prático de Custos, Cache e Otimização"
-description: "Aprenda a reduzir custos e otimizar o uso do Amazon CloudFront com dicas práticas e exemplos reais de implementação no Brasil."
-pubDate: 2026-07-22
-image: "/images/finops/posts/cloudfront-guia-pratico-de-custos-cache-e-otimizacao-cover.png"
-tags: ["FinOps", "AWS", "CloudFront", "CDN"]
-noindex: false
+description: Aprenda a reduzir custos e otimizar o uso do Amazon CloudFront com
+  dicas práticas e exemplos reais de implementação no Brasil.
+pubDate: 2026-07-21
+image: /images/finops/posts/cloudfront-guia-pratico-de-custos-cache-e-otimizacao-cover.png
+tags:
+  - FinOps
+  - AWS
+  - CloudFront
+  - CDN
 qualityChecklist:
   clearTitle: true
   seoDescription: true
@@ -14,8 +18,8 @@ qualityChecklist:
   ogImageIfPillar: true
   tagsSet: true
   linkedInPlanned: false
+noindex: false
 ---
-
 Já trabalhei com várias contas da AWS no Brasil e notei que o Amazon CloudFront é frequentemente subutilizado. Muitos clientes não otimizam adequadamente o uso de cache e distribuição de conteúdo, resultando em custos desnecessários.
 
 Neste guia prático, você vai aprender a **otimizar** o uso do CloudFront, reduzindo custos e melhorando a experiência do usuário. Vamos cobrir tópicos como configuração de cache, escolha de locais de edge e estratégias de distribuição de conteúdo.
@@ -23,18 +27,23 @@ Neste guia prático, você vai aprender a **otimizar** o uso do CloudFront, redu
 ![Pessoa em frente a uma tela de computador exibindo um painel de controle de computação em nuvem](/images/finops/posts/cloudfront-guia-pratico-de-custos-cache-e-otimizacao-cover.png)
 
 ## Por que o CloudFront importa para o seu negócio
+
 Eu trabalho com otimização de custos em nuvem há vários anos e posso dizer que o Amazon CloudFront é uma das ferramentas mais importantes para reduzir os gastos com infraestrutura. Com o CloudFront, é possível distribuir conteúdo estático e dinâmico de forma eficiente, reduzindo a latência e melhorando a experiência do usuário. Além disso, o CloudFront também ajuda a reduzir os custos com transferência de dados, pois os dados são armazenados em cache em locais próximos aos usuários. Por exemplo, em um projeto recente, consegui reduzir os custos com transferência de dados em 30% após implementar o CloudFront.
 
 ## Introdução ao Amazon CloudFront
+
 O Amazon CloudFront é um serviço de rede de entrega de conteúdo (CDN) que permite distribuir conteúdo estático e dinâmico de forma eficiente. Ele é integrado ao Amazon Web Services (AWS) e pode ser usado para distribuir conteúdo de qualquer origem, incluindo servidores web, armazenamento de objetos e aplicativos. O CloudFront é uma ferramenta poderosa que ajuda a melhorar a experiência do usuário, reduzir a latência e aumentar a segurança. Por exemplo, é possível usar o CloudFront para distribuir imagens, vídeos e arquivos de mídia social de forma eficiente.
 
 ## Conceitos básicos de CDN e cache
+
 Um CDN é uma rede de servidores distribuídos geograficamente que armazenam cópias de conteúdo em cache. Quando um usuário solicita conteúdo, o CDN redireciona a solicitação para o servidor mais próximo, reduzindo a latência e melhorando a experiência do usuário. O cache é um mecanismo que armazena cópias de conteúdo em memória para que possam ser acessadas rapidamente. O CloudFront usa um mecanismo de cache para armazenar conteúdo em locais próximos aos usuários, reduzindo a latência e melhorando a experiência do usuário. Alguns conceitos importantes incluem:
+
 * Cache hit: quando o conteúdo é encontrado em cache
 * Cache miss: quando o conteúdo não é encontrado em cache
 * Tempo de vida (TTL): o tempo que o conteúdo permanece em cache
 
 ## Arquitetura do CloudFront
+
 A arquitetura do CloudFront é baseada em uma rede de servidores distribuídos geograficamente. Os servidores do CloudFront são chamados de "edge locations" e estão localizados em todo o mundo. Quando um usuário solicita conteúdo, a solicitação é redirecionada para o edge location mais próximo. O edge location então busca o conteúdo na origem e o armazena em cache para futuras solicitações. A arquitetura do CloudFront inclui:
 | Componente | Descrição |
 | --- | --- |
@@ -43,37 +52,46 @@ A arquitetura do CloudFront é baseada em uma rede de servidores distribuídos g
 | Distribuição | Conjunto de edge locations que distribuem o conteúdo |
 
 ## Funcionamento do CloudFront
+
 O CloudFront funciona da seguinte maneira: quando um usuário solicita conteúdo, a solicitação é redirecionada para o edge location mais próximo. O edge location então busca o conteúdo na origem e o armazena em cache para futuras solicitações. Se o conteúdo já estiver em cache, o edge location retornará o conteúdo diretamente para o usuário. Se o conteúdo não estiver em cache, o edge location buscará o conteúdo na origem e o armazenará em cache para futuras solicitações. Por exemplo, em um projeto recente, usei o CloudFront para distribuir imagens de um site de comércio eletrônico. O CloudFront reduziu a latência em 50% e melhorou a experiência do usuário.
 
 ## Benefícios do uso do CloudFront
+
 Os benefícios do uso do CloudFront incluem:
+
 * Redução da latência: o CloudFront reduz a latência distribuindo conteúdo em locais próximos aos usuários
 * Melhoria da experiência do usuário: o CloudFront melhora a experiência do usuário reduzindo a latência e aumentando a segurança
 * Redução dos custos: o CloudFront reduz os custos com transferência de dados e armazenamento de conteúdo
 * Aumento da segurança: o CloudFront aumenta a segurança do conteúdo com recursos como SSL/TLS e controle de acesso
-Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo [Amazon EFS: Guia Prático de Uso, Custos e Boas Práticas](/blog/amazon-efs-custos-e-boas-praticas) no meu blog.
+  Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo [Amazon EFS: Guia Prático de Uso, Custos e Boas Práticas](/blog/amazon-efs-custos-e-boas-praticas) no meu blog.
 
 ## Primeiros passos para configurar o CloudFront
+
 Para começar a usar o CloudFront, é necessário criar uma distribuição. Isso pode ser feito acessando o console da AWS e seguindo os passos abaixo:
+
 * Acesse o console da AWS e navegue até o serviço CloudFront
 * Clique em "Criar distribuição"
 * Selecione o tipo de distribuição (por exemplo, "Distribuição de origem web")
 * Configure as opções de origem, como o bucket S3 ou o Load Balancer
 * Configure as opções de cache, como o tempo de vida do cache e as regras de cache
 * Clique em "Criar distribuição" para criar a distribuição do CloudFront
-É importante lembrar que a criação de uma distribuição do CloudFront pode levar alguns minutos para ser concluída.
+  É importante lembrar que a criação de uma distribuição do CloudFront pode levar alguns minutos para ser concluída.
 
 ## Classes de preço do CloudFront
+
 O CloudFront oferece diferentes classes de preço, dependendo do tipo de conteúdo e da região de destino. As classes de preço incluem:
+
 * Classe de preço "General" para conteúdo estático
 * Classe de preço "Real-time" para conteúdo em tempo real
 * Classe de preço "Streaming" para conteúdo de streaming
-A escolha da classe de preço certa depende do tipo de conteúdo e da região de destino. É importante verificar as opções de preços e selecionar a que melhor atende às necessidades do seu negócio.
+  A escolha da classe de preço certa depende do tipo de conteúdo e da região de destino. É importante verificar as opções de preços e selecionar a que melhor atende às necessidades do seu negócio.
 
 ## Entendendo o cache hit ratio
+
 O cache hit ratio é uma métrica importante para medir o desempenho do CloudFront. Ela representa a porcentagem de solicitações que são atendidas a partir do cache, em vez de precisar buscar o conteúdo na origem. Um cache hit ratio alto indica que o CloudFront está funcionando eficientemente e reduzindo a carga na origem. Para melhorar o cache hit ratio, é possível ajustar as opções de cache, como o tempo de vida do cache e as regras de cache.
 
 ## Origem S3 vs ALB: quando usar cada uma
+
 A escolha entre usar um bucket S3 ou um Load Balancer (ALB) como origem do CloudFront depende do tipo de conteúdo e da arquitetura da aplicação. Aqui está uma tabela comparativa:
 | Origem | Vantagens | Desvantagens |
 | --- | --- | --- |
@@ -82,91 +100,117 @@ A escolha entre usar um bucket S3 ou um Load Balancer (ALB) como origem do Cloud
 Em geral, o S3 é uma boa opção para conteúdo estático, enquanto o ALB é mais adequado para conteúdo dinâmico ou aplicações que exigem mais segurança e escalabilidade.
 
 ## Quando a CDN reduz a fatura
+
 A CDN pode reduzir a fatura em várias situações, como:
+
 * Redução da transferência de dados: ao armazenar o conteúdo em locais próximos aos usuários, a CDN pode reduzir a quantidade de dados que precisam ser transferidos, resultando em economia de custos.
 * Redução do uso de recursos: ao distribuir o conteúdo em vários locais, a CDN pode reduzir a carga nos servidores de origem, resultando em economia de custos com recursos.
-Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo [CloudWatch e logs na AWS: como parar de pagar por observability esquecida](/blog/cloudwatch-logs-custos-aws-finops) no meu blog.
+  Para obter mais informações sobre otimização de custos, eu recomendo ler o artigo [CloudWatch e logs na AWS: como parar de pagar por observability esquecida](/blog/cloudwatch-logs-custos-aws-finops) no meu blog.
 
 ## Quando a CDN aumenta a fatura
+
 A CDN pode aumentar a fatura em várias situações, como:
+
 * Uso excessivo de recursos: se a CDN for configurada de forma inadequada, pode resultar em uso excessivo de recursos, como transferência de dados ou armazenamento, o que pode aumentar a fatura.
 * Configuração inadequada: se a CDN for configurada de forma inadequada, pode resultar em uso excessivo de recursos ou falhas no desempenho, o que pode aumentar a fatura.
-É importante monitorar o uso da CDN e ajustar as configurações para evitar aumentos desnecessários na fatura.
+  É importante monitorar o uso da CDN e ajustar as configurações para evitar aumentos desnecessários na fatura.
 
 ## Casos de uso que eu mais vejo no dia a dia
+
 Eu trabalho com clientes que têm necessidades variadas de entrega de conteúdo, e o CloudFront é uma ferramenta valiosa para atender a essas necessidades. Alguns dos casos de uso mais comuns que eu vejo incluem:
+
 * Entrega de conteúdo estático, como imagens e vídeos, para sites e aplicativos web
 * Aceleração de APIs e serviços web
 * Proteção contra ataques de negação de serviço (DDoS)
 * Otimização de entrega de conteúdo para dispositivos móveis
-Eu também vejo clientes que usam o CloudFront para entrega de conteúdo de vídeo em tempo real, como transmissões ao vivo de esportes e eventos. Nesses casos, a capacidade do CloudFront de entregar conteúdo de alta qualidade em tempo real é fundamental.
+  Eu também vejo clientes que usam o CloudFront para entrega de conteúdo de vídeo em tempo real, como transmissões ao vivo de esportes e eventos. Nesses casos, a capacidade do CloudFront de entregar conteúdo de alta qualidade em tempo real é fundamental.
 
 ## Exemplo prático de implementação do CloudFront com S3
+
 Um exemplo prático de implementação do CloudFront com S3 é a entrega de imagens para um site de comércio eletrônico. Eu configurei o CloudFront para recuperar imagens de um bucket S3 e entregá-las aos usuários finais. Isso melhorou significativamente a velocidade de carregamento do site e reduziu a carga no servidor de origem. Aqui está um exemplo de como eu fiz:
+
 * Criei um bucket S3 para armazenar as imagens
 * Configurei o CloudFront para recuperar as imagens do bucket S3
 * Defini as configurações de cache e expiração para otimizar a entrega de conteúdo
 
 ## Exemplo prático de implementação do CloudFront com ALB
+
 Outro exemplo prático é a entrega de tráfego web para um aplicativo hospedado atrás de um Application Load Balancer (ALB). Nesse caso, eu configurei o CloudFront para encaminhar o tráfego para o ALB, que por sua vez distribui o tráfego para os servidores de origem. Isso forneceu uma camada adicional de segurança e escalabilidade para o aplicativo. Aqui está um exemplo de como eu fiz:
+
 * Criei um ALB para distribuir o tráfego para os servidores de origem
 * Configurei o CloudFront para encaminhar o tráfego para o ALB
 * Defini as configurações de segurança e certificado SSL para proteger o tráfego
 
 ## Otimização de custos com o CloudFront
+
 A otimização de custos com o CloudFront é crucial para evitar surpresas desagradáveis na fatura. Aqui estão algumas dicas para otimizar os custos:
+
 * Monitore o uso do CloudFront e ajuste as configurações para evitar uso excessivo de recursos
 * Use o recurso de cache do CloudFront para reduzir a quantidade de solicitações para o servidor de origem
 * Escolha o plano de preços certo para as necessidades do seu aplicativo
-Para mais dicas sobre otimização de custos, eu recomendo ler o artigo [DynamoDB: Guia Completo de Cobrança](/blog/dynamodb-guia-completo-de-cobranca) no meu blog.
+  Para mais dicas sobre otimização de custos, eu recomendo ler o artigo [DynamoDB: Guia Completo de Cobrança](/blog/dynamodb-guia-completo-de-cobranca) no meu blog.
 
 ## Desempenho do CloudFront: como medir e otimizar
+
 O desempenho do CloudFront é fundamental para garantir que o conteúdo seja entregue rapidamente e de forma confiável. Aqui estão algumas dicas para medir e otimizar o desempenho:
 | Métrica | Descrição |
 | --- | --- |
 | Tempo de carregamento | Tempo que leva para carregar o conteúdo |
 | Taxa de erro | Número de erros que ocorrem durante a entrega de conteúdo |
 | Uso de banda | Quantidade de dados transferidos durante a entrega de conteúdo |
+
 * Monitore essas métricas usando o CloudWatch e ajuste as configurações do CloudFront para otimizar o desempenho
 
 ## Erros comuns ao configurar o CloudFront
+
 Ao configurar o CloudFront, é comum cometer erros que podem afetar o desempenho e a segurança do aplicativo. Aqui estão alguns erros comuns a evitar:
+
 * Configuração inadequada de cache e expiração
 * Falta de segurança e certificado SSL
 * Uso excessivo de recursos e transferência de dados
 * Configuração inadequada de origem e destino
-É importante testar e validar a configuração do CloudFront para garantir que esteja funcionando corretamente.
+  É importante testar e validar a configuração do CloudFront para garantir que esteja funcionando corretamente.
 
 ## Pequena história de um erro que ensina
+
 Eu me lembro de um projeto em que configurei o CloudFront para uma aplicação web, mas esqueci de configurar o certificado SSL. Isso causou problemas de segurança e afetou a confiabilidade do aplicativo. Para resolver o problema, eu tive que criar um certificado SSL e configurá-lo no CloudFront. Apreendi que a segurança é fundamental ao configurar o CloudFront e que é importante testar e validar a configuração para evitar erros. Agora, eu sempre verifico se o certificado SSL está configurado corretamente antes de implantar o CloudFront.
 
 ## Contexto brasileiro: como o CloudFront impacta os custos no Brasil
+
 No Brasil, o CloudFront pode impactar significativamente os custos de uma empresa. Com a região sa-east-1 localizada em São Paulo, as empresas brasileiras podem reduzir os custos de transferência de dados e melhorar o desempenho do aplicativo. Além disso, o CloudFront oferece preços competitivos em comparação com outros serviços de CDN. Para saber mais sobre como otimizar custos na AWS, eu recomendo ler o [Guia FinOps para AWS no Brasil: por onde começar em 30 dias](/blog/guia-finops-aws-brasil).
 
 ## Região sa-east-1: vantagens e desvantagens
+
 A região sa-east-1 oferece várias vantagens, incluindo:
+
 * Menor latência para os usuários brasileiros
 * Redução dos custos de transferência de dados
 * Melhoria do desempenho do aplicativo
-No entanto, também há desvantagens, como:
+  No entanto, também há desvantagens, como:
 * Limitações de recursos em comparação com outras regiões
 * Pode haver problemas de conectividade em áreas remotas
 
 ## Câmbio e custos: como o CloudFront se compara a outros serviços
-| Serviço | Preço por GB |
-| --- | --- |
-| CloudFront | $0,085 por GB |
+
+| Serviço       | Preço por GB  |
+| ------------- | ------------- |
+| CloudFront    | $0,085 por GB |
 | Outro Serviço | $0,120 por GB |
+
 O CloudFront oferece preços competitivos em comparação com outros serviços de CDN. Além disso, o CloudFront oferece uma tarifa de transferência de dados mais baixa em comparação com outros serviços.
 
 ## Empresas locais que usam o CloudFront
+
 Muitas empresas brasileiras usam o CloudFront para melhorar o desempenho e reduzir os custos do aplicativo. Algumas dessas empresas incluem:
+
 * Empresas de e-commerce
 * Empresas de mídia e entretenimento
 * Empresas de tecnologia
 
 ## Checklist para implementar o CloudFront
+
 Aqui está um checklist para implementar o CloudFront:
+
 * Configurar o certificado SSL
 * Configurar a origem e o destino
 * Configurar o cache e a expiração
@@ -174,7 +218,9 @@ Aqui está um checklist para implementar o CloudFront:
 * Monitorar o desempenho e ajustar as configurações conforme necessário
 
 ## Checklist para otimizar o CloudFront
+
 Para otimizar o CloudFront, é importante seguir alguns passos críticos. Aqui está um checklist que uso com meus clientes:
+
 * Verificar o cache hit ratio e ajustar as configurações de cache conforme necessário
 * Monitorar o uso de largura de banda e ajustar as configurações de transferência de dados
 * Utilizar a funcionalidade de compressão para reduzir o tamanho dos arquivos
@@ -182,18 +228,23 @@ Para otimizar o CloudFront, é importante seguir alguns passos críticos. Aqui e
 * Testar e validar a configuração regularmente para garantir o desempenho ótimo
 
 ## Como eu ensino meus clientes a usar o CloudFront
+
 Quando ensino meus clientes a usar o CloudFront, começamos com os conceitos básicos de CDN e cache. Em seguida, configuramos o CloudFront juntos, passo a passo, para que eles possam entender como funciona. Também discutimos as melhores práticas para otimizar o desempenho e reduzir os custos. Por exemplo, eu mostro como usar o comando `aws cloudfront create-distribution` para criar uma distribuição do CloudFront e como configurar a origem e o destino corretamente.
 
 ## Maturidade do CloudFront: como ele evoluiu ao longo do tempo
+
 O CloudFront evoluiu significativamente desde sua introdução. Hoje em dia, oferece recursos avançados como suporte a HTTPS, compressão de arquivos e cache personalizado. Além disso, a AWS continua a melhorar o desempenho e a segurança do CloudFront, tornando-o uma escolha popular para empresas que precisam de uma solução de CDN confiável.
 
 ## Futuro do CloudFront: tendências e previsões
+
 No futuro, espero que o CloudFront continue a evoluir para atender às necessidades das empresas em constante mudança. Algumas tendências que posso prever incluem:
+
 * Maior integração com outros serviços da AWS, como o S3 e o Lambda
 * Suporte a novos protocolos e tecnologias, como o HTTP/3 e o IPv6
 * Melhorias na segurança e no desempenho, como a capacidade de configurar firewalls e SSL/TLS personalizados
 
 ## Integração do CloudFront com outros serviços AWS
+
 A integração do CloudFront com outros serviços da AWS é um de seus principais benefícios. Por exemplo, posso usar o CloudFront com o S3 para armazenar e distribuir arquivos estáticos, como imagens e vídeos. Além disso, posso usar o CloudFront com o Lambda para criar aplicações sem servidor personalizadas. Aqui está uma tabela que compara as opções de integração:
 | Serviço | Descrição |
 | --- | --- |
@@ -202,13 +253,16 @@ A integração do CloudFront com outros serviços da AWS é um de seus principai
 | API Gateway | Gerenciamento de APIs RESTful |
 
 ## Segurança do CloudFront: como proteger seus dados
+
 Para proteger seus dados no CloudFront, é importante configurar as opções de segurança corretamente. Isso inclui:
+
 * Configurar o SSL/TLS para criptografar o tráfego de dados
 * Definir firewalls e regras de segurança para controlar o acesso
 * Utilizar a autenticação e autorização para restringir o acesso aos recursos
 * Ler o artigo [S3, lifecycle e Intelligent-Tiering: FinOps para storage que só cresce](/blog/s3-lifecycle-intelligent-tiering-finops) para aprender mais sobre como proteger seus dados no S3.
 
 ## Monitoramento do CloudFront: como fazer
+
 Monitorar o CloudFront é essencial para entender o desempenho, a segurança e os custos da sua distribuição. Minha ferramenta principal para isso é o CloudWatch. Lá, eu sempre olho as métricas de `Requests`, `BytesDownloaded`, `CacheHitRate`, `OriginLatency` e `ErrorRate`. Configurar alarmes para `CacheHitRate` abaixo de um certo percentual (tipo, menos de 80% é sinal de alerta) ou para picos de `ErrorRate` é uma prática que me salvou algumas vezes.
 
 Além do CloudWatch, os logs de acesso do CloudFront (que podem ser enviados para um bucket S3 ou para o Kinesis Data Firehose) são uma mina de ouro. Eles me dão detalhes sobre cada requisição: IP do cliente, URL solicitada, status HTTP, cache hit/miss, e até o tempo de resposta. Analisar esses logs me ajuda a identificar padrões de uso, gargalos e até tentativas de acesso maliciosas. Uso muito o Athena para consultar esses logs no S3, é uma mão na roda para queries ad-hoc sem precisar de uma ferramenta de log complexa.
@@ -227,9 +281,11 @@ GROUP BY
 ORDER BY
   request_count DESC;
 ```
+
 Isso me dá uma visão rápida dos códigos de status HTTP mais comuns na última semana.
 
 ## Otimização de desempenho do CloudFront
+
 A otimização de desempenho com o CloudFront gira em torno de duas coisas: maximizar o uso do cache e minimizar a latência entre o Edge Location e o usuário final, e entre o Edge Location e a origem. Para maximizar o cache, a primeira coisa é configurar os cabeçalhos `Cache-Control` e `Expires` corretamente na sua origem. Quanto mais tempo o conteúdo puder ficar no cache (TTL alto), menos vezes o CloudFront precisará ir até a origem.
 
 Eu também sempre verifico se a compressão (Gzip ou Brotli) está ativada. O CloudFront pode comprimir o conteúdo para você (se a origem não o fizer), o que reduz o tamanho dos arquivos e, consequentemente, o tempo de download. Outro ponto crucial é o `Origin Shield`. Se você tem uma origem na mesma região que muitos dos seus Edge Locations (como sa-east-1), o Origin Shield atua como uma camada extra de cache entre o Edge Location e a origem, consolidando requisições e protegendo sua origem de picos.
@@ -237,6 +293,7 @@ Eu também sempre verifico se a compressão (Gzip ou Brotli) está ativada. O Cl
 Para aplicações que precisam de lógica customizada na borda, o Lambda@Edge é uma ferramenta poderosa. Já usei para reescrever URLs, fazer autenticação simples ou até mesmo para A/B testing antes da requisição chegar à origem. Isso reduz a carga na origem e melhora a experiência do usuário, pois a lógica é executada mais perto dele.
 
 ## Otimização de custos do CloudFront
+
 A fatura do CloudFront pode ser traiçoeira se você não souber onde olhar. O principal driver de custo é sempre a transferência de dados (Data Transfer Out) e o número de requisições. Para otimizar, meu foco é maximizar o `Cache Hit Ratio`. Cada requisição que o CloudFront serve do cache é mais barata do que uma que ele precisa buscar na sua origem.
 
 Outra estratégia é usar a compressão. Se o conteúdo é comprimido, menos bytes são transferidos, o que reduz o custo de Data Transfer Out. E não subestime o custo de invalidações! Invalidar o cache tem um custo por cada path invalidado, e fazer isso em excesso pode ser bem caro. Eu já vi um cliente que invalidava o cache de *todos* os arquivos a cada deploy, gastando uma fortuna desnecessária. A maioria das distribuições se beneficia de um bom controle de versão dos arquivos (ex: `main.css?v=123`) e um longo TTL, em vez de invalidações.
@@ -244,17 +301,20 @@ Outra estratégia é usar a compressão. Se o conteúdo é comprimido, menos byt
 Por fim, entenda as classes de preço. Para a maioria das aplicações no Brasil, a "Price Class 100" (que inclui apenas as regiões de Edge mais baratas, incluindo a América do Sul) já é suficiente e pode gerar uma economia. Se seus usuários estão majoritariamente no Brasil, talvez você não precise de Edge Locations na Ásia ou na Europa. Faço essa análise frequentemente como parte do [Checklist de auditoria de custos AWS em 30 dias](/blog/checklist-auditoria-custos-aws-30-dias).
 
 ## Exemplo de caso de sucesso com o CloudFront
+
 Uma vez, ajudei uma empresa de e-commerce de médio porte aqui do sul do Brasil que estava com problemas de performance no site, especialmente em horários de pico. O site era hospedado em um conjunto de instâncias EC2 com um ALB na frente, e servia muitos arquivos estáticos (CSS, JS, imagens de produtos). A latência para usuários de outras regiões do Brasil era alta, e o ALB ficava sobrecarregado.
 
 A solução foi simples, mas eficaz: colocamos o CloudFront na frente do ALB para os ativos estáticos e para o site dinâmico (com cache para as páginas que podiam ser cacheadas, como listagens de produtos). Configuramos o CloudFront para cachear os arquivos estáticos por longos períodos (uma semana para imagens, 24h para CSS/JS) e usamos o `Origin Shield` apontando para o ALB.
 
 O resultado foi impressionante:
-*   A latência média para o usuário final caiu de ~250ms para ~80ms.
-*   A carga no ALB e nas instâncias EC2 diminuiu em mais de 70%, permitindo que a empresa reduzisse o número de instâncias e economizasse em compute.
-*   O site parou de apresentar lentidão em horários de pico, melhorando a experiência do cliente e, consequentemente, as taxas de conversão.
-*   Embora o CloudFront adicionasse um custo à fatura, a economia com instâncias EC2 e a melhoria na experiência do usuário compensaram largamente.
+
+* A latência média para o usuário final caiu de \~250ms para \~80ms.
+* A carga no ALB e nas instâncias EC2 diminuiu em mais de 70%, permitindo que a empresa reduzisse o número de instâncias e economizasse em compute.
+* O site parou de apresentar lentidão em horários de pico, melhorando a experiência do cliente e, consequentemente, as taxas de conversão.
+* Embora o CloudFront adicionasse um custo à fatura, a economia com instâncias EC2 e a melhoria na experiência do usuário compensaram largamente.
 
 ## Lições aprendidas com a implementação do CloudFront
+
 Ao longo dos anos, cometi e vi muitos erros ao implementar o CloudFront. A primeira grande lição é: **não subestime a importância dos cabeçalhos `Cache-Control`**. Já vi distribuições com performance medíocre porque a origem não configurava um TTL adequado, fazendo o CloudFront ir à origem a cada requisição. Sempre revise a configuração do seu servidor web ou da sua aplicação para garantir que os cabeçalhos estejam corretos.
 
 Outra lição importante é sobre **invalidações excessivas**. No início da minha carreira, em um projeto, o time de desenvolvimento tinha o hábito de invalidar `/*` (todos os arquivos) a cada deploy. Isso gerava um custo absurdo e aniquilava o benefício do cache. Aprendemos que é muito mais eficiente usar versionamento de arquivos (ex: `style.css?v=12345`) e definir um TTL longo, invalidando apenas o essencial, se for o caso.
@@ -262,14 +322,16 @@ Outra lição importante é sobre **invalidações excessivas**. No início da m
 Por fim, sempre **monitore seu `Cache Hit Ratio`**. Se ele estiver baixo, é um sinal claro de que algo não está certo: ou o TTL está muito curto, ou muitas query strings estão sendo tratadas como únicas (e não deveriam), ou a origem está enviando cabeçalhos que impedem o cache. Investigar o `Cache Hit Ratio` me ajudou a otimizar a performance e os custos em inúmeros projetos.
 
 ## Dicas para começar a usar o CloudFront
+
 Se você está começando com o CloudFront, minha principal dica é: **comece simples**. Não tente otimizar tudo de uma vez. Crie uma distribuição básica apontando para um bucket S3 com alguns arquivos estáticos. Isso vai te dar a base para entender como funciona.
 
 Aqui está um mini-checklist para seus primeiros passos:
-1.  **Escolha sua origem**: S3 para arquivos estáticos é o mais fácil. ALB ou EC2 para conteúdo dinâmico.
-2.  **Configure o certificado SSL/TLS**: Use o AWS Certificate Manager (ACM) para provisionar um certificado gratuito e associá-lo à sua distribuição. É essencial para HTTPS.
-3.  **Ajuste as políticas de cache**: Comece com as políticas gerenciadas pela AWS (ex: `CachingOptimized` ou `Managed-CachingDisabled` para conteúdo dinâmico). Depois, refine com base no seu caso de uso, configurando o TTL mínimo, máximo e padrão.
-4.  **Considere o DNS**: Após criar a distribuição, você receberá um CNAME. Atualize seus registros DNS (ex: Route 53) para apontar seu domínio (ex: `cdn.seuapp.com`) para esse CNAME.
-5.  **Monitore desde o início**: Configure o CloudWatch para as métricas básicas e ative os logs de acesso. Isso te dará visibilidade imediata sobre como sua distribuição está se comportando e onde otimizar.
+
+1. **Escolha sua origem**: S3 para arquivos estáticos é o mais fácil. ALB ou EC2 para conteúdo dinâmico.
+2. **Configure o certificado SSL/TLS**: Use o AWS Certificate Manager (ACM) para provisionar um certificado gratuito e associá-lo à sua distribuição. É essencial para HTTPS.
+3. **Ajuste as políticas de cache**: Comece com as políticas gerenciadas pela AWS (ex: `CachingOptimized` ou `Managed-CachingDisabled` para conteúdo dinâmico). Depois, refine com base no seu caso de uso, configurando o TTL mínimo, máximo e padrão.
+4. **Considere o DNS**: Após criar a distribuição, você receberá um CNAME. Atualize seus registros DNS (ex: Route 53) para apontar seu domínio (ex: `cdn.seuapp.com`) para esse CNAME.
+5. **Monitore desde o início**: Configure o CloudWatch para as métricas básicas e ative os logs de acesso. Isso te dará visibilidade imediata sobre como sua distribuição está se comportando e onde otimizar.
 
 Não tenha medo de experimentar. O CloudFront é uma ferramenta poderosa, mas exige um pouco de prática para dominar suas nuances de cache e custo.
 
@@ -315,12 +377,12 @@ Embora o CloudFront seja a minha escolha principal para quem já está no ecossi
 
 As principais alternativas que vejo no mercado são:
 
-| CDN             | Integração AWS | Preço (Modelo)               | Casos de Uso Comuns                                    |
-| :-------------- | :------------- | :--------------------------- | :----------------------------------------------------- |
-| **Cloudflare**  | Via DNS        | Gratuito/Assinatura          | Segurança (DDoS, WAF), otimização de performance, Workers |
-| **Akamai**      | Via DNS        | Negociação (Enterprise)      | Grandes empresas, streaming de vídeo, alta segurança   |
-| **Google Cloud CDN** | Via Google Cloud | Pay-as-you-go              | Ambientes Google Cloud, integração com Load Balancer   |
-| **Azure CDN**   | Via Azure      | Pay-as-you-go                | Ambientes Azure, integração com Azure Services         |
+| CDN                  | Integração AWS   | Preço (Modelo)          | Casos de Uso Comuns                                       |
+| -------------------- | ---------------- | ----------------------- | --------------------------------------------------------- |
+| **Cloudflare**       | Via DNS          | Gratuito/Assinatura     | Segurança (DDoS, WAF), otimização de performance, Workers |
+| **Akamai**           | Via DNS          | Negociação (Enterprise) | Grandes empresas, streaming de vídeo, alta segurança      |
+| **Google Cloud CDN** | Via Google Cloud | Pay-as-you-go           | Ambientes Google Cloud, integração com Load Balancer      |
+| **Azure CDN**        | Via Azure        | Pay-as-you-go           | Ambientes Azure, integração com Azure Services            |
 
 O Cloudflare, por exemplo, é muito popular pela sua camada gratuita e pelos recursos de segurança e Workers, que oferecem uma flexibilidade enorme na borda. Já a Akamai é um peso pesado, geralmente vista em grandes corporações com demandas de streaming de vídeo massivas e segurança de nível militar. O Google Cloud CDN e o Azure CDN são as escolhas naturais para quem já está usando essas respectivas nuvens, oferecendo integrações nativas semelhantes ao CloudFront na AWS. A escolha ideal depende muito da sua arquitetura atual, do seu orçamento e das suas necessidades específicas de performance e segurança. Mas para quem já está na AWS, o CloudFront geralmente oferece a melhor relação custo-benefício e a integração mais fluida.
 
@@ -349,17 +411,23 @@ Chegamos ao fim de um mergulho profundo no Amazon CloudFront, uma ferramenta que
 Minha experiência me mostrou que, com a configuração e o monitoramento corretos, o CloudFront pode ser um grande aliado na redução de custos de transferência de dados, especialmente para o tráfego que sai da região sa-east-1. Ele permite que você entregue conteúdo de forma rápida e segura para usuários em qualquer lugar do mundo, protegendo suas aplicações contra ameaças e absorvendo picos de tráfego. Entender como ele funciona, como otimizar seu cache e como ele se encaixa na sua estratégia FinOps é fundamental. Espero que este guia sirva como um mapa prático para você começar a aproveitar todo o potencial do CloudFront em seus projetos.
 
 ## Perguntas frequentes
+
 ### Qual é o custo do Amazon CloudFront?
+
 O custo do CloudFront varia de acordo com o tráfego e a região, com preços a partir de $0,085 por GB de dados transferidos.
 
 ### Como configurar o CloudFront para reduzir custos?
+
 Configurar o cache, otimizar imagens e arquivos estáticos, e usar o preço por transferência de dados são formas de reduzir custos.
 
 ### O que é cache hit ratio e como melhorá-lo?
+
 Cache hit ratio é a porcentagem de requisições atendidas pelo cache. Melhore-o configurando corretamente o TTL e otimizando o conteúdo armazenado.
 
 ### Quais são as vantagens de usar o CloudFront com S3?
+
 As vantagens incluem entrega de conteúdo estático otimizada, redução de latência e aumento da segurança, além de fácil integração com o S3.
 
 ### Como monitorar e otimizar o desempenho do CloudFront?
+
 Use o Amazon CloudWatch para monitorar métricas e otimizar o desempenho, ajustando configurações de cache e distribuição de conteúdo conforme necessário.

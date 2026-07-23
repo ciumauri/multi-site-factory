@@ -12,11 +12,19 @@ const sortedPosts = posts.sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Obter parâmetro de filtro da URL
-// const currentFilter = ""; // Will be handled client-side
-
 // Usar todos os posts, filtragem será feita no client-side
 const filteredPosts = posts;
+
+/** Contagem real de tags (as categorias antigas usavam "Cost Optimization"/"AWS Prices" e ficavam em 0). */
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags ?? []) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const topCategories = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 3);
 ---
 
 <BaseLayout
@@ -55,10 +63,12 @@ const filteredPosts = posts;
                     ? sortedPosts[0].data.tags?.[0] ||
                       sortedPosts[0].data.cloudProvider ||
                       "Luxo"
-                    : sortedPosts[0].data.cloudProvider}
+                    : sortedPosts[0].data.cloudProvider ||
+                      sortedPosts[0].data.tags?.[0] ||
+                      "AWS"}
                 </span>
                 <span class="badge-secondary">
-                  {sortedPosts[0].data.pubDate.toLocaleDateString()}
+                  {sortedPosts[0].data.pubDate.toLocaleDateString("pt-BR")}
                 </span>
               </div>
               <h2 class="heading-2">
@@ -105,10 +115,12 @@ const filteredPosts = posts;
                           ? post.data.tags?.[0] ||
                             post.data.cloudProvider ||
                             "Luxo"
-                          : post.data.cloudProvider}
+                          : post.data.cloudProvider ||
+                            post.data.tags?.[0] ||
+                            "AWS"}
                       </span>
                       <span class="badge-secondary">
-                        {post.data.pubDate.toLocaleDateString()}
+                        {post.data.pubDate.toLocaleDateString("pt-BR")}
                       </span>
                     </div>
                     <h3 class="heading-3 mb-4">{post.data.title}</h3>
@@ -180,44 +192,26 @@ const filteredPosts = posts;
                 </div>
               ) : (
                 <div class="grid-4">
-                  <a
-                    href="?filter=Cost Optimization"
-                    class="card text-center hover:border-brand-primary/40"
-                  >
-                    <div class="text-3xl font-bold text-brand-primary mb-2">
-                      {
-                        posts.filter((p) =>
-                          p.data.tags.includes("Cost Optimization"),
-                        ).length
-                      }
-                    </div>
-                    <div class="text-small">Otimização</div>
-                  </a>
-
-                  <a
-                    href="?filter=AWS Prices"
-                    class="card text-center hover:border-brand-primary/40"
-                  >
-                    <div class="text-3xl font-bold text-brand-secondary mb-2">
-                      {
-                        posts.filter((p) =>
-                          p.data.tags.includes("AWS Prices"),
-                        ).length
-                      }
-                    </div>
-                    <div class="text-small">AWS</div>
-                  </a>
-
-                  <a
-                    href="?filter=EC2"
-                    class="card text-center hover:border-brand-primary/40"
-                  >
-                    <div class="text-3xl font-bold text-brand-primary mb-2">
-                      {posts.filter((p) => p.data.tags.includes("EC2")).length}
-                    </div>
-                    <div class="text-small">EC2</div>
-                  </a>
-
+                  {
+                    topCategories.map(([tag, count], index) => (
+                      <a
+                        href={`?filter=${encodeURIComponent(tag)}`}
+                        class="card text-center hover:border-brand-primary/40"
+                      >
+                        <div
+                          class:list={[
+                            "text-3xl font-bold mb-2",
+                            index % 2 === 0
+                              ? "text-brand-primary"
+                              : "text-brand-secondary",
+                          ]}
+                        >
+                          {count}
+                        </div>
+                        <div class="text-small">{tag}</div>
+                      </a>
+                    ))
+                  }
                   <a
                     href="?filter="
                     class="card text-center hover:border-brand-primary/40"

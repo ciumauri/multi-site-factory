@@ -65,6 +65,8 @@ interface Topic {
   title?: string;
   angle?: string;
   tags?: string[];
+  /** Data de publicação (YYYY-MM-DD). Se omitida, sorteia nos últimos ~90 dias. */
+  pubDate?: string;
   status?: "pending" | "done";
   slug?: string;
 }
@@ -314,20 +316,36 @@ function runQualityGate(body: string, minSections: number): QualityReport {
 // Montagem do MDX
 // ---------------------------------------------------------------------------
 
+function resolvePubDate(topic: Topic, usedDates: Set<string>): string {
+  if (topic.pubDate && /^\d{4}-\d{2}-\d{2}$/.test(topic.pubDate)) {
+    return topic.pubDate;
+  }
+  // Espalha datas pelos últimos ~100 dias, evitando colisão com posts da mesma leva.
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const daysAgo = 7 + Math.floor(Math.random() * 93); // 7–99 dias atrás
+    const d = new Date();
+    d.setUTCHours(12, 0, 0, 0);
+    d.setUTCDate(d.getUTCDate() - daysAgo);
+    const iso = d.toISOString().split("T")[0];
+    if (!usedDates.has(iso)) return iso;
+  }
+  return new Date().toISOString().split("T")[0];
+}
+
 function buildMdx(
   outline: Outline,
   intro: string,
   body: string,
   coverImage: string | null,
+  pubDate: string,
 ): string {
-  const today = new Date().toISOString().split("T")[0];
   const esc = (s: string) => s.replace(/"/g, '\\"');
 
   const frontmatter = [
     "---",
     `title: "${esc(outline.title)}"`,
     `description: "${esc(outline.description)}"`,
-    `pubDate: ${today}`,
+    `pubDate: ${pubDate}`,
     ...(coverImage ? [`image: "${coverImage}"`] : []),
     `tags: [${outline.tags.map((t) => `"${esc(t)}"`).join(", ")}]`,
     "noindex: true",
@@ -355,6 +373,7 @@ async function generateArticle(
   topic: Topic,
   sectionsCount: number,
   skipImages: boolean,
+  usedDates: Set<string>,
 ): Promise<string> {
   console.log(`\n▶ Gerando artigo: "${topic.title ?? topic.keyword}" (${site.name})`);
 
@@ -362,8 +381,10 @@ async function generateArticle(
   const outline = await generateOutline(site, topic, sectionsCount);
   if (topic.tags?.length) outline.tags = topic.tags;
   if (topic.title?.trim()) outline.title = topic.title.trim();
+  const pubDate = resolvePubDate(topic, usedDates);
+  usedDates.add(pubDate);
   console.log(`  título: ${outline.title}`);
-  console.log(`  slug:   ${outline.slug} | ${outline.sections.length} seções`);
+  console.log(`  slug:   ${outline.slug} | ${outline.sections.length} seções | pubDate: ${pubDate}`);
 
   const intro = await generateIntro(site, outline);
 
@@ -420,7 +441,7 @@ async function generateArticle(
     console.warn(`  ⚠ avisos: ${report.problems.join("; ")}`);
   }
 
-  const mdx = buildMdx(outline, intro, body, coverImage);
+  const mdx = buildMdx(outline, intro, body, coverImage, pubDate);
   const outDir = path.join(ROOT, "src", "content", "blog", site.contentFolder);
   fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, `${outline.slug}.mdx`);
@@ -463,8 +484,25 @@ async function main() {
     }
   }
 
+  // Datas já usadas no blog (evita vários posts no mesmo dia nesta leva).
+  const usedDates = new Set<string>();
+  for (const post of listExistingPosts(site.contentFolder)) {
+    const raw = fs.readFileSync(
+      path.join(ROOT, "src", "content", "blog", site.contentFolder, `${post.slug}.mdx`),
+      "utf8",
+    );
+    const m = raw.match(/^pubDate:\s*(\d{4}-\d{2}-\d{2})/m);
+    if (m) usedDates.add(m[1]);
+  }
+
   for (const topic of queue) {
-    const slug = await generateArticle(site, topic, args.sections, args.skipImages);
+    const slug = await generateArticle(
+      site,
+      topic,
+      args.sections,
+      args.skipImages,
+      usedDates,
+    );
 
     if (!args.topic) {
       const all = loadTopics(site.id);

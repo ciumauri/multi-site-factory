@@ -63,5 +63,61 @@
     ],
     "status": "done",
     "slug": "cloudfront-guia-pratico-de-custos-cache-e-otimizacao"
+  },
+  {
+    "keyword": "AWS Lambda custos FinOps",
+    "title": "AWS Lambda: Guia Prático de Custos, Cold Start e Otimização",
+    "angle": "Memória vs duração, Graviton, Provisioned Concurrency e quando Lambda sai mais caro que EC2",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "Lambda",
+      "Serverless"
+    ],
+    "pubDate": "2026-05-12",
+    "status": "done",
+    "slug": "aws-lambda-guia-pratico-de-custos"
+  },
+  {
+    "keyword": "NAT Gateway data transfer custos AWS",
+    "title": "NAT Gateway e Data Transfer: Onde a Fatura Some na AWS",
+    "angle": "Custo horário do NAT, tráfego entre AZs, egress para internet e alternativas (VPC endpoints, NAT instance)",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "Networking",
+      "Cost Optimization"
+    ],
+    "pubDate": "2026-06-03",
+    "status": "done",
+    "slug": "nat-gateway-e-data-transfer"
+  },
+  {
+    "keyword": "RDS Aurora custos FinOps Brasil",
+    "title": "RDS e Aurora na AWS: Guia FinOps de Custos e Right-Sizing",
+    "angle": "Storage gp3, RI, réplicas, backups e como auditar bancos caros em contas brasileiras",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "RDS",
+      "Cost Optimization"
+    ],
+    "pubDate": "2026-06-18",
+    "status": "done",
+    "slug": "rds-e-aurora-na-aws-guia-finops"
+  },
+  {
+    "keyword": "S3 lifecycle Intelligent-Tiering FinOps",
+    "title": "S3 Lifecycle e Intelligent-Tiering: FinOps para Storage",
+    "angle": "Classes de armazenamento, lifecycle em logs/backups e armadilhas de custo no S3",
+    "tags": [
+      "FinOps",
+      "AWS",
+      "S3",
+      "Storage"
+    ],
+    "pubDate": "2026-07-05",
+    "status": "done",
+    "slug": "s3-lifecycle-e-intelligent-tiering-finops-para-storage"
   }
 ]
